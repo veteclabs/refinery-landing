@@ -1,12 +1,18 @@
 ---
 // 자료실 페이지. 한국어(/resources)와 영어(/en/resources)가 이 컴포넌트를 공유한다.
-// ⚠️ 초안(준비중). 실제 자료가 준비되면 각 카드에 다운로드 링크(href)를 채우고 soon 상태를 해제한다.
+// 구조: 히어로 → 받을 수 있는 자료(2열) → 최신 글(블로그에서 4편) → 문의 CTA.
+// ⚠️ 준비중 카드는 두지 않는다. 다섯 중 셋이 준비중이던 때 페이지 전체가 준비중으로
+//    읽혔다(2026-11-23). 자료가 나오면 그때 resources 배열에 한 줄 더한다.
+// ⚠️ 최신 글은 /blog 가 정본이고 여기는 거울이다 — 이 페이지는 noindex 라 중복이 아니다.
 // 고객 사례는 실제 확인된 내용만 게시(가공/창작 금지).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
+import BlogCard from './BlogCard.astro';
+import { getPosts } from '../utils/blog';
 import '../styles/industry.css';
 import '../styles/res-card.css';
+import '../styles/blog-card.css';
 
 interface Props {
   lang?: 'ko' | 'en';
@@ -27,12 +33,16 @@ const T = {
     canonical: '/resources',
     h1: '자료실',
     soon: '준비중',
+    docsHead: '받을 수 있는 자료',
+    postsHead: '최신 글',
+    more: '블로그 전체 보기',
+    blogHref: '/blog',
+    ctaTitle: '필요한 자료를<br>바로 요청하세요.',
+    contactLabel: '문의하기',
+    contactHref: '/contact',
     resources: [
       { label: '흩어진 데이터를 하나의 지식으로', desc: '파이프 연결과 온톨로지의 차이, 두 가지 도입 경로', kind: '백서', href: '/whitepapers/data-integration', image: '/resources/data-integration.webp', imageW: 1400, imageH: 875, cover: '데이터 통합' },
       { label: '근거를 들어 판단을 돕는 AI', desc: '출처 있는 답변과 온프레미스 배포, 도입 준비 순서', kind: '백서', href: '/whitepapers/ai-agent', image: '/resources/ai-agent.webp', imageW: 1400, imageH: 875, cover: 'AI 에이전트' },
-      { label: '2026 산업 데이터와 AI 활용 리포트', desc: '현장의 데이터 활용 현황과 AI 에이전트 도입 흐름', kind: '리포트' },
-      { label: '웨비나와 데모 영상', desc: '제품 시연과 현장 적용 사례 영상', kind: '비디오' },
-      { label: '산업별 활용 자료', desc: '에너지 ⁠· 제조 ⁠· 물류 ⁠· 공공 등 산업별 적용 포인트', kind: '키트' },
     ] as ResItem[],
   },
   en: {
@@ -41,18 +51,27 @@ const T = {
     canonical: '/en/resources',
     h1: 'Resource library',
     soon: 'Soon',
+    docsHead: 'Available now',
+    postsHead: 'Latest posts',
+    more: 'View all posts',
+    blogHref: '/en/blog',
+    ctaTitle: 'Need a resource?<br>Just ask.',
+    contactLabel: 'Contact',
+    contactHref: '/en/contact',
     // 앞 세 개는 영어판 페이지가 생겨 링크를 열었다(2026-09-29).
     // 나머지(리포트 · 비디오 · 키트)는 영어판이 없어 링크 없이 Soon으로 둔다 —
     // 한국어 문서로 보내면 영어 방문자가 읽을 수 없는 자료를 받게 된다.
     resources: [
       { label: 'Scattered data into one body of knowledge', desc: 'Pipes versus ontology, and the two paths to adoption', kind: 'Whitepaper', href: '/en/whitepapers/data-integration', image: '/resources/data-integration.webp', imageW: 1400, imageH: 875, cover: 'Data integration' },
       { label: 'AI that helps decide, with the evidence shown', desc: 'Sourced answers, on-premises deployment, adoption steps', kind: 'Whitepaper', href: '/en/whitepapers/ai-agent', image: '/resources/ai-agent.webp', imageW: 1400, imageH: 875, cover: 'AI agents' },
-      { label: '2026 Industrial Data & AI Report', desc: 'Data use in the field today, and how AI agents are being adopted', kind: 'Report' },
-      { label: 'Webinars & demo videos', desc: 'Product demos and field application case videos', kind: 'Video' },
-      { label: 'Industry application materials', desc: 'Application points for energy, manufacturing, logistics and the public sector', kind: 'Kit' },
     ] as ResItem[],
   },
 }[lang];
+
+/* 최신 글 세 편. 석 줄 한 줄에 맞춘 수다.
+   ⚠️ 넉 줄로 넓히지 말 것 — 블로그 카드는 석 줄(1440 에서 383px) 기준으로 짜였고,
+      넉 줄(323px)에서는 표지 글이 세 줄로 감겨 그림과 겹친다(영문 '5가지 원칙' 카드). */
+const posts = (await getPosts(lang)).slice(0, 3);
 ---
 
 <BaseLayout
@@ -70,10 +89,13 @@ const T = {
       </div>
     </section>
 
-    <!-- GRID -->
+    <!-- 받을 수 있는 자료 -->
     <section class="ind-section">
       <div class="ind-container">
-        <div class="ind-grid ind-grid-4">
+        <div class="ind-head"><h2>{T.docsHead}</h2></div>
+        {/* 두 장이라 두 열이다. 넉 줄로 두면 오른쪽 절반이 비어 '셋이 빠진 줄' 로 읽힌다.
+            자료가 늘면 ind-grid-3 · ind-grid-4 로 올린다. */}
+        <div class="ind-grid ind-grid-2">
           {T.resources.map((r) => {
             const inner = (
               <>
@@ -118,6 +140,29 @@ const T = {
         </div>
       </div>
     </section>
+
+    <!-- 최신 글 — /blog 에서 네 편을 끌어온다. 정본은 그쪽이다. -->
+    {posts.length > 0 && (
+      <section class="ind-section blog-list">
+        <div class="ind-container">
+          <div class="ind-head res-posts-head">
+            <h2>{T.postsHead}</h2>
+            <a class="res-more" href={T.blogHref}>{T.more}<span aria-hidden="true"> →</span></a>
+          </div>
+          {/* 석 줄 — 블로그 목록과 같은 칸 폭이라 BlogCard 의 기본 sizes 가 그대로 맞는다. */}
+          <div class="ind-grid ind-grid-3">
+            {posts.map((post) => <BlogCard post={post} />)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="ind-cta">
+      <div class="ind-container">
+        <h2 set:html={T.ctaTitle}></h2>
+        <a href={T.contactHref} class="ind-btn-primary ind-btn-lg">{T.contactLabel}</a>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
@@ -137,3 +182,20 @@ const T = {
     });
   })();
 </script>
+
+<style>
+  /* 최신 글 머리 — 대제목과 「블로그 전체 보기」를 양 끝에 둔다.
+     ⚠️ .ind-head 는 max-width 640px 이라 그대로 두면 링크가 화면 한가운데에 선다. */
+  .res-posts-head {
+    max-width: none;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  }
+  /* 블로그 목록의 「전체 보기」(.bi-more)와 같은 값이다. 두 쪽이 같아 보여야 한다. */
+  .res-more { flex: none; font-size: 15px; font-weight: 500; color: var(--text-muted); transition: color .15s; }
+  .res-more:hover { color: var(--text); }
+  .res-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    /* 좁은 폭에서는 한 줄에 둘이 안 들어간다 — 링크를 대제목 아래로 내린다. */
+    .res-posts-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+</style>
