@@ -1,5 +1,5 @@
 /* 자료실형 카드 목록의 공통 스타일.
-   자료실(/resources · /en/resources)과 블로그 목록(/blog)이 함께 쓴다.
+   리소스 목록(/blog · /en/blog)의 자료 카드와 글 카드가 함께 쓴다.
    원래 ResourcesPage.astro의 스코프 <style>에 있던 것을 그대로 옮겼다 —
    선택자가 모두 .res-page 아래이거나 .res-* 라 스코프 없이도 범위가 같다.
    쓰는 쪽은 <main class="ind res-page">로 감싸고 이 파일을 import 한다. */
@@ -114,7 +114,7 @@
   .res-page .res-card.is-link:hover .res-thumb img { transform: scale(1.10); }
   /* 블로그 카드 표지 사진은 손대지 않는다 — 글 머리 표지와 같은 방침이다.
      (하늘색 밑판 + luminosity + 밝기·채도 조정을 거쳤다가 전부 걷어냈다.)
-     ⚠️ 이 파일은 자료실(/resources)과 함께 쓴다 — 블로그 전용 규칙은 .blog-list로 한정한다. */
+     ⚠️ 이 파일은 자료 카드(ResourceCard)와 함께 쓴다 — 글 전용 규칙은 .blog-list로 한정한다. */
   /* 표지는 아래쪽을 기준으로 붙인다 — 글 머리 표지와 같은 방침이다.
      지금 칸(16:10)은 사진(16:9)보다 세로가 길어 위아래가 잘리지 않고 좌우만
      잘리므로(각 21px) 이 값이 화면을 바꾸지는 않는다. 칸 비율이나 사진이 바뀌어

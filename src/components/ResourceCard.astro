@@ -1,0 +1,35 @@
+---
+/**
+ * 자료 카드 한 장 — 표지(종류 + 한 줄) · 대제목 · 소제목.
+ * 리소스 목록(BlogIndex)이 글 카드(BlogCard)와 같은 격자에 섞어 놓는다.
+ *
+ * ⚠️ data-cat · data-search 는 목록의 종류 탭 · 검색이 읽는 값이다. 글 카드와 같은
+ *    이름을 써야 한 벌의 스크립트가 둘을 함께 거른다(BlogIndex.astro 의 script).
+ * ⚠️ 표지 글은 이미지에 굽지 않고 HTML 로 둔다 — 한국어 · 영어가 같은 이미지 파일을
+ *    쓰므로 구우면 /en 쪽에도 한글이 뜬다. 검색 · 스크린리더에도 잡힌다.
+ */
+import type { ResItem } from '../data/resources';
+
+interface Props { item: ResItem }
+const { item } = Astro.props;
+const search = [item.label, item.desc, item.kind, item.cover].join(' ').toLowerCase();
+---
+<a
+  class="ind-card res-card is-link mp-no-track"
+  href={item.href}
+  data-cat="resource"
+  data-search={search}
+  data-res={item.label}
+  data-res-kind={item.kind}
+>
+  {/* 칸(.res-thumb)이 aspect-ratio 16/10 으로 자리를 잡고 이미지는 그 안을 cover 로 채운다. */}
+  <div class="res-thumb">
+    <img src={item.image} alt="" width={item.imageW} height={item.imageH} loading="lazy" decoding="async" />
+    <div class="res-cover">
+      <span class="res-cover-kind">{item.kind}</span>
+      <strong class="res-cover-line" set:html={item.cover}></strong>
+    </div>
+  </div>
+  <h3>{item.label}</h3>
+  <p>{item.desc}</p>
+</a>

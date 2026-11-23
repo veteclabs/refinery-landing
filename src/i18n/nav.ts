@@ -71,8 +71,8 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: '산업 AI', href: '/industrial-ai', icon: 'sparkle', desc: '업종을 가리지 않는 AI 활용법' },
             // 푸터에는 있는데 헤더에만 빠져 있었다. 페이지는 한국어로 있다.
             { label: '에너지관리시스템', href: '/energy-management', icon: 'gauge', desc: '전기 ⁠· 가스 ⁠· 스팀 ⁠· 용수 통합 관리' },
-            { label: '블로그', href: '/blog', icon: 'article', desc: '현장 적용 사례와 기술 노트' },
-            { label: '자료실', href: '/resources', icon: 'folder-open', desc: '백서 ⁠· 리포트 ⁠· 제품 자료' },
+            // 2026-11-23 블로그와 자료실을 /blog 한 장으로 합쳤다. 자료는 그 안의 종류 탭이다.
+            { label: '리소스', href: '/blog', icon: 'folder-open', desc: '백서 ⁠· 현장 적용 사례 ⁠· 기술 노트' },
           ],
         },
       ],
@@ -133,8 +133,7 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             // 한국어와 같은 목록·순서다.
             { label: 'Industrial AI', href: '/en/industrial-ai', icon: 'sparkle', desc: 'AI that fits any industry' },
             { label: 'Energy management', href: '/en/energy-management', icon: 'gauge', desc: 'All utilities in one view' },
-            { label: 'Blog', href: '/en/blog', icon: 'article', desc: 'Field notes and case studies' },
-            { label: 'Resource library', href: '/en/resources', icon: 'folder-open', desc: 'Whitepapers and reports' },
+            { label: 'Resources', href: '/en/blog', icon: 'folder-open', desc: 'Whitepapers, case studies and field notes' },
           ],
         },
       ],
@@ -211,8 +210,7 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
       items: [
         { label: '산업 AI', href: '/industrial-ai' },
         { label: '에너지관리시스템', href: '/energy-management' },
-        { label: '블로그', href: '/blog' },
-        { label: '자료실', href: '/resources' },
+        { label: '리소스', href: '/blog' },
       ],
       },
     ],
@@ -261,8 +259,7 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         // 한국어 푸터와 같은 목록·순서다.
         { label: 'Industrial AI', href: '/en/industrial-ai' },
         { label: 'Energy management', href: '/en/energy-management' },
-        { label: 'Blog', href: '/en/blog' },
-        { label: 'Resource library', href: '/en/resources' },
+        { label: 'Resources', href: '/en/blog' },
       ],
       },
     ],
