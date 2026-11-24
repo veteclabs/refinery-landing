@@ -50,12 +50,12 @@ export const navMenu: Record<Lang, NavMenu[]> = {
           // '산업별'과 짝을 이루는 축 이름. 목적지는 /use-cases 그대로.
           title: '과제별',
           items: [
-            { label: '예지보전', href: '/use-cases/predictive-maintenance' },
-            { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
             { label: '전력관리', href: '/use-cases/power-management' },
             { label: '전력품질', href: '/use-cases/power-quality' },
             { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
             { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
+            { label: '예지보전', href: '/use-cases/predictive-maintenance' },
+            { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
             { label: '품질 예측', href: '/use-cases/quality-prediction' },
             { label: '사출 모니터링', href: '/use-cases/injection-molding' },
           ],
@@ -115,12 +115,12 @@ export const navMenu: Record<Lang, NavMenu[]> = {
         {
           title: 'By challenge',
           items: [
-            { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
-            { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
             { label: 'Power management', href: '/en/use-cases/power-management' },
             { label: 'Power quality', href: '/en/use-cases/power-quality' },
             { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
             { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
+            { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
+            { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
             { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
             { label: 'Injection molding monitoring', href: '/en/use-cases/injection-molding' },
           ],
@@ -199,12 +199,12 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
       // 헤더 메가메뉴의 '과제별'과 같은 목록·순서다.
       title: '과제별',
       items: [
-        { label: '예지보전', href: '/use-cases/predictive-maintenance' },
-        { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
         { label: '전력관리', href: '/use-cases/power-management' },
         { label: '전력품질', href: '/use-cases/power-quality' },
         { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
         { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
+        { label: '예지보전', href: '/use-cases/predictive-maintenance' },
+        { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
         { label: '품질 예측', href: '/use-cases/quality-prediction' },
         { label: '사출 모니터링', href: '/use-cases/injection-molding' },
       ],
@@ -249,12 +249,12 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
     {
       title: 'By challenge',
       items: [
-        { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
-        { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
         { label: 'Power management', href: '/en/use-cases/power-management' },
         { label: 'Power quality', href: '/en/use-cases/power-quality' },
         { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
         { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
+        { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
+        { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
         { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
         { label: 'Injection molding monitoring', href: '/en/use-cases/injection-molding' },
       ],
