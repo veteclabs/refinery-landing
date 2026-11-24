@@ -33,7 +33,22 @@ const home = lang === 'en' ? '/en' : '/';
                          세 묶음(산업별 · 과제별 · 주제별)이 되면서 .mm-col 의 flex: 1 만으로
                          패널이 고르게 3등분되고, 항목은 한 줄로 아래로 내려간다. */}
                   {m.groups.map((g) => (
-                    !g.items.some((it) => it.icon) ? (
+                    g.cards ? (
+                      /* 카드 묶음 — 면을 크게 두고 그 아래 이름만 적는다.
+                         ⚠️ 면 안에 들어갈 그림 · 글은 아직 미정이라 색만 잡아 두었다.
+                            정해지면 .mm-topic-face 안을 채우고 높이를 그에 맞춘다. */
+                      <div class="mm-col mm-col--cards">
+                        <div class="mm-col-title">{g.title}</div>
+                        <div class="mm-topics">
+                          {g.items.map((it) => (
+                            <a class="mm-topic" href={it.href}>
+                              <span class="mm-topic-face" aria-hidden="true"></span>
+                              <span class="mm-topic-label">{it.label}</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ) : !g.items.some((it) => it.icon) ? (
                       <div class="mm-col">
                         <div class="mm-col-title">{g.title}</div>
                         <ul>

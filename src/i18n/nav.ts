@@ -8,7 +8,9 @@
 // 둘 다 카드로 펴는 묶음(리소스·회사)에서만 쓴다.
 // desc는 이름을 되풀이하지 않고 '거기 가면 무엇이 있는지'를 적는다.
 export type NavLink = { label: string; href?: string; badge?: string; icon?: string; desc?: string };
-export type NavGroup = { title?: string; items: NavLink[] };
+/** cards — 항목을 카드로 편다(지금은 솔루션의 '주제별'). 아이콘으로 카드를 가르는
+ *  mm-cardgroup 과 다른 꼴이다 — 면을 크게 두고 그 아래 이름만 적는다. */
+export type NavGroup = { title?: string; items: NavLink[]; cards?: boolean };
 export type NavMenu = { label: string; href: string; groups?: NavGroup[] };
 export type FooterCol = { title: string; items: NavLink[] };
 /** 푸터 한 칸. 배열이면 한 칸 안에 묶음을 위아래로 쌓는다(제품 + 리소스). */
@@ -66,6 +68,7 @@ export const navMenu: Record<Lang, NavMenu[]> = {
              ⚠️ 아이콘 · 설명을 달지 말 것 — 아이콘이 하나라도 있으면 Nav.astro 가
                 카드로 그리는데, 셋째 칸은 좁아 '에너지관리시 스템' 처럼 글자가 끊긴다. */
           title: '주제별',
+          cards: true,
           items: [
             { label: '산업 AI', href: '/industrial-ai' },
             { label: '에너지관리시스템', href: '/energy-management' },
@@ -128,6 +131,7 @@ export const navMenu: Record<Lang, NavMenu[]> = {
         },
         {
           title: 'By topic',
+          cards: true,
           items: [
             { label: 'Industrial AI', href: '/en/industrial-ai' },
             { label: 'Energy management', href: '/en/energy-management' },
