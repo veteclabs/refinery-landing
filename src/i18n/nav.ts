@@ -55,30 +55,31 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
             { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
             { label: '예지보전', href: '/use-cases/predictive-maintenance' },
-            { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
             { label: '품질 예측', href: '/use-cases/quality-prediction' },
+            { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
             { label: '사출 모니터링', href: '/use-cases/injection-molding' },
+          ],
+        },
+        {
+          /* 카테고리 낱말로 찾는 사람을 받는 칸. '에너지관리시스템이란?' 처럼
+             "OO이란?" 으로 여는 기둥 페이지만 여기 둔다.
+             ⚠️ 아이콘 · 설명을 달지 말 것 — 아이콘이 하나라도 있으면 Nav.astro 가
+                카드로 그리는데, 셋째 칸은 좁아 '에너지관리시 스템' 처럼 글자가 끊긴다. */
+          title: '주제별',
+          items: [
+            { label: '산업 AI', href: '/industrial-ai' },
+            { label: '에너지관리시스템', href: '/energy-management' },
+            { label: '생산관리시스템', href: '/production-management' },
           ],
         },
       ],
     },
     {
+      // 2026-11-24 패널을 걷었다. 기둥 페이지 셋(산업 AI · 에너지관리시스템 ·
+      // 생산관리시스템)을 솔루션의 '주제별' 로 옮기고 나니 /blog 한 장만 남아,
+      // 회사 소개와 같은 기준으로 단독 링크로 둔다.
       label: '리소스',
       href: '/blog',
-      groups: [
-        {
-          title: '리소스',
-          items: [
-            { label: '산업 AI', href: '/industrial-ai', icon: 'sparkle', desc: '업종을 가리지 않는 AI 활용법' },
-            // 푸터에는 있는데 헤더에만 빠져 있었다. 페이지는 한국어로 있다.
-            { label: '에너지관리시스템', href: '/energy-management', icon: 'gauge', desc: '전기 ⁠· 가스 ⁠· 스팀 ⁠· 용수 통합 관리' },
-            // 2026-11-24 신설. 기존 MES 를 걷어내지 않고 그 위에 얹는 자리다.
-            { label: '생산관리시스템', href: '/production-management', icon: 'gauge', desc: '생산 실적 ⁠· 설비 가동 ⁠· ERP 연동' },
-            // 2026-11-23 블로그와 자료실을 /blog 한 장으로 합쳤다. 자료는 그 안의 종류 탭이다.
-            { label: '리소스', href: '/blog', icon: 'folder-open', desc: '백서 ⁠· 현장 적용 사례 ⁠· 기술 노트' },
-          ],
-        },
-      ],
     },
     {
       // 패널을 열어도 갈 수 있는 곳이 회사 소개 하나뿐이었다(나머지 셋은 '예정').
@@ -120,9 +121,17 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
             { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
             { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
-            { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
             { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
+            { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
             { label: 'Injection molding monitoring', href: '/en/use-cases/injection-molding' },
+          ],
+        },
+        {
+          title: 'By topic',
+          items: [
+            { label: 'Industrial AI', href: '/en/industrial-ai' },
+            { label: 'Energy management', href: '/en/energy-management' },
+            { label: 'Production management', href: '/en/production-management' },
           ],
         },
       ],
@@ -130,18 +139,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
     {
       label: 'Resources',
       href: '/en/blog',
-      groups: [
-        {
-          title: 'Resources',
-          items: [
-            // 한국어와 같은 목록·순서다.
-            { label: 'Industrial AI', href: '/en/industrial-ai', icon: 'sparkle', desc: 'AI that fits any industry' },
-            { label: 'Energy management', href: '/en/energy-management', icon: 'gauge', desc: 'All utilities in one view' },
-            { label: 'Production management', href: '/en/production-management', icon: 'gauge', desc: 'Output, run time and ERP integration' },
-            { label: 'Resources', href: '/en/blog', icon: 'folder-open', desc: 'Whitepapers, case studies and field notes' },
-          ],
-        },
-      ],
     },
     {
       label: 'About',
@@ -204,22 +201,24 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
         { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
         { label: '예지보전', href: '/use-cases/predictive-maintenance' },
-        { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
         { label: '품질 예측', href: '/use-cases/quality-prediction' },
+        { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
         { label: '사출 모니터링', href: '/use-cases/injection-molding' },
       ],
     },
     [
       { title: '제품', items: [{ label: '제품 소개', href: '/why-refinery' }] },
       {
-      title: '리소스',
+      // 헤더 솔루션 패널의 '주제별' 과 같은 묶음 · 같은 순서다.
+      title: '주제별',
       items: [
         { label: '산업 AI', href: '/industrial-ai' },
         { label: '에너지관리시스템', href: '/energy-management' },
         { label: '생산관리시스템', href: '/production-management' },
-        { label: '리소스', href: '/blog' },
       ],
       },
+      // 헤더에서 패널 없는 단독 축이라 푸터에서도 한 줄이다('제품' 칸과 같은 꼴).
+      { title: '리소스', items: [{ label: '리소스', href: '/blog' }] },
     ],
     {
       title: '회사',
@@ -254,23 +253,23 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
         { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
         { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
-        { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
         { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
+        { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
         { label: 'Injection molding monitoring', href: '/en/use-cases/injection-molding' },
       ],
     },
     [
       { title: 'Product', items: [{ label: 'Product overview', href: '/en/why-refinery' }] },
       {
-      title: 'Resources',
+      // 한국어 푸터와 같은 목록·순서다.
+      title: 'By topic',
       items: [
-        // 한국어 푸터와 같은 목록·순서다.
         { label: 'Industrial AI', href: '/en/industrial-ai' },
         { label: 'Energy management', href: '/en/energy-management' },
         { label: 'Production management', href: '/en/production-management' },
-        { label: 'Resources', href: '/en/blog' },
       ],
       },
+      { title: 'Resources', items: [{ label: 'Resources', href: '/en/blog' }] },
     ],
     {
       title: 'Company',

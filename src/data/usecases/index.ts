@@ -12,7 +12,11 @@ import type { UseCase } from './types';
 //         전달되기 때문이다.
 //   2. 특정 공정에만 쓰이는 것은 맨 끝이다(사출 모니터링). 나머지는 업종을 가리지
 //      않는다. 압출 · 열처리 같은 것이 생기면 그 뒤에 쌓는다.
-//   3. 그 사이(예지보전 · 센서 모니터링 · 품질 예측)는 만든 순서를 지킨다.
+//   3. 두 단이 모두 '쌍 + 쌍' 이 되게 둔다. 왼쪽은 전력 쌍(전력관리 · 전력품질) +
+//      에너지 쌍(공장 에너지관리 · 에너지 최적화), 오른쪽은 전조 쌍(예지보전 ·
+//      품질 예측) + 모니터링 쌍(센서 · 사출)이다.
+//      ⚠️ 센서 모니터링을 예지보전과 품질 예측 사이에 두지 말 것 — 그 둘은
+//         '전조를 읽어 미리 잡는다' 는 한 이야기라 갈라 놓으면 묶음이 흐려진다.
 // ⚠️ 아홉 번째가 들어오면 세 번째 단이 1개짜리로 생긴다 — 그때는 .mm-col--split 의
 //    grid-template-rows 를 5 로 올리거나 묶음을 둘로 쪼갠다.
 export const useCases: UseCase[] = [
@@ -319,6 +323,57 @@ export const useCases: UseCase[] = [
     },
   },
   {
+    slug: 'quality-prediction',
+    redesigned: true,
+    showBreadcrumb: false,
+    showEyebrow: false,
+    heroAlignsWithNav: true,
+    heroImageAsBackground: true,
+    heroImage: {
+      src: '/use-cases/heroes/quality-prediction.webp',
+      alt: '',
+      width: 2560,
+      height: 1440,
+    },
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    signalsAsCards: true,
+    heroTaglineAsTitle: true,
+    heroTitle: '공정 신호를 읽어 불량을<br> 완성되기 전에 잡습니다',
+    showRelatedUseCases: true,
+    ctaTitle: '품질 예측, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
+    cardDesc: '공정 데이터가 보내는 신호를 읽어<br> 불량이 완성되기 전에 잡습니다.',
+    cardImage: {
+      src: '/use-cases/cards/quality-prediction.webp',
+      alt: '',
+      width: 1280,
+      height: 720,
+    },
+    name: '품질 예측',
+    tagline: '공정 데이터가 보내는 신호를 읽어, 불량이 완성되기 전에 잡습니다.',
+    heroLede:
+      '완성품 검사에서 불량을 찾으면 이미 자재와 시간이 들어간 뒤입니다. 그때는 폐기하든 재작업하든 손실이 남습니다. 완성품만 봐서는 어느 공정의 무엇이 원인이었는지 알기 어려워 같은 불량이 다시 나옵니다.',
+    problem:
+      '완성품 검사에서 불량을 찾으면 이미 자재와 시간이 들어간 뒤입니다. 그때는 폐기하든 재작업하든 손실이 남습니다. 완성품만 봐서는 어느 공정의 무엇이 원인이었는지 알기 어려워 같은 불량이 다시 나옵니다.',
+    problemHtml:
+      '완성품 검사에서 불량을 찾으면 이미 자재와 시간이 들어간 뒤입니다. 그때는 폐기하든 재작업하든 손실이 남습니다.<br> 완성품만 봐서는 어느 공정의 무엇이 원인이었는지 알기 어려워 같은 불량이 다시 나옵니다.',
+    how: [
+      { icon: 'ph-flow-arrow', title: '공정과 품질 연결', desc: '공정 조건과 검사 결과를 하나로 잇습니다.<br> 어떤 조건에서 불량이 늘었는지 보입니다.' },
+      { icon: 'ph-waveform', title: '전조 감지', desc: '온도 ⁠· 압력 ⁠· 원료 특성이 평소와 달라지는<br> 지점을 잡아 불량의 조짐을 읽습니다.' },
+      { icon: 'ph-bell-ringing', title: '사전 경고', desc: '위험 구간에 들어서면 미리 알립니다.<br> 무엇을 왜 손봐야 하는지 근거와 함께 안내합니다.' },
+    ],
+    signals: [
+      { label: '온도', icon: 'temperature' },
+      { label: '압력', icon: 'pressure' },
+      { label: '원료 로트', icon: 'material-lot' },
+      { label: '공정 조건', icon: 'process-conditions' },
+      { label: '검사 결과', icon: 'inspection' },
+    ],
+    seo: {
+      title: '품질 예측 | Refinery',
+      description: '공정 데이터가 보내는 신호를 읽어 불량이 완성되기 전에 잡습니다. 공정과 검사 결과를 연결해 원인을 짚는 품질 예측 유즈케이스.',
+    },
+  },
+  {
     slug: 'sensor-monitoring',
     redesigned: true,
     showBreadcrumb: false,
@@ -368,57 +423,6 @@ export const useCases: UseCase[] = [
     seo: {
       title: '센서 모니터링(IoT) | Refinery',
       description: 'IoT 센서부터 기존 계측기까지 흩어진 다중 센서를 표준화해 모으고, 온톨로지로 연결해 실시간으로 감시합니다.',
-    },
-  },
-  {
-    slug: 'quality-prediction',
-    redesigned: true,
-    showBreadcrumb: false,
-    showEyebrow: false,
-    heroAlignsWithNav: true,
-    heroImageAsBackground: true,
-    heroImage: {
-      src: '/use-cases/heroes/quality-prediction.webp',
-      alt: '',
-      width: 2560,
-      height: 1440,
-    },
-    ctaBackgroundImage: '/use-cases/cta-bg.webp',
-    signalsAsCards: true,
-    heroTaglineAsTitle: true,
-    heroTitle: '공정 신호를 읽어 불량을<br> 완성되기 전에 잡습니다',
-    showRelatedUseCases: true,
-    ctaTitle: '품질 예측, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
-    cardDesc: '공정 데이터가 보내는 신호를 읽어<br> 불량이 완성되기 전에 잡습니다.',
-    cardImage: {
-      src: '/use-cases/cards/quality-prediction.webp',
-      alt: '',
-      width: 1280,
-      height: 720,
-    },
-    name: '품질 예측',
-    tagline: '공정 데이터가 보내는 신호를 읽어, 불량이 완성되기 전에 잡습니다.',
-    heroLede:
-      '완성품 검사에서 불량을 찾으면 이미 자재와 시간이 들어간 뒤입니다. 그때는 폐기하든 재작업하든 손실이 남습니다. 완성품만 봐서는 어느 공정의 무엇이 원인이었는지 알기 어려워 같은 불량이 다시 나옵니다.',
-    problem:
-      '완성품 검사에서 불량을 찾으면 이미 자재와 시간이 들어간 뒤입니다. 그때는 폐기하든 재작업하든 손실이 남습니다. 완성품만 봐서는 어느 공정의 무엇이 원인이었는지 알기 어려워 같은 불량이 다시 나옵니다.',
-    problemHtml:
-      '완성품 검사에서 불량을 찾으면 이미 자재와 시간이 들어간 뒤입니다. 그때는 폐기하든 재작업하든 손실이 남습니다.<br> 완성품만 봐서는 어느 공정의 무엇이 원인이었는지 알기 어려워 같은 불량이 다시 나옵니다.',
-    how: [
-      { icon: 'ph-flow-arrow', title: '공정과 품질 연결', desc: '공정 조건과 검사 결과를 하나로 잇습니다.<br> 어떤 조건에서 불량이 늘었는지 보입니다.' },
-      { icon: 'ph-waveform', title: '전조 감지', desc: '온도 ⁠· 압력 ⁠· 원료 특성이 평소와 달라지는<br> 지점을 잡아 불량의 조짐을 읽습니다.' },
-      { icon: 'ph-bell-ringing', title: '사전 경고', desc: '위험 구간에 들어서면 미리 알립니다.<br> 무엇을 왜 손봐야 하는지 근거와 함께 안내합니다.' },
-    ],
-    signals: [
-      { label: '온도', icon: 'temperature' },
-      { label: '압력', icon: 'pressure' },
-      { label: '원료 로트', icon: 'material-lot' },
-      { label: '공정 조건', icon: 'process-conditions' },
-      { label: '검사 결과', icon: 'inspection' },
-    ],
-    seo: {
-      title: '품질 예측 | Refinery',
-      description: '공정 데이터가 보내는 신호를 읽어 불량이 완성되기 전에 잡습니다. 공정과 검사 결과를 연결해 원인을 짚는 품질 예측 유즈케이스.',
     },
   },
   {
