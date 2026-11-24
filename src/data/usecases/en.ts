@@ -466,47 +466,6 @@ export const useCasesEn: UseCase[] = [
       description: 'Tie machine, mold and auxiliary readings into one structure and read them cycle by cycle. Catch condition drift and early defect signals on the molding floor.',
     },
   },
-  {
-    // ERP integration. Added 2026-11-24. Draft (not reviewed by a native speaker).
-    // ⚠️ Stay within what the industry pages already state: a layer sits on top of
-    //    existing MES/PLC and integrates bidirectionally rather than replacing it.
-    slug: 'erp-integration',
-    redesigned: true,
-    showBreadcrumb: false,
-    showEyebrow: false,
-    heroAlignsWithNav: true,
-    heroTaglineAsTitle: true,
-    signalsAsCards: true,
-    showRelatedUseCases: true,
-    ctaBackgroundImage: '/use-cases/cta-bg.webp',
-    name: 'ERP integration',
-    heroTitle: 'Put field readings and business<br> numbers on the same line',
-    tagline: 'Readings from equipment and process are tied into one structure with production and material data in ERP, so both sides work from the same evidence.',
-    cardDesc: 'Field readings and ERP numbers in one<br> structure, read from the same evidence.',
-    heroLede:
-      'The floor reads values off equipment; ERP receives the results. Joining the two is usually done by hand. Numbers drift apart while they are copied into spreadsheets and reconciled manually, and output, energy and quality never sit on the same basis.',
-    problem:
-      'The floor reads values off equipment; ERP receives the results. Joining the two is usually done by hand. Numbers drift apart while they are copied into spreadsheets and reconciled manually, and output, energy and quality never sit on the same basis.',
-    problemHtml:
-      'The floor reads values off equipment; ERP receives the results. Joining the two is usually done by hand.<br> Numbers drift apart while they are copied into spreadsheets and reconciled manually,<br> and output, energy and quality never sit on the same basis.',
-    how: [
-      { icon: 'ph-stack', title: 'A layer on top, not a replacement', desc: 'Your ERP and MES stay where they are.<br> A layer sits on top and exchanges data both ways.' },
-      { icon: 'ph-flow-arrow', title: 'One name for one thing', desc: 'Equipment IDs, product codes and work orders become<br> one object in the ontology, so both sides mean the same thing.' },
-      { icon: 'ph-arrows-clockwise', title: 'No more hand-carried totals', desc: 'Output, run history and energy use are gathered automatically,<br> so intensity figures and reports are not rebuilt by hand.' },
-    ],
-    signals: [
-      { label: 'Production output', icon: 'production' },
-      { label: 'Equipment run history', icon: 'operating-history' },
-      { label: 'Material lots', icon: 'material-lot' },
-      { label: 'Inspection results', icon: 'inspection' },
-      { label: 'Energy intensity', icon: 'intensity' },
-    ],
-    ctaTitle: 'See how ERP integration would work<br> on your floor, with the Refinery team.',
-    seo: {
-      title: 'ERP integration | Refinery',
-      description: 'Tie equipment and process readings into one structure with production and material data in ERP. A layer on top of your existing ERP and MES, integrating both ways.',
-    },
-  },
 ];
 
 export const findUseCaseEn = (slug: string) => useCasesEn.find((u) => u.slug === slug);

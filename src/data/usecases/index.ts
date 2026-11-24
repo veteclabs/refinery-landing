@@ -455,50 +455,6 @@ export const useCases: UseCase[] = [
       description: '사출기 ⁠· 금형 ⁠· 부대설비에 흩어진 값을 한 구조로 이어 사이클 단위로 읽습니다. 조건 이탈과 불량 전조를 먼저 잡는 사출 공정 모니터링 유즈케이스.',
     },
   },
-  {
-    // ERP 연동. 2026-11-24 신설(영업 요청).
-    // ⚠️ 말할 수 있는 범위는 산업 페이지에 이미 쓴 입장까지다 —
-    //    "기존 MES⁠/⁠PLC가 있으면 걷어내지 않고 그 위에 얹어 양방향 연동한다".
-    //    자동 전표 생성처럼 그 너머를 적지 말 것(출하되지 않은 기능 금지).
-    // ⚠️ 그림이 아직 없다 — heroImage ⁠· cardImage 자리가 비어 있다. 카드가 없으면
-    //    '과제 더 살펴보기' 에서 사진 없는 카드로 그려진다(템플릿이 분기한다).
-    slug: 'erp-integration',
-    redesigned: true,
-    showBreadcrumb: false,
-    showEyebrow: false,
-    heroAlignsWithNav: true,
-    heroTaglineAsTitle: true,
-    signalsAsCards: true,
-    showRelatedUseCases: true,
-    ctaBackgroundImage: '/use-cases/cta-bg.webp',
-    name: 'ERP 연동',
-    heroTitle: '현장의 값과 경영의 숫자를<br> 한 줄로 잇습니다',
-    tagline: '설비와 공정에서 나온 값을 ERP의 생산 ⁠· 자재 데이터와 한 구조로 이어, 두 쪽이 같은 근거를 봅니다.',
-    cardDesc: '현장의 값과 ERP의 숫자를 한 구조로<br> 이어 같은 근거로 보게 합니다.',
-    heroLede:
-      '현장은 설비에서 값을 읽고 ERP는 실적을 받습니다. 그 둘을 잇는 일은 대개 사람 손입니다. 엑셀로 옮기고 수기로 맞추는 사이 숫자가 서로 달라지고, 생산 실적과 에너지 ⁠· 품질을 같은 기준으로 놓고 보기 어려워집니다.',
-    problem:
-      '현장은 설비에서 값을 읽고 ERP는 실적을 받습니다. 그 둘을 잇는 일은 대개 사람 손입니다. 엑셀로 옮기고 수기로 맞추는 사이 숫자가 서로 달라지고, 생산 실적과 에너지 ⁠· 품질을 같은 기준으로 놓고 보기 어려워집니다.',
-    problemHtml:
-      '현장은 설비에서 값을 읽고 ERP는 실적을 받습니다. 그 둘을 잇는 일은 대개 사람 손입니다.<br> 엑셀로 옮기고 수기로 맞추는 사이 숫자가 서로 달라지고, 생산 실적과 에너지 ⁠· 품질을<br> 같은 기준으로 놓고 보기 어려워집니다.',
-    how: [
-      { icon: 'ph-stack', title: '걷어내지 않고 위에 얹기', desc: '쓰던 ERP ⁠· MES 를 그대로 둡니다.<br> 그 위에 얹어 양방향으로 주고받습니다.' },
-      { icon: 'ph-flow-arrow', title: '같은 것을 같은 이름으로', desc: '설비 번호 ⁠· 제품 코드 ⁠· 작업지시를 온톨로지에서<br> 한 객체로 묶어, 두 쪽 숫자가 같은 것을 가리키게 합니다.' },
-      { icon: 'ph-arrows-clockwise', title: '손으로 옮기던 집계 걷기', desc: '생산 실적 ⁠· 가동 이력 ⁠· 에너지 사용을 자동으로 모읍니다.<br> 원단위와 리포트를 사람이 다시 만들지 않습니다.' },
-    ],
-    signals: [
-      { label: '생산 실적', icon: 'production' },
-      { label: '설비 가동 이력', icon: 'operating-history' },
-      { label: '자재 로트', icon: 'material-lot' },
-      { label: '검사 결과', icon: 'inspection' },
-      { label: '에너지 원단위', icon: 'intensity' },
-    ],
-    ctaTitle: 'ERP 연동, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
-    seo: {
-      title: 'ERP 연동 | Refinery',
-      description: '설비 ⁠· 공정에서 나온 값을 ERP 의 생산 ⁠· 자재 데이터와 한 구조로 잇습니다. 기존 ERP ⁠· MES 를 걷어내지 않고 그 위에 얹어 양방향 연동하는 유즈케이스.',
-    },
-  },
 ];
 
 export const findUseCase = (slug: string) => useCases.find((u) => u.slug === slug);

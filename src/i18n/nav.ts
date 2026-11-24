@@ -58,7 +58,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
             { label: '품질 예측', href: '/use-cases/quality-prediction' },
             { label: '사출 공정 모니터링', href: '/use-cases/injection-molding' },
-            { label: 'ERP 연동', href: '/use-cases/erp-integration' },
           ],
         },
       ],
@@ -74,7 +73,7 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             // 푸터에는 있는데 헤더에만 빠져 있었다. 페이지는 한국어로 있다.
             { label: '에너지관리시스템', href: '/energy-management', icon: 'gauge', desc: '전기 ⁠· 가스 ⁠· 스팀 ⁠· 용수 통합 관리' },
             // 2026-11-24 신설. 기존 MES 를 걷어내지 않고 그 위에 얹는 자리다.
-            { label: '생산관리시스템', href: '/production-management', icon: 'gauge', desc: '생산 실적 ⁠· 설비 가동 ⁠· 품질 기록' },
+            { label: '생산관리시스템', href: '/production-management', icon: 'gauge', desc: '생산 실적 ⁠· 설비 가동 ⁠· ERP 연동' },
             // 2026-11-23 블로그와 자료실을 /blog 한 장으로 합쳤다. 자료는 그 안의 종류 탭이다.
             { label: '리소스', href: '/blog', icon: 'folder-open', desc: '백서 ⁠· 현장 적용 사례 ⁠· 기술 노트' },
           ],
@@ -124,7 +123,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
             { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
             { label: 'Injection molding', href: '/en/use-cases/injection-molding' },
-            { label: 'ERP integration', href: '/en/use-cases/erp-integration' },
           ],
         },
       ],
@@ -139,7 +137,7 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             // 한국어와 같은 목록·순서다.
             { label: 'Industrial AI', href: '/en/industrial-ai', icon: 'sparkle', desc: 'AI that fits any industry' },
             { label: 'Energy management', href: '/en/energy-management', icon: 'gauge', desc: 'All utilities in one view' },
-            { label: 'Production management', href: '/en/production-management', icon: 'gauge', desc: 'Output, run time and quality records' },
+            { label: 'Production management', href: '/en/production-management', icon: 'gauge', desc: 'Output, run time and ERP integration' },
             { label: 'Resources', href: '/en/blog', icon: 'folder-open', desc: 'Whitepapers, case studies and field notes' },
           ],
         },
@@ -209,7 +207,6 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
         { label: '품질 예측', href: '/use-cases/quality-prediction' },
         { label: '사출 공정 모니터링', href: '/use-cases/injection-molding' },
-        { label: 'ERP 연동', href: '/use-cases/erp-integration' },
       ],
     },
     [
@@ -260,7 +257,6 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
         { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
         { label: 'Injection molding', href: '/en/use-cases/injection-molding' },
-        { label: 'ERP integration', href: '/en/use-cases/erp-integration' },
       ],
     },
     [
