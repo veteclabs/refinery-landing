@@ -1,0 +1,11 @@
+---
+// 본문은 PillarPage 컴포넌트가 렌더한다(한국어 /production-management와 내용을 공유).
+import PillarPage from '../../components/PillarPage.astro';
+import { productionManagement } from '../../data/pillars/production-management';
+
+const alternates = [
+  { lang: 'ko', href: '/production-management' },
+  { lang: 'en', href: '/en/production-management' },
+];
+---
+<PillarPage content={productionManagement.en} alternates={alternates} />
