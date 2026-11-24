@@ -44,7 +44,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: '화학 ⁠· 소재', href: '/industries/chemicals' },
             { label: '기계 ⁠· 플랜트', href: '/industries/machinery' },
             { label: '식품 ⁠· 음료', href: '/industries/food' },
-            { label: '플라스틱 ⁠· 사출', href: '/industries/plastics' },
           ],
         },
         {
@@ -58,6 +57,7 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
             { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
             { label: '품질 예측', href: '/use-cases/quality-prediction' },
+            { label: '사출 공정 모니터링', href: '/use-cases/injection-molding' },
             { label: 'ERP 연동', href: '/use-cases/erp-integration' },
           ],
         },
@@ -111,7 +111,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: 'Chemicals & Materials', href: '/en/industries/chemicals' },
             { label: 'Machinery & Plant', href: '/en/industries/machinery' },
             { label: 'Food & Beverage', href: '/en/industries/food' },
-            { label: 'Plastics & Molding', href: '/en/industries/plastics' },
           ],
         },
         {
@@ -124,6 +123,7 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
             { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
             { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
+            { label: 'Injection molding', href: '/en/use-cases/injection-molding' },
             { label: 'ERP integration', href: '/en/use-cases/erp-integration' },
           ],
         },
@@ -195,7 +195,6 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: '화학 ⁠· 소재', href: '/industries/chemicals' },
         { label: '기계 ⁠· 플랜트', href: '/industries/machinery' },
         { label: '식품 ⁠· 음료', href: '/industries/food' },
-        { label: '플라스틱 ⁠· 사출', href: '/industries/plastics' },
       ],
     },
     {
@@ -209,6 +208,7 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
         { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
         { label: '품질 예측', href: '/use-cases/quality-prediction' },
+        { label: '사출 공정 모니터링', href: '/use-cases/injection-molding' },
         { label: 'ERP 연동', href: '/use-cases/erp-integration' },
       ],
     },
@@ -247,7 +247,6 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: 'Chemicals & Materials', href: '/en/industries/chemicals' },
         { label: 'Machinery & Plant', href: '/en/industries/machinery' },
         { label: 'Food & Beverage', href: '/en/industries/food' },
-        { label: 'Plastics & Molding', href: '/en/industries/plastics' },
       ],
     },
     {
@@ -260,6 +259,7 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
         { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
         { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
+        { label: 'Injection molding', href: '/en/use-cases/injection-molding' },
         { label: 'ERP integration', href: '/en/use-cases/erp-integration' },
       ],
     },

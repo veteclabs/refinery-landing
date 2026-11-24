@@ -424,6 +424,49 @@ export const useCasesEn: UseCase[] = [
     },
   },
   {
+    // Injection molding monitoring. Added 2026-11-24. Draft (not reviewed by a native speaker).
+    // ⚠️ Moved here from an industry page — molding is a process, not a sector.
+    // ⚠️ No protocols listed: Euromap 63/77 exist for molding machines but are not
+    //    confirmed in the case book (see e070c97b).
+    slug: 'injection-molding',
+    redesigned: true,
+    showBreadcrumb: false,
+    showEyebrow: false,
+    heroAlignsWithNav: true,
+    heroTaglineAsTitle: true,
+    signalsAsCards: true,
+    showRelatedUseCases: true,
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    name: 'Injection molding monitoring',
+    heroTitle: 'Read the conditions that change<br> shot by shot, in one structure',
+    tagline: 'Values scattered across molding machines, molds and auxiliaries are tied into one structure and read cycle by cycle.',
+    cardDesc: 'Machine and mold readings tied together<br> and read cycle by cycle.',
+    heroLede:
+      'The same settings do not give the same part. Resin drying, mold and barrel temperature drift from cycle to cycle. Inspection sits behind the process, so by the time the result is confirmed the condition that caused it has already passed.',
+    problem:
+      'The same settings do not give the same part. Resin drying, mold and barrel temperature drift from cycle to cycle. Inspection sits behind the process, so by the time the result is confirmed the condition that caused it has already passed.',
+    problemHtml:
+      'The same settings do not give the same part. Resin drying, mold and barrel temperature<br> drift from cycle to cycle. Inspection sits behind the process, so by the time<br> the result is confirmed the condition that caused it has already passed.',
+    how: [
+      { icon: 'ph-pulse', title: 'Conditions read per cycle', desc: 'Barrel and mold temperature, clamping force, plasticizing<br> time and cushion are read per shot, and cycles outside the band are flagged.' },
+      { icon: 'ph-waveform', title: 'Early defect signals', desc: 'Cycle time, holding pressure and cushion drift are tied to<br> quality results, so departures from the usual pattern surface first.' },
+      { icon: 'ph-stack', title: 'Mold history in one place', desc: 'Each mold becomes one object carrying shot count, repairs<br> and defect rate, so replacement timing has evidence.' },
+      { icon: 'ph-lightning', title: 'Start-up peaks spread', desc: 'Power per machine is read live and overlapping start-ups<br> are identified so they can be spread out.' },
+    ],
+    signals: [
+      { label: 'Barrel & mold temperature', icon: 'temperature' },
+      { label: 'Injection & holding pressure', icon: 'pressure' },
+      { label: 'Cycle conditions', icon: 'process-conditions' },
+      { label: 'Equipment run history', icon: 'operating-history' },
+      { label: 'Production output', icon: 'production' },
+    ],
+    ctaTitle: 'See how injection molding monitoring would<br> work on your floor, with the Refinery team.',
+    seo: {
+      title: 'Injection molding monitoring | Refinery',
+      description: 'Tie machine, mold and auxiliary readings into one structure and read them cycle by cycle. Catch condition drift and early defect signals on the molding floor.',
+    },
+  },
+  {
     // ERP integration. Added 2026-11-24. Draft (not reviewed by a native speaker).
     // ⚠️ Stay within what the industry pages already state: a layer sits on top of
     //    existing MES/PLC and integrates bidirectionally rather than replacing it.
