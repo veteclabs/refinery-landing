@@ -29,28 +29,22 @@
 .bi-search input::placeholder { color: var(--text-muted); }
 .bi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ── 대표 글 ── 가장 최신 1편. 글을 왼쪽에 두고 표지를 오른쪽에 크게 놓는다.
-   1fr : 1.3fr 은 표지가 더 넓되 글이 좁아 접히지 않는 비율이다. */
+/* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
+   카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
 .bi-featured { padding-top: 56px; }
-.bi-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: center; }
-.blog-list .bi-feature .res-thumb { margin: 0; border-radius: var(--radius); }
-.bi-feature-body { min-width: 0; word-break: keep-all; overflow-wrap: break-word; }
-.bi-feature-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--text-muted); }
-.bi-feature h2 { margin: 16px 0 12px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.6px; line-height: 1.35; color: var(--text); text-wrap: balance; }
-.bi-feature p { font-size: 16px; line-height: 1.7; color: var(--text-muted); }
-.bi-feature:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 28px; grid-auto-rows: 1fr; }
 /* 표지 안 글자는 칸 폭 비율(cqw)로 잡는다 — 목록 카드의 고정 14px 을 그대로 쓰면
-   표지가 두 배 가까이 커진 여기서만 글자가 작아 보인다. 값은 글 상세 표지와 같다. */
-.blog-list .bi-feature .res-cover { padding: 7.311cqw 5.744cqw 7.311cqw 7.833cqw; gap: 2.089cqw; }
-.blog-list .bi-feature .res-cover-kind { font-size: 3.655cqw; padding: 1.044cqw 2.872cqw; }
-.blog-list .bi-feature .res-cover-line { font-size: 6.266cqw; }
-.blog-list .bi-feature .res-cover-foot { font-size: 3.394cqw; }
+   표지가 넓어진 여기서만 글자가 작아 보인다. 값은 글 상세 표지와 같다. */
+.blog-list .bi-feature-grid .res-cover { padding: 7.311cqw 5.744cqw 7.311cqw 7.833cqw; gap: 2.089cqw; }
+.blog-list .bi-feature-grid .res-cover-kind { font-size: 3.655cqw; padding: 1.044cqw 2.872cqw; }
+.blog-list .bi-feature-grid .res-cover-line { font-size: 6.266cqw; }
+.blog-list .bi-feature-grid .res-cover-foot { font-size: 3.394cqw; }
+/* 카드 아래 글도 한 단 키운다 — 칸이 넓어진 만큼 격자 카드와 같은 크기면 작아 보인다. */
+.blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 1.9vw, 26px); }
+.blog-list .bi-feature-grid .res-card p { font-size: 16px; }
 @media (max-width: 900px) {
   .bi-featured { padding-top: 40px; }
-  .bi-feature { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  /* 한 줄로 쌓이면 표지를 위로 올린다 — 아래 격자 카드와 같은 차례(표지 → 글)다.
-     가로로 설 때만 글이 먼저다. */
-  .blog-list .bi-feature .res-thumb { order: -1; }
+  .bi-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
 
 /* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
