@@ -1,0 +1,19 @@
+---
+/**
+ * 백서 한 편(국문). 본문은 src/content/whitepapers/*.md 이고 겉은 Whitepaper 레이아웃이다.
+ * 영문은 src/pages/en/whitepapers/[slug].astro 가 같은 컬렉션의 en/ 아래 글을 받는다.
+ */
+import { getCollection, render } from 'astro:content';
+import Whitepaper from '../../layouts/Whitepaper.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('whitepapers', ({ data }) => !data.draft && data.lang === 'ko');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<Whitepaper entry={entry} headings={headings}>
+  <Content />
+</Whitepaper>

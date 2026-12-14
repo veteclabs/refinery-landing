@@ -65,4 +65,41 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+/* 백서 컬렉션: src/content/whitepapers/*.md (영문은 en/ 아래).
+   ⚠️ 블로그와 나누어 둔다 — URL(/whitepapers/*)과 전용 레이아웃(히어로 그림 ·
+      요약 카드 · 절 번호 띠)이 블로그 글과 다르기 때문이다. 쓰는 방식(마크다운)과
+      메타 · 끝맺음만 블로그와 같게 맞춘 것이다.
+   ⚠️ 본문에 컴포넌트를 쓰지 않는다(MDX 미설치). 강조 문장은 인용(>)으로 적고
+      절 번호는 CSS 카운터가 센다 — 마크다운에 번호를 적지 않는다. */
+const whitepapers = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/whitepapers' }),
+  schema: z.object({
+    /** 히어로 대제목. <br>로 줄을 나눈다(화면에만 쓰이므로 태그가 새지 않는다). */
+    title: z.string(),
+    /** JSON-LD headline · 한 줄짜리 정식 제목. 히어로 제목보다 길다. */
+    headline: z.string(),
+    /** <title> 전문. 「백서 · <제목> | Refinery」 꼴. */
+    seoTitle: z.string(),
+    description: z.string(),
+    jsonLdDescription: z.string(),
+    /** 태그라인 왼쪽 — 낱개 종류(백서 · 리포트 …). 목록 카드 표지와 같은 말을 쓴다. */
+    kind: z.string(),
+    /** 태그라인 오른쪽 — 주제(데이터 통합 · AI 에이전트). */
+    topic: z.string(),
+    /** 히어로 부제. <br> 허용. */
+    sub: z.string(),
+    /** 히어로 그림. obj = 3D 오브젝트 셋(무늬 위) · art = 원판 + 아이콘 한 벌. */
+    hero: z.enum(['obj', 'art']),
+    lang: z.enum(['ko', 'en']).default('ko'),
+    /** 본문 맨 위 핵심 요약. <strong> 허용. */
+    summary: z.array(z.string()),
+    /** 맺음말 한 줄과 다음 백서 링크. */
+    endNote: z.string(),
+    next: z.object({ label: z.string(), href: z.string() }),
+    ctaTitle: z.string(),
+    ctaLabel: z.string(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, whitepapers };
