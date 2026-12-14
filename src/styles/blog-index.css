@@ -4,10 +4,20 @@
 
 .blog-list .bi-lede { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
 
-/* ── 검색 ── 히어로 바로 아래 한 줄. 종류 탭이 있던 자리다(2026-12-14 걷었다).
-   탭이 왼쪽 · 검색이 오른쪽이던 줄에서 탭만 빠졌으므로 검색은 오른쪽에 그대로 둔다. */
+/* ── 종류 탭 + 검색 ── 히어로 바로 아래 한 줄. 아래 선이 탭의 밑줄과 맞닿는다. */
 .bi-bar { margin-top: 56px; border-bottom: 1px solid var(--border); scroll-margin-top: 70px; } /* 70px = 고정 내비 */
-.bi-bar-inner { display: flex; align-items: center; justify-content: flex-end; gap: 24px; padding: 14px 0; }
+.bi-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.bi-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.bi-tabs::-webkit-scrollbar { display: none; }
+.bi-tab {
+  display: inline-flex; align-items: baseline; gap: 6px; flex: none;
+  padding: 16px 0; font-size: 16px; font-weight: 500; color: var(--text-muted);
+  box-shadow: inset 0 -2px 0 transparent; transition: color .15s;
+}
+.bi-tab:hover { color: var(--text); }
+.bi-tab.is-active { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text); }
+.bi-tab-count { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .bi-search {
   display: flex; align-items: center; gap: 8px; flex: none; width: 240px; height: 40px;
@@ -43,7 +53,7 @@
   .blog-list .bi-feature .res-thumb { order: -1; }
 }
 
-/* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 검색 · 주소 결과에만 쓴다. */
+/* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
 .bi-overview, .bi-results { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
 .bi-cat { padding-top: 95px; scroll-margin-top: 70px; }
 .bi-results { padding-top: 56px; }
@@ -52,9 +62,7 @@
    숨이라 더 크게 잡는다. 이 페이지 안에서만 바꾼다(.ind-grid 는 62쪽이 함께 쓴다). */
 .blog-list .ind-grid-3 { gap: 64px 28px; }
 .bi-cat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
-/* 전체로 돌아가는 길. 탭이 있던 때는 탭의 「전체」가 맡던 자리다. */
-.bi-reset { flex: none; font-size: 15px; font-weight: 500; color: var(--text-muted); transition: color .15s; }
-.bi-reset:hover { color: var(--text); }
+
 .bi-cat-head h2 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.5px; line-height: 1.3; color: var(--text); }
 .bi-count { margin-left: 10px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); vertical-align: middle; }
 
