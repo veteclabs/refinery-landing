@@ -112,11 +112,10 @@ const labels = JSON.stringify({
         <p class="ind-eyebrow">{t.eyebrow}</p>
         <h1>{t.h1}</h1>
         <p class="bi-lede">{t.lede}</p>
-        <a class="bi-rss" href={t.rss}><i class="ph ph-rss" aria-hidden="true"></i>{t.rssLabel}</a>
       </div>
     </section>
 
-    {/* 종류 탭 + 검색 */}
+    {/* 종류 탭 + 검색 · RSS */}
     <div class="bi-bar">
       <div class="ind-container bi-bar-inner">
         <nav class="bi-tabs" aria-label={t.tabs}>
@@ -128,12 +127,17 @@ const labels = JSON.stringify({
             <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}<span class="bi-tab-count">{g.total}</span></a>
           ))}
         </nav>
-        <label class="bi-search">
-          <span class="bi-sr">{t.search}</span>
-          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" placeholder={t.search} autocomplete="off" id="bi-q" />
-          <kbd class="bi-kbd" aria-hidden="true">/</kbd>
-        </label>
+        {/* 검색 · RSS 는 한 덩어리로 묶어 오른쪽 끝에 붙인다 — 탭과 이 둘 사이만
+            벌어지고, 검색과 RSS 는 붙어 선다. */}
+        <div class="bi-bar-right">
+          <label class="bi-search">
+            <span class="bi-sr">{t.search}</span>
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" placeholder={t.search} autocomplete="off" id="bi-q" />
+            <kbd class="bi-kbd" aria-hidden="true">/</kbd>
+          </label>
+          <a class="bi-rss" href={t.rss}><i class="ph ph-rss" aria-hidden="true"></i>{t.rssLabel}</a>
+        </div>
       </div>
     </div>
 

@@ -80,8 +80,10 @@
   .blog-list.res-page .ind-hero { padding-bottom: 32px; }
 }
 
-/* RSS 구독 — 소개 문장 아래 작은 글자 링크. */
-.bi-rss { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--text-muted); transition: color .15s; }
+/* 검색 · RSS 묶음 — 탭 줄의 오른쪽 끝. */
+.bi-bar-right { display: flex; align-items: center; gap: 16px; flex: none; }
+/* RSS 구독 — 검색칸 오른쪽 작은 글자 링크. */
+.bi-rss { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 14px; font-weight: 500; color: var(--text-muted); white-space: nowrap; transition: color .15s; }
 .bi-rss:hover { color: var(--accent-ink); }
 .bi-rss i { font-size: 15px; }
 /* 검색 단축키 표시. 검색어가 들어가면 자리를 내준다. 터치 화면에는 키보드가 없어 감춘다. */
