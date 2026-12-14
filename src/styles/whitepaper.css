@@ -16,7 +16,7 @@
   /* 밑색은 자료마다 다르다(content/whitepapers/*.md 의 coverColor).
      밝은 회색 계열이다 — 리소스 목록의 자료 카드와 같은 값이라, 카드에서 눌러
      들어왔을 때 색이 끊기지 않는다. 글자색은 cover-tone.ts 가 고른다. */
-  background: var(--cover-bg, #E3E7EC);
+  background: var(--cover-bg, #EFF2F5);
 }
 @media (max-width: 900px) { .wp-thumb { margin-top: 50px; } }
 

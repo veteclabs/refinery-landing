@@ -18,8 +18,8 @@ export type ResItem = {
   href: string;
   /** 표지 밑색(hex). 사진 대신 단색 면을 깐다 — 자료마다 다른 색을 준다.
       밝은 회색 계열이다 — 인사이트 표지(어두운 먹색)와 명암으로 갈린다.
-      두 값은 팔레트에 이미 있는 것이다(--border #E3E7EC · --border2 #C8CED5) —
-      새 색을 들이지 않는다. 자료가 늘면 밝기를 한 단씩 내린다.
+      데이터 통합 #EFF2F5 는 팔레트의 --bg-card 그대로이고, AI 에이전트 #E0E5EA 는
+      그보다 한 단 내린 값이다. 자료가 늘면 같은 폭으로 한 단씩 더 내린다.
       ⚠️ 밝은 면이라 글자는 잉크색이 된다(cover-tone.ts 가 고른다). 라벨 박스 ·
          백서 히어로의 원판 빛도 data-tone 으로 밝은 면 쪽 값이 쓰인다.
       ⚠️ 백서 상세 표지(content/whitepapers/*.md 의 coverColor)와 같은 값을 쓴다 —
@@ -37,7 +37,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: '파이프 연결과 온톨로지의 차이, 두 가지 도입 경로',
       kind: '백서',
       href: '/whitepapers/data-integration',
-      coverColor: '#E3E7EC',
+      coverColor: '#EFF2F5',
       cover: '데이터 통합',
     },
     {
@@ -45,7 +45,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: '출처 있는 답변과 온프레미스 배포, 도입 준비 순서',
       kind: '백서',
       href: '/whitepapers/ai-agent',
-      coverColor: '#C8CED5',
+      coverColor: '#E0E5EA',
       cover: 'AI 에이전트',
     },
   ],
@@ -55,7 +55,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: 'Pipes versus ontology, and the two paths to adoption',
       kind: 'Whitepaper',
       href: '/en/whitepapers/data-integration',
-      coverColor: '#E3E7EC',
+      coverColor: '#EFF2F5',
       cover: 'Data integration',
     },
     {
@@ -63,7 +63,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: 'Sourced answers, on-premises deployment, adoption steps',
       kind: 'Whitepaper',
       href: '/en/whitepapers/ai-agent',
-      coverColor: '#C8CED5',
+      coverColor: '#E0E5EA',
       cover: 'AI agents',
     },
   ],
