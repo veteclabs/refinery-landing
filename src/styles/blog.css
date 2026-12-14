@@ -113,7 +113,7 @@ img { max-width: 100%; height: auto; }
    맞추면 그림이 작고 가운데에 뜬다. 값은 목록 카드와 같다(res-card.css).
    ⚠️ z-index 0 이다 — 2 로 두면 표지 안 대제목을 덮는다. */
 .post-thumb .thumb-icon.is-full {
-  z-index: 0; inset: auto -12.4cqw auto auto; top: 50%; translate: 0 -50%;
+  z-index: 0; inset: auto -12.4cqw auto auto; top: 50%; translate: 0 calc(-50% + 5cqw);
   /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
   width: 90cqw; height: auto; max-width: none;
   /* 왼쪽은 구분선(46cqw)에서 끊는다. 자르지 않고 투명으로 흘려 보낸다 —
