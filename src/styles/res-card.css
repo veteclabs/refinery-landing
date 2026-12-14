@@ -383,6 +383,12 @@
     background: rgba(22, 32, 44, .14);
   }
 
+  /* 자료 표지는 글 칸이 구분선(46cqw) 앞에서 끝나고 대제목이 두 줄이다 —
+     인사이트 표지(24px)보다 한 단 작게 잡아야 두 줄이 칸 안에 들어간다.
+     padding-right 58cqw 는 글이 42cqw 에서 끊긴다는 뜻이다(구분선에서 4 띄움). */
+  .res-thumb:has(.res-cover-graphic) .res-cover { padding-right: 58cqw; }
+  .res-thumb:has(.res-cover-graphic) .res-cover-line { font-size: max(15px, 4.2cqw); }
+
   /* 종류 라벨과 주제를 한 줄에 둔다 — 「인사이트  에너지」. */
   .res-cover-meta {
     display: flex; align-items: center; gap: 2.32cqw;

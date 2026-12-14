@@ -98,6 +98,6 @@
         -1 로 두면 칸 밑색 뒤로 빠져 아예 안 보인다 — .res-thumb 는 쌓임을
         만들지 않는다(container-type 만으로는 생기지 않는다). */
   border: 1px solid rgba(22, 32, 44, .14);
-  border-radius: 4px;
+  /* 모서리는 둥글리지 않는다 — 직선 네 변이 세로 구분선과 같은 결로 읽힌다. */
 }
 

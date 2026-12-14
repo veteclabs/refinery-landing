@@ -130,6 +130,9 @@
 }
 .wp-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; }
 .wp-thumb[data-tone="white"] .wp-cover-line { color: #fff; }
+/* 글 칸은 구분선(46cqw) 앞에서 끝나고 대제목은 두 줄이다 — 자료 카드와 같은 값이다. */
+.wp-thumb:has(.wp-thumb-graphic) .wp-cover { padding-right: 58cqw; }
+.wp-thumb:has(.wp-thumb-graphic) .wp-cover-line { font-size: 4.2cqw; }
 
 /* 그라데이션 위에 얹는 무늬. 글보다는 아래(z-index 없음), 배경보다는 위다. */
 .wp-thumb-pattern {
@@ -549,6 +552,6 @@
      ⚠️ 쌓임 차례: 칸 밑색 → 이 상자(0) → 점선 · 그래픽(1) → 표지 글(2). */
   /* 밝은 면과 먹색 면을 함께 지나는 선이라 브랜드 하늘색 반투명을 쓴다. */
   border: 1px solid rgba(22, 32, 44, .14);
-  border-radius: 4px;
+  /* 모서리는 둥글리지 않는다 — 직선 네 변이 세로 구분선과 같은 결로 읽힌다. */
 }
 
