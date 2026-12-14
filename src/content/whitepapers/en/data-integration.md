@@ -8,7 +8,7 @@ kind: "Whitepaper"
 topic: "Data integration"
 sub: "Sites do not lack data. The problem is that it is scattered.<br>This paper goes beyond connecting pipes to how meaning is given to data."
 hero: "obj"
-coverColor: "#1E2632"
+coverColor: "#E3E7EC"
 lang: "en"
 summary:
   - "The real problem with industrial data is not scarcity but <strong>scatter and missing context</strong>."

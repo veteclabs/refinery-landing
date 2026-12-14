@@ -8,7 +8,7 @@ kind: "백서"
 topic: "AI 에이전트"
 sub: "대시보드의 숫자는 판단을 대신하지 못합니다.<br>온톨로지 위에서 추론하고 근거를 함께 제시하는 AI 에이전트를 정리합니다."
 hero: "art"
-coverColor: "#2B3543"
+coverColor: "#C8CED5"
 lang: "ko"
 summary:
   - "대시보드는 숫자를 보여줄 뿐 무엇을 ⁠· 왜 ⁠· 어떻게라는 <strong>판단</strong>은 사람의 몫으로 남깁니다."
