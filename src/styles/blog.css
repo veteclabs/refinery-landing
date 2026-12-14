@@ -156,11 +156,7 @@ img { max-width: 100%; height: auto; }
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
   content: ''; position: absolute; z-index: -1;
   inset: 0 auto 0 0; width: 52cqw;
-  background: linear-gradient(to right in oklab,
-    rgba(43, 98, 168, .50) 0%,
-    rgba(43, 98, 168, .30) 45%,
-    rgba(43, 98, 168, .10) 75%,
-    rgba(43, 98, 168, 0) 100%);
+  background: linear-gradient(to right in oklab, #16365C 0%, #2B62A8 52%, #76A6D7 100%);
 }
 
 /* 표지 라벨 — 목록 카드(.res-cover-kind)와 같은 박스다. 둥글기 6px 은 헤더 CTA
