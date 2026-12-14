@@ -157,10 +157,10 @@ img { max-width: 100%; height: auto; }
   content: ''; position: absolute; z-index: -1;
   inset: 0 auto 0 0; width: 46cqw;
   background: linear-gradient(to right in oklab,
-    rgba(43, 98, 168, .50) 0%,
-    rgba(43, 98, 168, .30) 45%,
-    rgba(43, 98, 168, .10) 75%,
-    rgba(43, 98, 168, 0) 100%);
+    rgba(118, 166, 215, .50) 0%,
+    rgba(118, 166, 215, .30) 45%,
+    rgba(118, 166, 215, .10) 75%,
+    rgba(118, 166, 215, 0) 100%);
 }
 
 /* 표지 라벨 — 목록 카드(.res-cover-kind)와 같은 박스다. 둥글기 6px 은 헤더 CTA

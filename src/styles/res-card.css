@@ -279,10 +279,10 @@
     content: ''; position: absolute; z-index: -1;
     inset: 0 auto 0 0; width: 46cqw;
     background: linear-gradient(to right in oklab,
-      rgba(43, 98, 168, .50) 0%,
-      rgba(43, 98, 168, .30) 45%,
-      rgba(43, 98, 168, .10) 75%,
-      rgba(43, 98, 168, 0) 100%);
+      rgba(118, 166, 215, .50) 0%,
+      rgba(118, 166, 215, .30) 45%,
+      rgba(118, 166, 215, .10) 75%,
+      rgba(118, 166, 215, 0) 100%);
   }
   /* 크기는 카드 소제목(.res-card p, 15px)보다 한 단계 작은 14px이다. */
   /* 표지 라벨 — 글 · 자료의 종류(인사이트 · 가이드 · 백서)를 담는 알약 박스다.
