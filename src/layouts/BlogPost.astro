@@ -163,6 +163,8 @@ const jsonLd = {
               {/* 표지 라벨 — 글의 종류다(목록 카드 · 자료 카드와 같은 값).
                   전에는 첫 태그(#에너지)라 글마다 다른 말이 올라왔다. */}
               {category && !hideCoverKind && <span class="post-cover-kind">{category}</span>}
+              {/* 대제목 위 리파이너리 심볼 — 목록 카드와 같은 규칙이다. */}
+              {coverIcon && coverIconAt === 'full' && <BrandMark class="post-cover-mark" />}
               {/* 주제를 대제목 앞에 붙인다 — 「에너지, 낭비는 어디에 숨어 있나」.
                   목록 카드와 같은 값(첫 태그)이다. */}
               {coverTitle && (

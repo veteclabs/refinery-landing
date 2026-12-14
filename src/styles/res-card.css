@@ -193,13 +193,13 @@
      무엇인지 읽히지 않았다. 선에 닿되 형태는 남는 선이 이 값이다.
      세로는 top 50% + translate 로 맞춘다 — 그림 속 내용이 원본 세로의 29.9~69.1%,
      즉 거의 한가운데라 상자를 가운데에 두면 내용도 가운데에 선다.
-     거기서 5cqw 만큼 아래로 내린다. ⚠️ % 가 아니라 cqw 다 — % 는 칸 높이를 세는데
+     거기서 10cqw 만큼 아래로 내린다. ⚠️ % 가 아니라 cqw 다 — % 는 칸 높이를 세는데
      목록 카드는 16:10 · 글 상세는 16:9 라 내리는 양이 달라진다.
      목록 카드(16:10)와 글 상세(16:9) 둘 다 이 한 줄로 맞는다.
      ⚠️ z-index 0 이다. 모서리 · 가운데 아이콘은 글자 위(2)에 놓이지만 전면 그래픽은
      밑면이라, 2 로 두면 표지 안 대제목을 덮는다. */
   .blog-list .res-thumb img.thumb-icon.is-full {
-    z-index: 0; inset: auto -12.4cqw auto auto; top: 50%; translate: 0 calc(-50% + 5cqw);
+    z-index: 0; inset: auto -12.4cqw auto auto; top: 50%; translate: 0 calc(-50% + 10cqw);
     /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
     width: 90cqw; height: auto; max-width: none;
     /* 왼쪽은 구분선(46cqw)에서 끊는다. 자르지 않고 투명으로 흘려 보낸다 —
@@ -272,6 +272,13 @@
     align-self: flex-start; white-space: nowrap;
     padding: 4px 11px; border-radius: 6px;
     background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
+  }
+  /* 대제목 위 리파이너리 심볼. 라벨 박스와 대제목 사이에 선다.
+     크기는 칸 폭 비율(cqw)로 — 라벨 글자(3.655cqw)보다 한 단 크다.
+     ⚠️ flex 세로 칸이라 align-self 를 주지 않으면 심볼이 칸 폭만큼 늘어난다. */
+  .res-cover-mark {
+    align-self: flex-start; flex: none;
+    width: 5.6cqw; height: auto; color: #fff;
   }
   /* 표지 줄은 카드 아래 대제목(20px)보다 크게 둔다 — 카드에서 먼저 읽히는 자리다.
      줄바꿈은 cover 값 안의 <br>로 명시한다(마크업 안의 개행은 공백으로 합쳐진다). */
