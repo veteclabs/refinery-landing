@@ -19,10 +19,10 @@
 .bi-search input::placeholder { color: var(--text-muted); }
 .bi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ── 대표 글 ── 가장 최신 1편. 표지를 왼쪽에 크게 두고 오른쪽에 글을 놓는다.
-   1.3fr : 1fr 은 표지가 먼저 읽히되 글이 좁아 접히지 않는 비율이다. */
+/* ── 대표 글 ── 가장 최신 1편. 글을 왼쪽에 두고 표지를 오른쪽에 크게 놓는다.
+   1fr : 1.3fr 은 표지가 더 넓되 글이 좁아 접히지 않는 비율이다. */
 .bi-featured { padding-top: 56px; }
-.bi-feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.bi-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: center; }
 .blog-list .bi-feature .res-thumb { margin: 0; border-radius: var(--radius); }
 .bi-feature-body { min-width: 0; word-break: keep-all; overflow-wrap: break-word; }
 .bi-feature-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--text-muted); }
@@ -38,6 +38,9 @@
 @media (max-width: 900px) {
   .bi-featured { padding-top: 40px; }
   .bi-feature { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* 한 줄로 쌓이면 표지를 위로 올린다 — 아래 격자 카드와 같은 차례(표지 → 글)다.
+     가로로 설 때만 글이 먼저다. */
+  .blog-list .bi-feature .res-thumb { order: -1; }
 }
 
 /* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 검색 · 주소 결과에만 쓴다. */

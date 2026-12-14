@@ -127,8 +127,8 @@ const labels = JSON.stringify({
       {featured && (
         <section class="bi-featured" aria-label={t.latest}>
           <div class="ind-container">
+            {/* 글이 왼쪽 · 표지가 오른쪽이다. 마크업 차례도 보이는 차례와 같게 둔다. */}
             <a class="bi-feature" href={postHref(featured)}>
-              <BlogThumb post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
               <div class="bi-feature-body">
                 <div class="bi-feature-meta">
                   <time datetime={featured.data.pubDate.toISOString()}>{formatPostDate(featured.data.pubDate, lang)}</time>
@@ -139,6 +139,7 @@ const labels = JSON.stringify({
                 <h2>{featured.data.title}</h2>
                 <p>{featured.data.description}</p>
               </div>
+              <BlogThumb post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
             </a>
           </div>
         </section>
