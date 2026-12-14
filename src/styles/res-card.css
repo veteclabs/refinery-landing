@@ -382,7 +382,7 @@
     content: ''; position: absolute; z-index: -1;
     /* 위아래는 안쪽 테두리 상자(inset 4.2cqw)에 맞춘다 — 선 셋이 한 틀로 읽힌다. */
     top: 4.2cqw; bottom: 4.2cqw; left: 46cqw; width: 1px;
-    background: rgba(128, 165, 211, .45);
+    background: rgba(22, 32, 44, .14);
   }
 
   /* 종류 라벨과 주제를 한 줄에 둔다 — 「인사이트  에너지」. */
