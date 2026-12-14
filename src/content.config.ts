@@ -85,6 +85,9 @@ const whitepapers = defineCollection({
     kind: z.string(),
     /** 태그라인 오른쪽 — 주제(데이터 통합 · AI 에이전트). */
     topic: z.string(),
+    /** 표지 안 대제목. 말은 title 과 같고 <br>로 줄만 더 잘게 나눈다 —
+        표지 글 칸이 좁아 h1 의 줄 나눔으로는 구분선에 닿는다. 없으면 title 을 쓴다. */
+    coverTitle: z.string().optional(),
     /** 표지 오른쪽에 놓는 그래픽. 있으면 hero 의 3D 그림 대신 이것이 쓰인다. */
     coverGraphic: z.string().optional(),
     /** 그래픽의 폭 · 왼쪽 자리(cqw). 내용이 구분선(46cqw)을 넘지 않도록 낱개로 잡는다. */

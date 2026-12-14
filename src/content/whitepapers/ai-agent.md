@@ -7,6 +7,7 @@ jsonLdDescription: "대시보드의 숫자는 판단을 대신하지 못합니�
 kind: "백서"
 topic: "AI 에이전트"
 sub: "대시보드의 숫자는 판단을 대신하지 못합니다.<br>온톨로지 위에서 추론하고 근거를 함께 제시하는 AI 에이전트를 정리합니다."
+coverTitle: "근거를 들어<br>판단을 돕는<br>산업 AI"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicW: 73.8
 coverGraphicX: 27.4

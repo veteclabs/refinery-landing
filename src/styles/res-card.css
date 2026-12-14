@@ -284,11 +284,18 @@
      ⚠️ 그래픽이 없는 표지(자료 · 사진 표지)에는 깔지 않는다 — :has() 로 가른다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover::after {
     content: ''; position: absolute; z-index: -1;
-    inset: 0 auto 0 0; width: 58cqw;
+    inset: 0 auto 0 0; width: 78cqw;
     background: linear-gradient(to right in oklab,
       rgba(118, 166, 215, 1) 0%,
-      rgba(118, 166, 215, .30) 45%,
-      rgba(118, 166, 215, .10) 75%,
+      rgba(118, 166, 215, .991) 10%,
+      rgba(118, 166, 215, .942) 20%,
+      rgba(118, 166, 215, .837) 30%,
+      rgba(118, 166, 215, .683) 40%,
+      rgba(118, 166, 215, .5) 50%,
+      rgba(118, 166, 215, .317) 60%,
+      rgba(118, 166, 215, .163) 70%,
+      rgba(118, 166, 215, .058) 80%,
+      rgba(118, 166, 215, .009) 90%,
       rgba(118, 166, 215, 0) 100%);
   }
   /* 크기는 카드 소제목(.res-card p, 15px)보다 한 단계 작은 14px이다. */
@@ -310,6 +317,33 @@
     left: var(--g-x, 0cqw); top: 50%; translate: 0 -50%;
     width: var(--g-w, 100cqw); height: auto; max-width: none;
     object-fit: fill;
+  }
+
+  /* 그래픽 뒤 배경 — 그림 한가운데로 모이는 점선.
+     동심원을 그리고 conic mask 로 끊어 점선으로 만든다. 거기에 바깥으로 흐려지는
+     mask 를 겹쳐(intersect) 가장자리에 테가 생기지 않게 한다.
+   ⚠️ 흐려지는 mask 는 25.5cqw 에서 0 이다. 이 칸의 가장 가까운 가장자리(오른쪽
+      26.5cqw)보다 먼저 끝나야 점선이 표지 테두리에서 뚝 잘리지 않는다. 상세는
+      16:9 라 위아래가 28.1cqw 로 더 가깝지도 않다 — 오른쪽이 늘 기준이다.
+     (뻗는 선 + 동심원 mask 로 하면 방사형 점선이 된다 — 둘을 맞바꾼 꼴이다.)
+     구분선(46cqw) 오른쪽에만 깐다 — 왼쪽 글 자리까지 선이 뻗으면 구분선이 무의미해진다.
+   모이는 자리는 그래픽 내용의 가운데다. 표지 기준 73.5cqw 인데 이 칸이 46cqw 에서
+   시작하므로 27.5cqw 로 적는다(cqw 는 이 칸이 아니라 표지 폭을 센다 — 73.5 로 적으면
+   119.5cqw 자리가 되어 화면 밖으로 나간다).
+     ⚠️ 그래픽보다 뒤에 서야 한다. 둘 다 z-index: 0 이고 ::before 가 DOM 에서 앞서므로
+        먼저 그려진다 — 그래픽에 z-index 를 올리면 이 순서가 깨진다. */
+  .res-thumb:has(.res-cover-graphic)::before {
+    content: ''; position: absolute; z-index: 0; inset: 0 0 0 46cqw; pointer-events: none;
+    background: repeating-radial-gradient(circle at 27.5cqw 50%,
+      rgba(118, 166, 215, .55) 0 .22cqw, transparent .22cqw 3.1cqw);
+    -webkit-mask-image:
+      repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
+      radial-gradient(circle at 27.5cqw 50%, #000 0 7cqw, rgba(0,0,0,.92) 12cqw, rgba(0,0,0,.62) 17cqw, rgba(0,0,0,.26) 21.5cqw, transparent 25.5cqw);
+    mask-image:
+      repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
+      radial-gradient(circle at 27.5cqw 50%, #000 0 7cqw, rgba(0,0,0,.92) 12cqw, rgba(0,0,0,.62) 17cqw, rgba(0,0,0,.26) 21.5cqw, transparent 25.5cqw);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
 
   /* 글과 그래픽 사이 세로 구분선. 인사이트 표지의 브랜드색 면이 끝나는 자리(46cqw)와

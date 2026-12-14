@@ -159,11 +159,18 @@ img { max-width: 100%; height: auto; }
 /* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
   content: ''; position: absolute; z-index: -1;
-  inset: 0 auto 0 0; width: 58cqw;
+  inset: 0 auto 0 0; width: 78cqw;
   background: linear-gradient(to right in oklab,
     rgba(118, 166, 215, 1) 0%,
-    rgba(118, 166, 215, .30) 45%,
-    rgba(118, 166, 215, .10) 75%,
+    rgba(118, 166, 215, .991) 10%,
+    rgba(118, 166, 215, .942) 20%,
+    rgba(118, 166, 215, .837) 30%,
+    rgba(118, 166, 215, .683) 40%,
+    rgba(118, 166, 215, .5) 50%,
+    rgba(118, 166, 215, .317) 60%,
+    rgba(118, 166, 215, .163) 70%,
+    rgba(118, 166, 215, .058) 80%,
+    rgba(118, 166, 215, .009) 90%,
     rgba(118, 166, 215, 0) 100%);
 }
 

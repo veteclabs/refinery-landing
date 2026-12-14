@@ -7,6 +7,7 @@ jsonLdDescription: "Numbers on a dashboard cannot make the judgment for you. Thi
 kind: "Whitepaper"
 topic: "AI agent"
 sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper sets out an AI agent that reasons over an ontology and shows its evidence."
+coverTitle: "AI that helps<br>you decide,<br>with the<br>evidence shown"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicW: 73.8
 coverGraphicX: 27.4
