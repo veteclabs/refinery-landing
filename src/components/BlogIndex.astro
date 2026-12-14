@@ -6,7 +6,7 @@
  *   히어로 → 종류 탭 + 검색 → 격자 하나(자료 + 글)
  *   - 종류로 섹션을 끊지 않는다. 항목이 일곱이던 때 「가이드 1」「소식 1」이 카드 한 장짜리
  *     섹션이 되어 비어 보였다. 종류는 카드 위 라벨로만 남긴다.
- *   - 「전체」는 말 그대로 한 덩어리다. 자료를 따로 떼면 탭의 「백서」와 하는 일이 겹친다.
+ *   - 「전체」는 말 그대로 한 덩어리다. 자료를 따로 떼면 탭의 「자료」와 하는 일이 겹친다.
  *     ⚠️ 자료에는 날짜가 없어(resources.ts) 글과 날짜순으로 섞을 수 없다. 격자 맨 앞에 둔다.
  *     아래 결과 격자도 같은 차례라 탭 · 검색을 오갈 때 카드 순서가 바뀌지 않는다.
  *   - 탭을 고르거나 검색어를 넣으면 이 둘을 감추고, 조건에 맞는 카드만 한 그리드로 보인다.
@@ -42,9 +42,10 @@ const t = ko
       canonical: '/blog',
       h1: '리소스',
       lede: '백서와 현장 노트를 한곳에 모았습니다. 산업 데이터와 AI 에이전트, 현장 운영에 대한 자료와 인사이트입니다.',
-      /* ⚠️ 종류 이름이다. 지금은 백서뿐이라 '백서' 로 두었다 —
-         리포트 · 영상이 들어오면 '자료' 처럼 넓은 이름으로 바꾼다. */
-      resources: '백서',
+      /* ⚠️ 종류 이름이다. 낱개의 종류(백서 · 리포트 · 영상)를 덮는 넓은 이름을 쓴다 —
+         카드 표지에 적히는 이름(resources.ts 의 kind)은 그대로 '백서' 다.
+         탭 「자료」 안에 표지가 「백서」인 카드가 들어가는 것이 맞다. */
+      resources: '자료',
       all: '전체',
       tabs: '글 종류',
       search: '글 검색',
@@ -60,7 +61,7 @@ const t = ko
       canonical: '/en/blog',
       h1: 'Resources',
       lede: 'Whitepapers and field notes in one place, on industrial data, AI agents and field operations.',
-      resources: 'Whitepapers',
+      resources: 'Papers',
       all: 'All',
       tabs: 'Post types',
       search: 'Search posts',
