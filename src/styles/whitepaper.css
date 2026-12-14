@@ -1,20 +1,44 @@
 /* 백서(롱폼) 스타일 — 랜딩과 동일한 브랜드 토큰. industry.css의 컨테이너/버튼/CTA와 함께 사용. */
-/* ───────── 히어로 — /why-refinery(플랫폼 개요)와 같은 글자 규격·여백 ─────────
-   배경 이미지는 아직 없다. 밑판만 어두운 면(#191F27)으로 두고, 이미지가 정해지면
-   이 위에 절대배치로 얹는다(position: relative는 그때를 위해 남겨둔다). */
-.wp-hero {
+/* ───────── 표지 카드 ─────────
+   블로그 글의 표지 칸(.post-thumb)과 같은 자리 · 같은 규격이다 — 기둥 폭(820px)
+   안에서 16:9, 라운드 12px, 위 여백 110px. 예전에는 화면 끝까지 가는 히어로 띠였고
+   그 안에 태그라인 · 대제목 · 부제까지 들어 있었다(그 글들은 이제 표지 아래 머리글로
+   내려갔다).
+   ⚠️ 안의 그림 자리값(%)은 모두 이 칸을 기준으로 다시 잡은 값이다. 띠 시절 값을
+      그대로 쓰면 칸이 좁아진 만큼 그림이 글자 위로 올라온다. */
+.wp-thumb {
+  /* 위 여백 110px · 16:9 · 라운드 — 블로그 글 표지와 같은 값이다. */
+  margin-top: 110px; aspect-ratio: 16 / 9;
+  /* 표지 안 글자를 칸 폭에 대한 비율로 잡기 위한 기준(아래 cqw 값들이 이 칸을 센다). */
+  container-type: inline-size;
   position: relative; overflow: hidden;
-  /* 절 머리 띠(.wp-md h2)와 같은 방사형 그라데이션. 밝은 부분이 오른쪽 아래
+  border-radius: var(--radius, 12px);
+  /* 절 머리 띠(.wp-md h2) · CTA와 같은 방사형 그라데이션. 밝은 부분이 오른쪽 아래
      모서리에 모이고 왼쪽 위로 갈수록 어두워진다 — 글이 놓이는 왼쪽이 가장 어둡다.
      ⚠️ 팔레트에 500만 hex가 적혀 있어 어두운/밝은 끝 값은 추정치다. */
-  padding: 180px 0 100px; border-bottom: none;
   background: radial-gradient(125% 190% at 100% 100%,
     #D5E4F7 0%, #9CC2E7 12%, #4E86CA 30%, #2B62A8 48%, #1B4374 70%, #16365C 100%);
   background: radial-gradient(125% 190% at 100% 100% in oklab,
     #D5E4F7 0%, #9CC2E7 12%, #4E86CA 30%, #2B62A8 48%, #1B4374 70%, #16365C 100%);
 }
+@media (max-width: 900px) { .wp-thumb { margin-top: 50px; } }
+
+/* 표지 안 글 — 자리 · 크기 규칙은 블로그 글 표지(.post-cover)와 똑같다.
+   크기를 px이 아니라 칸 폭 비율(cqw)로 잡아, 칸이 좁아져도 카드와 같은 생김새가 된다.
+     종류 14/383 = 3.655cqw · 주제 24 → 6.266 · 사이 8 → 2.089
+     안여백 28/22/28/30 → 7.311 / 5.744 / 7.311 / 7.833
+   글자는 늘 흰색이다 — 밑면이 짙은 파랑 그라데이션으로 고정이라 판정할 것이 없다. */
+.wp-cover {
+  position: absolute; inset: 0; z-index: 2;
+  padding: 7.311cqw 5.744cqw 7.311cqw 7.833cqw;
+  display: flex; flex-direction: column; gap: 2.089cqw;
+  pointer-events: none;
+}
+.wp-cover-kind { font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em; color: #fff; }
+.wp-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #fff; }
+
 /* 그라데이션 위에 얹는 무늬. 글보다는 아래(z-index 없음), 배경보다는 위다. */
-.wp-hero-pattern {
+.wp-thumb-pattern {
   /* 세로를 기준으로 크기를 정하고 가로는 비율대로 따라온다.
      cover로 칸을 채우면 화면 폭이 바뀔 때마다 칸 비율이 달라져 잘리는 곳이
      매번 달라졌다 — 무늬 모양이 화면마다 변해 보이던 이유다.
@@ -29,185 +53,118 @@
   opacity: .55;
   pointer-events: none; user-select: none;
 }
-/* 무늬와 같은 칸·같은 기준. 마크업에서 무늬 뒤에 오므로 그 위에 그려지고,
-   글(.ind-container, z-index 1)보다는 아래다.
-   오브젝트는 배경이 아니라 그림이라 투명도를 걸지 않는다. */
-/* 원본의 투명 여백을 잘라내고 오브젝트 덩어리만 남겼으므로(2355x1404),
-   칸을 따로 두지 않고 세로 크기만 정해 오른쪽에 붙인다. */
-.wp-hero-objects {
-  position: absolute; right: 6%; left: auto; top: 50%;
-  /* 박스 중앙이 아니라 글과 같은 선에 맞춘다.
-     히어로 안여백이 위 180 / 아래 100으로 다르므로 글 덩어리의 중앙은
-     박스 중앙보다 (180-100)/2 = 40px 아래에 있다. 그만큼 내린다.
-     (고정 헤더 70px이 위를 덮고 있어, 박스 중앙에 두면 위로 치우쳐 보인다) */
-  translate: 0 calc(-50% + 40px);
-  /* 비율은 원본에서 세 덩어리를 감싸던 상자(2144x1248)와 같고, 안의 %값이
-     그 상자 안에서의 원래 자리다 — 크기가 변해도 셋의 배치는 유지된다. */
-  height: 62%; aspect-ratio: 2144 / 1248;
+/* ── 표지 안의 그림 ──
+   칸이 늘 16:9라, 자리·크기를 모두 %로 잡으면 화면 폭이 변해도 구도가 똑같다.
+   (띠 시절에는 폭만 늘어나고 높이는 그대로여서 구간마다 규칙을 따로 뒀다 —
+   1439 · 1279 · 900 · 889px 네 벌을 여기서 걷어냈다.)
+   왼쪽 위는 표지 글(.wp-cover)의 자리다. 그림은 그 오른쪽·아래로만 놓는다. */
+
+/* 데이터 통합 — 오브젝트 셋. 원본의 투명 여백을 잘라내고 덩어리만 남겼으므로
+   (2355x1404), 칸을 따로 두지 않고 세로 크기만 정해 오른쪽에 붙인다.
+   비율은 원본에서 셋을 감싸던 상자(2144x1248)와 같고, 안의 %값이 그 상자
+   안에서의 원래 자리다 — 크기가 변해도 셋의 배치는 유지된다.
+     height 63% · top 26% 는 두 조건에서 나온 값이다.
+     ① 막대그래프 왼쪽 끝이 표지 글 오른쪽 끝(약 390px)보다 오른쪽에 있을 것
+     ② 파이 리포트가 표지 밑단에서 제 높이의 20%쯤 잘릴 것(띠 시절과 같은 잘림) */
+.wp-thumb-objects {
+  position: absolute; right: 2%; left: auto; top: 26%;
+  height: 63%; aspect-ratio: 2144 / 1248;
   pointer-events: none; user-select: none;
 }
 /* 오브젝트 하나하나. left·top·width만 고치면 그 하나만 움직인다.
-   기본값은 원본에서의 자리다. */
-/* AI 에이전트 백서의 히어로 그림 칸. 반투명 원판과 아이콘 두 장을 겹쳐 놓는다.
-   칸의 비율은 원본 캔버스에서 둘을 감싸던 상자(3088x3084)와 같고,
-   안의 %값이 그 상자 안에서의 원래 자리다 — 크기가 변해도 둘의 관계는 그대로다.
-   세로 크기만 정해 오른쪽에 붙인다 — 데이터 통합의 오브젝트 칸과 같은 방식이다.
-   +40px은 그쪽과 같은 보정이다: 히어로 안여백이 위 180 / 아래 100이라
-   글 덩어리의 중앙이 박스 중앙보다 그만큼 아래에 있다. */
-.wp-hero-art {
-  position: absolute; right: 10%; left: auto; top: 50%;
-  translate: 0 calc(-50% + 40px);
-  /* 원판 바깥쪽은 거의 보이지 않는 옅은 빛이라 히어로 밖으로 조금 넘겨도 된다.
-     아이콘(칸의 13.4~86.6% 구간)만 온전히 들어가면 된다. */
-  height: 104%; aspect-ratio: 3088 / 3084;
-  pointer-events: none; user-select: none;
-}
-.wp-art-glow, .wp-art-icons { position: absolute; height: auto; max-width: none; }
-/* 원판만 칸보다 크게 키운다. 폭을 키운 만큼 절반씩 왼쪽·위로 당겨
-   중심(칸의 50%, 50%)은 그대로 두므로 아이콘과의 관계가 틀어지지 않는다.
-   185%면 -42.5%씩이다. 칸 밖으로 나가는 부분은 히어로가 잘라낸다.
-   투명도 .55는 데이터 통합 백서의 네모 무늬(.wp-hero-pattern)와 같은 값이다 —
-   두 히어로의 배경 요소가 같은 세기로 깔린다. */
-.wp-art-glow { left: -42.5%; top: -42.5%; width: 185%; opacity: .55; }
-/* 아이콘은 원본(76.30%)보다 조금 줄여 71.7%로 둔다 — 1440·1280에서 폭 390px다.
-   줄인 만큼 left·top을 다시 잡아 중심(칸의 48.5%, 50.0%)은 그대로 둔다 —
-   원판과의 관계가 유지된다. 세로는 71.7 * (2259/2355) = 68.85%다. */
-.wp-art-icons { left: 12.66%; top: 15.58%; width: 71.7%; }
-@media (max-width: 1439px) { .wp-hero-art { right: 6%; } }
-@media (max-width: 900px) { .wp-hero-art { translate: 0 calc(-50% + 24px); } }
-/* 1280px 미만은 글 옆에 자리가 없다. 오브젝트와 같은 방식으로 글 아래 오른쪽에
-   내려놓는다(.wp-hero--art가 히어로를 세로 흐름으로 바꾼다). */
-@media (max-width: 1279px) {
-  /* 아래 여백을 0으로 둬야 그림이 히어로 밑단에 걸쳐 잘린다. */
-  .wp-hero--art { display: flex; flex-direction: column; padding-bottom: 0; }
-  .wp-hero--art > .ind-container { order: 0; }
-  .wp-hero-art {
-    order: 1; position: relative; inset: auto; translate: none;
-    /* 칸에는 아이콘 바깥으로 옅은 빛이 넓게 둘러 있어, 보이는 그림은 칸보다
-       한참 작다. 넓은 화면과 비슷한 크기로 보이려면 칸을 더 크게 잡아야 한다. */
-    height: auto; width: 58%; max-width: 480px;
-    /* 오른쪽·아래로 밀어 원판이 화면 오른쪽 끝과 히어로 밑단에 걸쳐 잘리게 한다
-       (약 30%씩). 아이콘은 그 안에 온전히 남는다.
-       ⚠️ 마진 %는 화면 폭 기준인데 칸은 max-width 480px에서 멈춘다 —
-       %만 쓰면 넓은 쪽(1024~1279)에서 밀림이 칸에 비해 과해져 아이콘까지
-       잘렸다. 칸이 480px로 고정되는 구간(687~1279)에서는 62px으로 묶고,
-       칸이 화면을 따라 줄어드는 686px 아래에서만 9%로 따라가게 한다
-       (둘 다 칸 폭의 약 13%다). */
-    margin: 12px max(-62px, -9%) max(-62px, -9%) auto;
-  }
-}
-@media (max-width: 900px) { .wp-hero-art { width: 70%; } }
-
+   값은 원본에서의 자리 그대로다. */
 .wp-obj { position: absolute; height: auto; max-width: none; }
 .wp-obj-bubble { left: -7%; top: 47%; width: 26.12%; }
 /* 크기를 줄일 때 top도 같이 내려 아래끝을 제자리에 둔다.
    28% -> 26%면 세로가 3.4%(칸 기준)만큼 짧아지므로 top을 그만큼 더한다. */
 .wp-obj-chart  { left: 20%; top: 4.4%; width: 26%; }
-/* 파이 리포트만 크게 키우고 아래로 내려 히어로 밑단에서 잘리게 둔다.
-   칸은 자르지 않고 히어로(.wp-hero)의 overflow: hidden이 잘라낸다. */
+/* 파이 리포트만 크게 키우고 아래로 내려 표지 밑단에서 잘리게 둔다.
+   칸은 자르지 않고 표지 칸(.wp-thumb)의 overflow: hidden이 잘라낸다. */
 .wp-obj-report { left: 30%; top: 54%; width: 58%; }
-/* 1440px 미만에서는 글과 사이가 좁아진다. 크기는 그대로 두고 오른쪽 끝으로
-   더 붙이기만 한다 — 크기나 %값을 손대면 그 구간에서만 다른 그림이 된다. */
-@media (max-width: 1439px) {
-  .wp-hero-objects { right: 2%; }
-}
-/* 좁은 화면은 안여백이 120 / 72라 그 차이의 절반은 24px이다. */
-@media (max-width: 900px) {
-  .wp-hero-objects { translate: 0 calc(-50% + 24px); }
-}
-/* 1280px 미만은 글 옆에 자리가 없다. 글 아래 오른쪽으로 내리고 크기는 화면
-   폭에 맞춰 줄인다(62%). 절대배치를 풀고 히어로를 세로 흐름으로 바꾼 뒤
-   순서만 뒤로 보낸다 — 마크업에서는 글보다 앞에 있다.
-   위의 translate(가운데 맞춤)도 여기서 반드시 풀어야 한다. 순서가 반대면
-   글 아래로 내려놓고도 제 높이의 절반만큼 위로 끌려 올라가 글을 덮는다. */
-@media (max-width: 1279px) {
-  /* 아래 여백 58px = 넓은 화면과 같은 잘림(리포트 높이의 20%)이 나오는 값이다.
-     리포트는 칸 아래로 제 높이의 34%가 넘치므로, 여백을 그만큼 좁게 두면
-     히어로 밑단이 잘라 준다. 파이 원은 11px 남기고 살아 있다. */
-  .wp-hero--obj { display: flex; flex-direction: column; padding-bottom: 58px; }
-  .wp-hero--obj > .ind-container { order: 0; }
-  .wp-hero-objects {
-    /* static이 아니라 relative다 — 안의 오브젝트가 절대배치라, 칸이 static이면
-       기준이 .wp-hero로 올라가 글 위로 흩어진다. */
-    order: 1; position: relative; inset: auto; translate: none;
-    height: auto; width: 62%; max-width: 552px;
-    margin: 34px 0 0 auto;
-  }
-}
-/* 890px 아래로는 칸이 화면 폭을 따라 줄어든다. 아래 여백을 58px에 고정해 두면
-   작아진 칸에 비해 여백이 커서 잘림이 사라지므로, 여백도 같은 비율로 줄인다.
-   7vw면 어느 폭에서든 리포트 높이의 15~20%가 잘린다.
-   ⚠️ 이 규칙은 위 1279px 블록보다 뒤에 와야 한다 — 앞에 두면 58px에 덮인다. */
-@media (max-width: 889px) {
-  .wp-hero--obj { padding-bottom: 7vw; }
-}
 
-.wp-hero > .ind-container { position: relative; z-index: 1; }
+/* AI 에이전트 — 반투명 원판과 아이콘 두 장을 한 칸에 겹쳐 놓는다.
+   칸의 비율은 원본 캔버스에서 둘을 감싸던 상자(3088x3084)와 같고,
+   안의 %값이 그 상자 안에서의 원래 자리다.
+   85%는 아이콘 왼쪽 끝이 표지 글 오른쪽 끝을 넘지 않는 크기다(104%였다). */
+.wp-thumb-art {
+  position: absolute; right: 2%; left: auto; top: 50%;
+  translate: 0 -50%;
+  height: 85%; aspect-ratio: 3088 / 3084;
+  pointer-events: none; user-select: none;
+}
+.wp-art-glow, .wp-art-icons { position: absolute; height: auto; max-width: none; }
+/* 원판만 칸보다 크게 키운다. 폭을 키운 만큼 절반씩 왼쪽·위로 당겨
+   중심(칸의 50%, 50%)은 그대로 두므로 아이콘과의 관계가 틀어지지 않는다.
+   185%면 -42.5%씩이다. 칸 밖으로 나가는 부분은 표지가 잘라낸다.
+   투명도 .55는 데이터 통합 표지의 네모 무늬(.wp-thumb-pattern)와 같은 값이다 —
+   두 표지의 배경 요소가 같은 세기로 깔린다. */
+.wp-art-glow { left: -42.5%; top: -42.5%; width: 185%; opacity: .55; }
+/* 아이콘은 원본(76.30%)보다 조금 줄여 71.7%로 둔다.
+   줄인 만큼 left·top을 다시 잡아 중심(칸의 48.5%, 50.0%)은 그대로 둔다 —
+   원판과의 관계가 유지된다. 세로는 71.7 * (2259/2355) = 68.85%다. */
+.wp-art-icons { left: 12.66%; top: 15.58%; width: 71.7%; }
 
-/* 태그라인 — /why-refinery의 .wr-tag와 같은 값.
-   하늘색은 배경 밝기와 무관하게 브랜드 값 #76A6D7 하나로 통일한다. */
-.wp-eyebrow {
-  font-size: 18px; font-weight: 600; letter-spacing: -0.2px;
-  color: #76a6d7; margin-bottom: 14px; text-transform: none;
-  display: flex; align-items: center; gap: 10px;
-}
-/* 종류와 주제를 가운데점 대신 세로선으로 나눈다. 글자가 아니라 선이라
-   글꼴에 따라 위아래로 흔들리지 않고, 높이를 글자에 맞춰 잡을 수 있다. */
-.wp-eyebrow-bar {
-  width: 2px; height: 15px; flex: none;
-  background: currentColor; opacity: .5;
-}
-.wp-title {
-  font-size: clamp(28px, 4vw, 45px); font-weight: 600;
-  letter-spacing: -0.8px; line-height: 1.3; margin-top: 0; color: #fff;
-  word-break: keep-all;
-}
-/* 크기 · 굵기 · 행간 · 색 · 최대폭 모두 /why-refinery의 .ind-lede와 같은 값이다.
-   위 여백도 그 페이지와 같은 20px으로 맞춘다(16px이었다). */
-.wp-sub {
-  margin-top: 20px; font-size: 18px; line-height: 1.7;
-  color: rgba(255,255,255,.82); max-width: 710px;
-}
-/* 칸을 600 -> 710px 으로 올린 이유: 두 문장을 <br>로 나눠 두었는데 영문은 둘째 문장이
-   칸을 넘겨 다시 감겼다 — 데이터 통합 601px(1px 초과!) · AI 에이전트 690px.
-   710px 이면 둘 다 한 줄에 들어간다(가장 긴 690 에 여유 20px).
-   국문은 492 · 507 · 318 · 523px 이라 600px 에서도 이미 한 줄이었고 변화가 없다. */
-@media (max-width: 900px) {
-  /* 아래 여백은 건드리지 않는다 — 위쪽 규칙이 리포트가 밑단에 잘리도록
-     좁게 잡아 둔 값이다. 단축 속성(padding)으로 쓰면 그 값을 덮어쓴다. */
-  .wp-hero { padding-top: 120px; }
-  .wp-sub { font-size: 16px; }
-}
-
-/* 히어로·본문·CTA가 모두 같은 세로선에서 시작하도록 컨테이너를 하나로 맞춘다.
-   공통 .ind-container는 1120/24라 헤더(1280/48)보다 안쪽에서 시작했다.
-   .wp-page 스코프라 .ind-container를 쓰는 다른 페이지에는 영향이 없다. */
-/* 한국어는 기본값(word-break: normal)에서 음절 사이 어디서나 줄이 바뀐다 —
+/* ───────── 페이지 뼈대 — 블로그 글(.blog-main--post)과 같은 값 ─────────
+   한국어는 기본값(word-break: normal)에서 음절 사이 어디서나 줄이 바뀐다 —
    '데이터를'이 '데이터'와 '를'로 갈리는 식이다. 어절 단위로만 끊는다.
    길고 끊을 곳 없는 문자열(URL 등)만 예외로 강제로 접는다. */
 .wp-page { word-break: keep-all; overflow-wrap: break-word; }
-
+/* 좌우를 헤더 · 리소스 목록과 같은 선에 맞춘다(1600 / 48).
+   공통 .ind-container는 1120/24라 헤더(1280/48)보다 안쪽에서 시작했다.
+   .wp-page 스코프라 .ind-container를 쓰는 다른 페이지에는 영향이 없다. */
 .wp-page .ind-container { max-width: 1600px; padding: 0 48px; }
-
-/* 왼쪽 목차 + 오른쪽 본문 두 단. 본문은 읽기 좋은 폭(820px)을 유지한 채
-   오른쪽 끝에 붙는다(margin-left: auto) — 목차 열이 넓어져도 본문 줄 길이는 그대로다. */
-.wp-body {
-  display: grid; grid-template-columns: 260px minmax(0, 1fr);
-  gap: 80px; align-items: start;
-  /* 위 96px — 절 사이 간격(.wp-md h2 margin-top)과 같은 값이라
-     히어로에서 본문으로 넘어가는 숨이 절과 절 사이의 숨과 같다. */
-  /* 아래 96px — 맺음말과 CTA 사이를 절 사이와 같은 숨으로 벌린다(24px이었다). */
-  padding: 96px 0;
+/* 아래 여백 110px = 표지 위 여백과 같다 — 글이 위아래 같은 간격 안에 놓인다. */
+.wp-page > .ind-container { padding-bottom: 110px; }
+@media (max-width: 900px) {
+  .wp-page .ind-container { padding-left: 24px; padding-right: 24px; }
+  .wp-page > .ind-container { padding-bottom: 50px; }
 }
-.wp-aside { position: sticky; top: 96px; }
-/* 오른쪽 붙임은 두 단 안에서만 건다. 이 스타일시트를 같이 쓰는 ai-agent는
-   아직 한 단이라, 스코프를 두지 않으면 본문이 통째로 오른쪽으로 밀린다. */
-.wp-body .wp-article { max-width: 820px; margin: 0 0 0 auto; padding: 0; }
 
-/* 요약 — 두 단 구성에서는 네 줄을 카드 하나에 담는다.
-   .wp-body 스코프라 한 단으로 쓰는 ai-agent는 지금의 편집형 리드 그대로다.
+/* 한 단이다. 목차는 아래에서 오른쪽 여백에 절대배치로 붙인다 —
+   예전 왼쪽 목차(grid 260px + 80px)는 본문을 오른쪽으로 밀어 화면 가운데가 비었다.
+   블로그 글이 먼저 걷어낸 구성이라 여기도 같게 맞춘다. */
+.wp-shell { display: block; }
+/* 본문 기둥 폭은 블로그 글(.post-shell .post)과 같은 820px이고, 가운데에 둔다. */
+.wp-shell .wp-article { max-width: 820px; margin: 0 auto; min-width: 0; }
+
+/* ───────── 머리글 — 표지 아래. 블로그 글(.post-header)과 같은 차례·여백 ───────── */
+.wp-header { padding: 40px 0 80px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+/* 위치 표시 — 리소스 / 종류. 대제목 위 한 줄. */
+.wp-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; color: var(--text-muted); }
+.wp-crumb a { transition: color .15s; }
+.wp-crumb a:hover { color: var(--text); }
+.wp-crumb span[aria-hidden] { opacity: .5; }
+/* 대제목 · 부제는 블로그 글과 같은 값이다. 짙은 면 위 흰 글자였을 때는 600 / 400으로
+   또렷했지만, 흰 바탕 검은 글자인 지금은 한 단계씩 굵어야 같은 무게로 읽힌다. */
+.wp-title {
+  font-size: clamp(28px, 4vw, 45px); font-weight: 700;
+  letter-spacing: -0.8px; line-height: 1.3; margin: 0; color: var(--text);
+}
+/* 폭 제한(짙은 면 시절 710px)은 두지 않는다 — 기둥(820px)을 그대로 쓴다. */
+.wp-sub { margin-top: 20px; font-size: 18px; font-weight: 500; line-height: 1.7; color: var(--text-muted); }
+/* 날짜 줄 자리. 백서에는 아직 날짜가 없어 링크 복사만 오른쪽 끝에 놓인다. */
+.wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+@media (max-width: 900px) { .wp-sub { font-size: 16px; } }
+
+/* ───────── 목차 — 오른쪽 여백. 블로그 글(.post-toc)과 같은 자리·같은 모양 ─────────
+   본문 기둥(820px)은 가운데 그대로 두고 남는 오른쪽 여백에만 붙는다.
+   폭은 그 여백(셸 절반 - 본문 절반 410 - 간격 32)을 넘지 않는다.
+   1280px 화면에서 150px, 넓어져도 200px까지다. 여백이 그보다 좁으면 달지 않는다. */
+.wp-toc-col { display: none; }
+@media (min-width: 1280px) {
+  .wp-shell.has-toc { position: relative; }
+  .wp-toc-col {
+    display: block; position: absolute; top: 110px; bottom: 0;   /* 110px = 표지 위 여백 */
+    left: calc(50% + 442px); width: min(200px, calc(50% - 442px));
+  }
+  .wp-toc-inner { position: sticky; top: 110px; }
+}
+.wp-toc-title { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text-muted); }
+
+/* 요약 — 네 줄을 카드 하나에 담는다.
+   요약 카드는 두 백서가 함께 쓴다.
    값은 사이트 공통 카드(.ind-card)와 같다 — 테두리 #e3e7ec, 라운드 12px. */
-.wp-body .wp-summary {
+.wp-article .wp-summary {
   background: #f6f8fa; border: none; border-radius: var(--radius, 12px);
   /* 눈에 보이는 위아래 숨을 절 머리 띠와 같게 맞춘다(위 28 · 아래 26).
      안여백을 같은 25px으로 두면 줄 간격 2가 만드는 여유(위아래 6px 안팎)
@@ -217,7 +174,7 @@
 /* 글자값은 /why-refinery 흐름 카드(.wr-story li)와 같게 맞춘다 —
    15px / 행간 1.7 / #7E8A98, 점 3px 하늘색, 점과 글 사이 8px(15px 본문에서
    띄어쓰기 두 칸). 굵게 표시한 부분(<strong>)은 그대로 둔다. */
-.wp-body .wp-summary li {
+.wp-article .wp-summary li {
   /* 줄 간격만 흐름 카드(1.7)보다 넓은 2다 — 네 항목이 gap 없이 붙어 있어
      여기서는 더 벌려야 한 덩어리로 뭉치지 않는다. */
   font-size: 15px; line-height: 2; color: #7e8a98;
@@ -225,7 +182,7 @@
 }
 /* 점은 첫 줄 글자의 세로 가운데에 놓는다. 줄 간격을 1.7에서 2로 넓히면서
    고정값(11px)이 위로 떠 보였다 — 줄 높이의 절반(0.5lh)에 점 반지름을 뺀다. */
-.wp-body .wp-summary li::before {
+.wp-article .wp-summary li::before {
   left: 1px; top: calc(0.5lh - 1.5px); width: 3px; height: 3px; background: #76a6d7;
 }
 /* 굵기만 다르고 색은 본문과 같게 둔다 — 강조가 색까지 바뀌면 목록 안에서
@@ -233,7 +190,7 @@
    대신 형광펜처럼 네모 면을 깐다. 안여백을 두지 않아 면이 글자 크기에 딱
    맞고 앞뒤 글자로 넘치지 않는다.
    줄이 바뀌어도 각 줄에 면이 그려지도록 box-decoration-break: clone을 준다. */
-.wp-body .wp-summary li strong {
+.wp-article .wp-summary li strong {
   font-weight: 600; color: inherit;
   background: #DCE8F5;
   padding: 0; margin: 0;
@@ -241,36 +198,23 @@
   box-decoration-break: clone;
 }
 /* 항목 사이도 흐름 카드와 같게 — 거기는 gap 없이 행간(1.7)만으로 벌린다. */
-.wp-body .wp-summary ul { gap: 0; }
+.wp-article .wp-summary ul { gap: 0; }
 
-/* 목록의 뼈대(표식 끄기·간격)만 남긴다. 면·글자값은 위 .wp-body 규칙이 정한다. */
+/* 목록의 뼈대(표식 끄기·간격)만 남긴다. 면·글자값은 위 .wp-article 규칙이 정한다. */
 .wp-summary ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
 .wp-summary li { position: relative; padding-left: 18px; font-size: 17px; line-height: 1.72; color: #22303F; }
 .wp-summary li::before { content: ''; position: absolute; left: 2px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: #B4B8C5; }
 
-/* 목차 — 왼쪽 열에 한 줄에 하나씩 세로로 나열한다.
-   가로로 눕히던 2단(columns: 2)과 위아래 구분선은 뺀다. */
-.wp-toc { margin: 0; border: none; padding: 0; }
-.wp-toc ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 2px; }
-.wp-toc li { font-size: 14.5px; line-height: 1.5; }
+/* 목차 항목 — 블로그 글(.post-toc)과 같은 모양이다. 왼쪽에 옅은 세로선을 긋고
+   지금 읽는 절만 그 선을 진하게 덮는다(전에는 선 없이 짧은 막대만 그렸다). */
+.wp-toc ol { margin: 0; padding-left: 0; list-style: none; border-left: 1px solid var(--border); }
+.wp-toc li + li { margin-top: 4px; }
 .wp-toc a {
-  position: relative; display: block; padding: 7px 0 7px 14px;
-  color: #494F57; text-decoration: none;
-  transition: color .15s;
+  display: block; margin-left: -1px; padding: 4px 0 4px 12px; border-left: 2px solid transparent;
+  font-size: 13px; line-height: 1.5; color: var(--text-muted); word-break: keep-all; transition: color .15s;
 }
-/* 지금 읽는 절 표시. border-left로 그리면 항목 높이(29px)를 다 채워 길어 보인다.
-   글자 한 줄 높이(16px)만큼만 그리고 세로 가운데에 둔다. */
-.wp-toc a::before {
-  content: ''; position: absolute; left: 0; top: 50%;
-  translate: 0 -50%;
-  width: 2px; height: 16px; border-radius: 1px;
-  background: transparent; transition: background-color .15s;
-}
-/* 호버도 활성과 같은 브랜드 하늘색이다. 둘은 글자색이 아니라 세로선과
-   굵기(600)로 갈린다 — 호버가 더 진하면 실제로 읽는 절보다 강해 보인다. */
-.wp-toc a:hover { color: #76a6d7; }
-.wp-toc a.is-active { color: #76a6d7; font-weight: 600; }
-.wp-toc a.is-active::before { background: #76a6d7; }
+.wp-toc a:hover { color: var(--text); }
+.wp-toc a.is-active { color: var(--text); font-weight: 600; border-left-color: var(--text); }
 
 /* 절 머리의 띠. 사진 대신 파랑 그라데이션을 쓴다 —
    히어로의 Blue 800에서 시작해 Blue 500 쪽으로 흐른다.
@@ -405,26 +349,12 @@
 .wp-next svg { position: relative; top: -1px; transition: transform .15s; }
 .wp-next:hover svg { transform: translateX(3px); }
 
-/* 두 단을 유지할 폭이 안 되면 목차를 본문 위로 올려 한 단으로 쌓는다.
-   이때 목차는 따라다니지 않는다 — 화면 세로를 너무 많이 차지한다. */
-@media (max-width: 1024px) {
-  .wp-body { grid-template-columns: 1fr; gap: 36px; padding: 96px 0; }
-  .wp-aside { position: static; }
-  /* 한 단이 되면 본문도 왼쪽 끝에서 시작해야 목차·제목과 같은 세로선에 선다.
-     두 단용 margin-left: auto를 그대로 두면 폭이 남는 1024~900에서 본문만
-     오른쪽으로 밀려(1024에서 108px) 목차와 어긋났다. 읽기 폭 820은 유지한다. */
-  .wp-body .wp-article { max-width: 820px; margin: 0; }
-  .wp-toc ol { grid-template-columns: 1fr 1fr; column-gap: 32px; }
-}
-@media (max-width: 900px) {
-  .wp-page .ind-container { padding: 0 24px; }
-}
+/* 목차는 1280px 아래에서 아예 달지 않는다(.wp-toc-col) — 블로그 글과 같다.
+   예전에는 두 단이 안 되는 폭에서 목차를 본문 위로 올려 쌓았다. */
 @media (max-width: 640px) {
-  .wp-toc ol { grid-template-columns: 1fr; }
   /* 글자는 이미 16px이라 좁은 화면에서 더 줄이지 않는다. 대신 빈 자리를 줄인다 —
      96px은 넓은 화면 기준이라 세로가 짧은 화면에서는 화면의 1/4을 빈 자리가
-     차지한다. 본문 위아래와 절 사이를 같은 비율(2/3)로 줄인다. */
-  .wp-body { padding: 64px 0; }
+     차지한다. 절 사이를 같은 비율(2/3)로 줄인다. */
   .wp-md h2 { margin-top: 64px; }
   /* 문구가 두 줄이 되면 링크가 아래로 내려가는데, space-between이 남긴
      어중간한 자리 대신 왼쪽으로 쌓는다. */
@@ -435,7 +365,7 @@
      제목 칸의 왼쪽 16px은 요약 카드 점(안여백 20 + 1)에 맞춘 값이다 —
      이 칸이 margin-left 5px만큼 안으로 들어와 있어 5 + 16 = 21로 같아진다. */
   .wp-md h2 { padding-left: 16px; padding-right: 20px; }
-  .wp-body .wp-summary { padding-left: 20px; padding-right: 20px; }
+  .wp-article .wp-summary { padding-left: 20px; padding-right: 20px; }
   /* 24px 제목은 이 폭에서 두 줄로 접히면서 칸을 밀어낸다. 한 단계 줄인다. */
   .wp-md h2 { font-size: 21px; }
 }
@@ -485,23 +415,23 @@
 }
 
 /* ───────── 링크 복사 ─────────
-   히어로(어두운 면) 안이라 블로그 글의 흰 알약(.post-copy)을 그대로 쓸 수 없다.
-   면을 비우고 테두리·글자만 흰색 계열로 둔다. 값(높이·라운드·글자 13px)은 같다. */
+   머리글이 흰 바탕으로 내려왔으므로 블로그 글(.post-copy)과 같은 흰 알약이다.
+   (히어로가 어두운 면이던 때는 면을 비우고 테두리만 흰색 계열로 뒀다.)
+   날짜 줄의 오른쪽 끝에 붙는다 — 왼쪽에 아직 아무것도 없어도 자리는 같다. */
 .wp-copy {
-  display: inline-flex; align-items: center; gap: 5px; margin-top: 24px;
-  padding: 4px 10px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
-  background: none; font: inherit; font-size: 13px; color: rgba(255,255,255,.82);
-  cursor: pointer; transition: color .15s, border-color .15s;
+  display: inline-flex; align-items: center; gap: 5px; margin-left: auto;
+  padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff;
+  font: inherit; font-size: 13px; color: var(--text-muted); cursor: pointer;
+  transition: color .15s, border-color .15s;
 }
-.wp-copy:hover { color: #fff; border-color: rgba(255,255,255,.5); }
-/* 복사됨 — 어두운 면에서는 초록(#3F8F5F)이 묻혀 하늘색을 쓴다. */
-.wp-copy.is-done { color: #76a6d7; border-color: rgba(118,166,215,.55); }
-.wp-copy:focus-visible { outline: 2px solid #76a6d7; outline-offset: 2px; }
+.wp-copy:hover { color: var(--text); border-color: #C9D1DA; }
+.wp-copy.is-done { color: #3F8F5F; border-color: rgba(63,143,95,.4); }
+.wp-copy:focus-visible { outline: 2px solid var(--accent, #76a6d7); outline-offset: 2px; }
 
 /* ───────── 다른 자료 ─────────
    값은 블로그 글 끝 「다른 글」(.post-related)과 같다. 거기 규칙은 blog.css에 있고
    이 페이지는 그 파일을 읽지 않으므로 여기 따로 적는다. */
-.wp-related { padding-bottom: 95px; }
+.wp-related { margin-top: 95px; padding-top: 64px; border-top: 1px solid var(--border); }
 .wp-related-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .wp-related-head h2 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.5px; line-height: 1.3; }
 .wp-related-head a { flex: none; font-size: 15px; font-weight: 500; color: var(--text-muted); transition: color .15s; }
