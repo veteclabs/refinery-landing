@@ -143,15 +143,16 @@
      칸보다 크게 키워 오른쪽 아래로 민다.
      ⚠️ 자리값은 % 가 아니라 cqw(칸 폭)로 잡는다. bottom 의 %는 칸 '높이'를 세는데
      목록 카드는 16:10 · 글 상세는 16:9 라, %로 두면 두 곳의 구도가 어긋난다.
-     그림 속 내용은 원본의 가로 24.6~81.6% · 세로 30.5~68% 에 있다(셋 중 가장 큰 범위).
-     168cqw 면 내용 폭이 칸의 96%가 되고, -30.5cqw 면 내용 밑단이 칸 밑변에서
+     그림 속 내용은 원본의 가로 24~82% · 세로 30~69% 에 있다(셋 중 가장 큰 범위,
+     알파 채널을 재서 얻었다). 142cqw 면 내용 폭이 칸의 82%가 되고,
+     -16.6cqw 면 좌우에 9%씩 여백이 남는다. -24.3cqw 면 내용 밑단이 칸 밑변에서
      3cqw 위에 선다 — 어느 칸에서도 잘리지 않는다.
      ⚠️ z-index 0 이다. 모서리 · 가운데 아이콘은 글자 위(2)에 놓이지만 전면 그래픽은
      밑면이라, 2 로 두면 표지 안 대제목을 덮는다. */
   .blog-list .res-thumb img.thumb-icon.is-full {
-    z-index: 0; inset: auto -28.9cqw -30.5cqw auto;
+    z-index: 0; inset: auto -16.6cqw -24.3cqw auto;
     /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
-    width: 168cqw; height: auto; max-width: none;
+    width: 142cqw; height: auto; max-width: none;
   }
   .blog-list .res-thumb img.thumb-icon.is-center {
     right: auto; bottom: auto; left: 50%; top: 50%; translate: -50% -50%;
@@ -194,11 +195,18 @@
     pointer-events: none; user-select: none;
   }
   /* 크기는 카드 소제목(.res-card p, 15px)보다 한 단계 작은 14px이다. */
+  /* 표지 라벨 — 글 · 자료의 종류(인사이트 · 가이드 · 백서)를 담는 알약 박스다.
+     둥글기 6px 은 헤더 CTA 버튼(.btn-primary)과 같은 값이다.
+     글자 없이 면만 보는 자리가 아니므로 면은 옅게, 테두리는 한 단계 진하게 둔다.
+     align-self 를 주지 않으면 세로 flex 안에서 박스가 칸 폭만큼 늘어난다. */
   .res-cover-kind {
     /* 굵기는 각 페이지 히어로 태그라인(.wr-tag / .wp-eyebrow)과 같은 600이다.
        크기만 14px으로 다르다 — 작은 표지 칸이라 카드 소제목(15px)보다 한 단계 작다.
        자간도 히어로와 같은 -0.2px으로 둔다(전에는 +0.6px으로 방향이 반대였다). */
-    font-size: 14px; font-weight: 600; letter-spacing: -0.2px; color: #76A6D7;
+    font-size: 14px; font-weight: 600; letter-spacing: -0.2px; color: #fff;
+    align-self: flex-start;
+    padding: 4px 11px; border-radius: 6px;
+    background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
   }
   /* 표지 줄은 카드 아래 대제목(20px)보다 크게 둔다 — 카드에서 먼저 읽히는 자리다.
      줄바꿈은 cover 값 안의 <br>로 명시한다(마크업 안의 개행은 공백으로 합쳐진다). */

@@ -47,13 +47,12 @@ const d = post.data;
   {d.coverIcon && (
     <img class:list={['thumb-icon', d.coverIconAt === 'center' && 'is-center', d.coverIconAt === 'full' && 'is-full']} src={d.coverIcon} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}
-  {d.tags[0] && !d.hideCoverKind && (
+  {d.category && !d.hideCoverKind && (
     <div class="res-cover">
-      <span class="res-cover-kind">{(() => {
-        // 태그가 길면 지정한 지점에서 두 줄로 끊는다(영어 글).
-        const [a, b] = splitAt(d.tags[0], d.coverKindBreakAfter);
-        return <>#{a}{b && <><br />{b}</>}</>;
-      })()}</span>
+      {/* 표지 라벨 — 글의 종류다(인사이트 · 가이드). 자료 카드(ResourceCard)가
+          표지에 kind 를 얹는 것과 같은 자리 · 같은 값이다. 전에는 첫 태그(#에너지)라
+          카드마다 다른 말이 올라왔다. */}
+      <span class="res-cover-kind">{d.category}</span>
       {/* 표지 안 대제목 — 자료 카드(ResourceCard의 cover)와 같은 자리다. 늘 나온다.
           titleBreakAfter는 '낼지 말지'가 아니라 '어디서 끊을지'만 정한다. 적지 않으면
           한 줄로 두고 감기는 자리는 브라우저가 고른다.
@@ -61,7 +60,14 @@ const d = post.data;
       {(() => {
         const at = Array.isArray(d.titleBreakAfter) ? undefined : d.titleBreakAfter;
         const [a, b] = splitAt(d.title, at);
-        return <strong class="res-cover-line">{a}{b && <><br />{b}</>}</strong>;
+        /* 주제를 대제목 앞에 붙인다 — 「에너지, 낭비는 어디에 숨어 있나」.
+           라벨이 종류(인사이트)로 통일되면서 글마다 다르던 말이 여기로 내려왔다.
+           태그는 소문자로 적혀 있어(energy) 첫 글자만 올린다 — 영문에서
+           'energy, Where…' 처럼 작은 글자 뒤에 큰 글자가 와 오타로 보였다.
+           한글에는 대소문자가 없어 그대로다. */
+        const topic = d.tags[0] ? d.tags[0].charAt(0).toUpperCase() + d.tags[0].slice(1) : '';
+        const head = topic ? `${topic}, ${a}` : a;
+        return <strong class="res-cover-line">{head}{b && <><br />{b}</>}</strong>;
       })()}
       {d.coverFoot && <span class="res-cover-foot">{d.coverFoot}</span>}
     </div>

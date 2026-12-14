@@ -34,7 +34,14 @@
   display: flex; flex-direction: column; gap: 2.089cqw;
   pointer-events: none;
 }
-.wp-cover-kind { font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em; color: #fff; }
+/* 라벨 — 블로그 표지(.res-cover-kind / .post-cover-kind)와 같은 박스다.
+   둥글기 6px 은 헤더 CTA 버튼(.btn-primary)과 같은 값이다. */
+.wp-cover-kind {
+  font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em; color: #fff;
+  align-self: flex-start;
+  padding: 1.044cqw 2.872cqw; border-radius: 6px;
+  background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
+}
 .wp-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #fff; }
 
 /* 그라데이션 위에 얹는 무늬. 글보다는 아래(z-index 없음), 배경보다는 위다. */

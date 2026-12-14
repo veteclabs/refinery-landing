@@ -9,7 +9,6 @@ category: "Insight"
 coverColor: "#151B23"
 coverIcon: "/img_cover-insight-maintenance.svg"
 coverIconAt: "full"
-coverKindBreakAfter: "predictive"
 cardBreakAfter: "but the work of reading early signs in data."
 lang: "en"
 ---

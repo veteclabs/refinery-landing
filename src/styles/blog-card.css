@@ -47,6 +47,10 @@
    밝은 밑색(앰버·틸)에는 잉크색, 짙은 밑색에는 흰색이 붙는다. */
 .blog-list .res-thumb[data-tone="ink"] .res-cover-line,
 .blog-list .res-thumb[data-tone="ink"] .res-cover-kind { color: #16202C; }
+/* 밝은 표지에서는 라벨 박스의 면 · 테두리도 뒤집는다 — 흰 반투명은 밝은 면에서 사라진다. */
+.blog-list .res-thumb[data-tone="ink"] .res-cover-kind {
+  background: rgba(22,32,44,.07); border-color: rgba(22,32,44,.16);
+}
 .blog-list .res-thumb[data-tone="white"] .res-cover-line,
 .blog-list .res-thumb[data-tone="white"] .res-cover-kind { color: #fff; }
 /* 글에서 색을 직접 정했으면 자동 판정보다 우선한다(선택자를 하나 더 얹어 이긴다). */

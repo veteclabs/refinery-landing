@@ -113,9 +113,9 @@ img { max-width: 100%; height: auto; }
    맞추면 그림이 작고 가운데에 뜬다. 값은 목록 카드와 같다(res-card.css).
    ⚠️ z-index 0 이다 — 2 로 두면 표지 안 대제목을 덮는다. */
 .post-thumb .thumb-icon.is-full {
-  z-index: 0; inset: auto -28.9cqw -30.5cqw auto;
+  z-index: 0; inset: auto -16.6cqw -24.3cqw auto;
   /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
-  width: 168cqw; height: auto; max-width: none;
+  width: 142cqw; height: auto; max-width: none;
 }
 /* 가운데 놓는 자리. 모서리에 붙을 때(23.24cqw)보다 키운다 — 옆에 아무것도 없어
    같은 크기면 작아 보인다. 좌우 여백을 지워 정확히 가운데에 둔다.
@@ -143,7 +143,15 @@ img { max-width: 100%; height: auto; }
   display: flex; flex-direction: column; gap: 2.089cqw;
   pointer-events: none;
 }
-.post-cover-kind { font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em; color: #16202C; }
+/* 표지 라벨 — 목록 카드(.res-cover-kind)와 같은 박스다. 둥글기 6px 은 헤더 CTA
+   버튼(.btn-primary)과 같은 값이고, 안여백만 칸 폭 비율(cqw)로 잡아 칸이 커져도
+   글자와 면의 관계가 유지된다(383px 카드의 4px · 11px 과 같은 비율이다). */
+.post-cover-kind {
+  font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em; color: #16202C;
+  align-self: flex-start;
+  padding: 1.044cqw 2.872cqw; border-radius: 6px;
+  background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
+}
 .post-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; }
 /* 카드와 같이 아래로 밀어 붙인다. */
 .post-cover-foot { margin-top: auto; font-size: 3.394cqw; font-weight: 400; letter-spacing: -0.015em; color: #16202C; }
@@ -154,6 +162,10 @@ img { max-width: 100%; height: auto; }
 .post-thumb[data-tone="white"] .post-cover-line,
 .post-thumb[data-tone="white"] .post-cover-kind,
 .post-thumb[data-tone="white"] .post-cover-foot { color: #fff; }
+/* 밝은 표지에서는 라벨 박스의 면 · 테두리를 뒤집는다 — 흰 반투명은 밝은 면에서 사라진다. */
+.post-thumb:not([data-tone="white"]) .post-cover-kind {
+  background: rgba(22,32,44,.07); border-color: rgba(22,32,44,.16);
+}
 /* 글에서 색을 직접 정했으면 자동 판정보다 우선한다. */
 .post-thumb[style*="--cover-fg"] .post-cover-line,
 .post-thumb[style*="--cover-fg"] .post-cover-kind,
