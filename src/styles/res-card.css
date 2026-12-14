@@ -46,8 +46,30 @@
      (95px은 플랫폼 개요 CTA와 맞춰 둔 값이라 건드리지 않는다) */
   .res-page .ind-hero {
     padding: 180px 0 0;
-    background: none; border-bottom: none;
+    border-bottom: none;
+    /* 위쪽에 원형 빛 한 겹 — 과제별 '푸는 방식' 섹션(.uc-redesigned .ind-soft)과
+       같은 값이다. 흰 면 위에 #EEF4FB 를 위 가운데에서 퍼뜨린다.
+       ⚠️ 정지점 열셋은 smootherstep 으로 뽑은 것이다. 두 점(0% · 100%)으로 줄이면
+          빛이 끝나는 자리에 테가 보인다 — 값을 줄이지 말 것.
+       세로 반지름이 히어로 높이의 50% 라 글이 끝나는 즈음 이미 투명해진다.
+       아래 검색 줄과 맞닿는 자리에 경계가 생기지 않는다. */
+    background: #FFFFFF radial-gradient(62% 50% at 50% 0%,
+      rgba(238, 244, 251, 1) 0%,
+      rgba(238, 244, 251, 0.995) 8.33%,
+      rgba(238, 244, 251, 0.965) 16.67%,
+      rgba(238, 244, 251, 0.896) 25%,
+      rgba(238, 244, 251, 0.79) 33.33%,
+      rgba(238, 244, 251, 0.653) 41.67%,
+      rgba(238, 244, 251, 0.5) 50%,
+      rgba(238, 244, 251, 0.347) 58.33%,
+      rgba(238, 244, 251, 0.21) 66.67%,
+      rgba(238, 244, 251, 0.104) 75%,
+      rgba(238, 244, 251, 0.035) 83.33%,
+      rgba(238, 244, 251, 0.005) 91.67%,
+      rgba(238, 244, 251, 0) 100%);
+    position: relative;
   }
+  .res-page .ind-hero > .ind-container { position: relative; z-index: 1; }
   /* 카드 섹션 위아래를 플랫폼 개요 CTA(.wr-cta-bg)와 같은 95px으로 둔다.
      공통 .ind-section은 84px이다. 좁은 화면에서도 그쪽이 95px 그대로라
      여기도 나누지 않는다. */
