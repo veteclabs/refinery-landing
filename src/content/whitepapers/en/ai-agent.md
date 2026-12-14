@@ -5,7 +5,7 @@ seoTitle: "Whitepaper ⁠· Industrial AI agents: AI that helps you decide, with
 description: "Numbers on a dashboard cannot make the judgment for you. A whitepaper on how an industrial AI agent reasons over an ontology, shows the sources behind its answers, and suggests the next action."
 jsonLdDescription: "Numbers on a dashboard cannot make the judgment for you. This paper sets out how an industrial AI agent reasons over an ontology, shows the sources behind its answers, and suggests the next action."
 kind: "Whitepaper"
-topic: "AI agent"
+topic: "AI Agent"
 sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper sets out an AI agent that reasons over an ontology and shows its evidence."
 coverTitle: "AI that helps<br>you decide,<br>with the<br>evidence shown"
 coverGraphic: "/img_cover-wp-ai-agent.svg"

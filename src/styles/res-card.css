@@ -366,8 +366,8 @@
   .res-thumb:has(.res-cover-graphic) .res-cover::before {
     content: ''; position: absolute; z-index: 1;
     left: 6.961cqw; bottom: 6.497cqw;
-    width: max(26px, 6.3cqw); aspect-ratio: 34 / 16;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 16' fill='none' stroke='%234C75A9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 8h31M24.5 1.5L31 8l-6.5 6.5'/%3E%3C/svg%3E") left center / 100% auto no-repeat;
+    width: max(36px, 8.6cqw); aspect-ratio: 48 / 14;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14' fill='none' stroke='%234C75A9' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 7h46M41 2.5L45.5 7l-4.5 4.5'/%3E%3C/svg%3E") left center / 100% auto no-repeat;
   }
 
   /* 글과 그래픽 사이 세로 구분선. 인사이트 표지의 브랜드색 면이 끝나는 자리(46cqw)와
@@ -391,6 +391,13 @@
   .res-cover-topic {
     font-size: max(12px, 3.248cqw); font-weight: 500; letter-spacing: -.2px;
     color: rgba(255, 255, 255, .70); white-space: nowrap;
+  }
+  /* 자료 표지의 주제는 영문이라 글꼴을 JetBrains Mono 로 바꾼다 — 푸터 태그라인 ·
+     유즈케이스 번호와 같은 한 벌이다. 자간은 모노 쪽이 이미 넉넉해 0 으로 돌린다.
+     인사이트 표지의 주제는 한글이라 그대로 둔다(모노에 한글이 없어 대체 글꼴로 빠진다). */
+  .res-thumb:has(.res-cover-graphic) .res-cover-topic {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0;
   }
   .blog-list .res-thumb.is-empty[data-tone="ink"] .res-cover-topic { color: rgba(22, 32, 44, .62); }
 

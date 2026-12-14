@@ -83,7 +83,7 @@ const whitepapers = defineCollection({
     jsonLdDescription: z.string(),
     /** 태그라인 왼쪽 — 낱개 종류(백서 · 리포트 …). 목록 카드 표지와 같은 말을 쓴다. */
     kind: z.string(),
-    /** 태그라인 오른쪽 — 주제(데이터 통합 · AI 에이전트). */
+    /** 표지 라벨 옆 주제. 국문 표지에도 영문으로 적는다(Data Integration · AI Agent). */
     topic: z.string(),
     /** 표지 안 대제목. 말은 title 과 같고 <br>로 줄만 더 잘게 나눈다 —
         표지 글 칸이 좁아 h1 의 줄 나눔으로는 구분선에 닿는다. 없으면 title 을 쓴다. */

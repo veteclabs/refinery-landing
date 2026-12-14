@@ -37,7 +37,9 @@ export type ResItem = {
   /** 표지 안 대제목. 카드 아래 대제목(label)과 같은 말이고 <br>로 줄만 나눈다 —
       인사이트 표지가 글 제목을 그대로 싣는 것과 같다. */
   cover: string;
-  /** 종류 라벨 옆에 서는 주제(데이터 통합 · AI 에이전트). */
+  /** 종류 라벨 옆에 서는 주제. 국문 표지에도 영문으로 적는다 —
+      그래픽 쪽에 놓이는 꼬리표라 한글보다 짧고 결이 맞는다.
+      'AI Agent' 는 브랜드 라벨 표기 그대로다(「AI 에이전트」의 영문 라벨). */
   coverTopic?: string;
 };
 
@@ -53,7 +55,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphicW: 81.1,
     coverGraphicX: 15.0,
       cover: '흩어진<br>데이터를<br>하나의<br>지식으로',
-      coverTopic: '데이터 통합',
+      coverTopic: 'Data Integration',
     },
     {
       label: '근거를 들어 판단을 돕는 AI',
@@ -65,7 +67,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphicW: 62.8,
     coverGraphicX: 33.8,
       cover: '근거를 들어<br>판단을 돕는<br>산업 AI',
-      coverTopic: 'AI 에이전트',
+      coverTopic: 'AI Agent',
     },
   ],
   en: [
@@ -79,7 +81,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphicW: 81.1,
     coverGraphicX: 15.0,
       cover: 'Scattered<br>data into<br>one body<br>of knowledge',
-      coverTopic: 'Data integration',
+      coverTopic: 'Data Integration',
     },
     {
       label: 'AI that helps decide, with the evidence shown',
@@ -91,7 +93,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphicW: 62.8,
     coverGraphicX: 33.8,
       cover: 'AI that helps<br>you decide,<br>with the<br>evidence shown',
-      coverTopic: 'AI agents',
+      coverTopic: 'AI Agent',
     },
   ],
 };

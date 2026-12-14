@@ -72,14 +72,15 @@
 }
 
 /* 라벨 줄이 그래픽 쪽으로 가면서 비는 왼쪽 아래에 화살표를 놓는다.
-   획은 #4C75A9 — 표지 그래픽의 선과 같은 색이다. 테두리도 면도 없이
-   화살표 모양 하나만 둔다.
+   획은 #4C75A9 — 표지 그래픽의 선과 같은 색이다. 테두리도 면도 없다.
+   선을 길게 빼고 촉은 작게 둔다 — 테두리 상자 · 세로 구분선과 같은 굵기의
+   선으로 읽혀, 화살표가 따로 떠 있지 않고 표지 짜임 안에 들어앉는다.
    ⚠️ .wp-cover 의 ::after 는 세로 구분선이 쓰고 있어 ::before 로 둔다. */
 .wp-thumb:has(.wp-thumb-graphic) .wp-cover::before {
   content: ''; position: absolute; z-index: 1;
   left: 7.833cqw; bottom: 7.311cqw;
-  width: max(26px, 6.3cqw); aspect-ratio: 34 / 16;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 16' fill='none' stroke='%234C75A9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 8h31M24.5 1.5L31 8l-6.5 6.5'/%3E%3C/svg%3E") left center / 100% auto no-repeat;
+  width: max(36px, 8.6cqw); aspect-ratio: 48 / 14;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14' fill='none' stroke='%234C75A9' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 7h46M41 2.5L45.5 7l-4.5 4.5'/%3E%3C/svg%3E") left center / 100% auto no-repeat;
 }
 
 /* 글과 그래픽 사이 세로 구분선. 자료 카드(.res-cover::after)와 같은 자리 · 같은 값이다.
@@ -105,8 +106,12 @@
   display: flex; align-items: center; gap: 2.32cqw; flex: none;
 }
 .wp-cover-topic {
-  font-size: 3.248cqw; font-weight: 500; letter-spacing: -.2px;
+  font-size: 3.248cqw; font-weight: 500;
   color: rgba(22, 32, 44, .62); white-space: nowrap;
+  /* 영문 주제라 글꼴을 JetBrains Mono 로 바꾼다 — 푸터 태그라인 · 유즈케이스
+     번호와 같은 한 벌이다. 자간은 모노 쪽이 이미 넉넉해 0 으로 돌린다. */
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0;
 }
 .wp-thumb[data-tone="white"] .wp-cover-topic { color: rgba(255, 255, 255, .70); }
 
