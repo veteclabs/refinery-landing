@@ -16,7 +16,19 @@
   /* 밑색은 자료마다 다르다(content/whitepapers/*.md 의 coverColor).
      밝은 회색 계열이다 — 리소스 목록의 자료 카드와 같은 값이라, 카드에서 눌러
      들어왔을 때 색이 끊기지 않는다. 글자색은 cover-tone.ts 가 고른다. */
-  background: var(--cover-bg, #EFF2F5);
+  background-color: var(--cover-bg, #EFF2F5);
+}
+
+.wp-thumb:has(.wp-thumb-graphic) {
+/* 글 쪽과 그래픽 쪽의 면 톤을 가른다. 밑색(--cover-bg) 위에 오른쪽만 한 겹
+   덮는 꼴이라, 밑색을 바꿔도 두 쪽의 차이는 그대로다.
+   46% 는 세로 구분선과 같은 자리다 — 선과 면의 경계가 한 줄에 선다.
+   ⚠️ 46cqw 가 아니라 46% 다. container-type 을 가진 칸은 자기 자신에게는 컨테이너가
+      아니다 — 이 칸에 cqw 를 쓰면 제 폭이 아니라 바깥(없으면 화면)을 센다.
+      1440px 화면에서 46cqw = 662px 이라 820px 짜리 상세 표지에서는 81% 자리에
+      경계가 섰다. 배경은 제 상자를 세는 % 를 쓴다 — 자식인 구분선의 46cqw 와 같은 자리다. */
+background-image: linear-gradient(to right,
+  transparent 0 46%, rgba(22, 32, 44, .10) 46% 100%);
 }
 @media (max-width: 900px) { .wp-thumb { margin-top: 50px; } }
 
@@ -62,10 +74,10 @@
     rgba(118, 166, 215, .55) 0 .22cqw, transparent .22cqw 3.1cqw);
   -webkit-mask-image:
     repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 27.5cqw 50%, #000 0 7cqw, rgba(0,0,0,.92) 12cqw, rgba(0,0,0,.62) 17cqw, rgba(0,0,0,.26) 21.5cqw, transparent 25.5cqw);
+    radial-gradient(circle at 27.5cqw 50%, #000 0 4.5cqw, rgba(0,0,0,.9) 8cqw, rgba(0,0,0,.52) 11.5cqw, rgba(0,0,0,.2) 14.5cqw, transparent 17cqw);
   mask-image:
     repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 27.5cqw 50%, #000 0 7cqw, rgba(0,0,0,.92) 12cqw, rgba(0,0,0,.62) 17cqw, rgba(0,0,0,.26) 21.5cqw, transparent 25.5cqw);
+    radial-gradient(circle at 27.5cqw 50%, #000 0 4.5cqw, rgba(0,0,0,.9) 8cqw, rgba(0,0,0,.52) 11.5cqw, rgba(0,0,0,.2) 14.5cqw, transparent 17cqw);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -76,9 +88,9 @@
 .wp-thumb:has(.wp-thumb-graphic) .wp-cover::after {
   content: ''; position: absolute; z-index: -1;
   top: 0; bottom: 0; left: 46cqw; width: 1px;
-  background: rgba(22, 32, 44, .14);
+  background: rgba(22, 32, 44, .07);
 }
-.wp-thumb[data-tone="white"]:has(.wp-thumb-graphic) .wp-cover::after { background: rgba(255, 255, 255, .20); }
+.wp-thumb[data-tone="white"]:has(.wp-thumb-graphic) .wp-cover::after { background: rgba(255, 255, 255, .11); }
 
 /* 종류 라벨과 주제를 한 줄에 두고 표지 맨 아래로 내린다 — 자료 카드와 같다.
    ⚠️ order · margin-top 은 라벨이 아니라 감싼 줄에 건다. */

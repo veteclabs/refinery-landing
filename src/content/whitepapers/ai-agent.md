@@ -12,7 +12,7 @@ coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicW: 73.8
 coverGraphicX: 27.4
 hero: "art"
-coverColor: "#E0E5EA"
+coverColor: "#EFF2F5"
 lang: "ko"
 summary:
   - "대시보드는 숫자를 보여줄 뿐 무엇을 ⁠· 왜 ⁠· 어떻게라는 <strong>판단</strong>은 사람의 몫으로 남깁니다."

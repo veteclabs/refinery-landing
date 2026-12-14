@@ -7,8 +7,7 @@ updatedDate: 2026-07-31
 author: "Refinery팀"
 tags: ["모범사례", "데이터", "온톨로지"]
 category: "가이드"
-coverColor: "#D3E7F8"
-coverTextColor: "#173B6B"
+coverColor: "#2B62A8"
 coverFoot: "가이드"
 coverIcon: "/icon_blog.svg"
 titleBreakAfter: "자산으로"

@@ -183,9 +183,9 @@ img { max-width: 100%; height: auto; }
   padding: 1.044cqw 2.872cqw; border-radius: 6px;
   background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
 }
-/* 대제목 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 값이다. */
+/* 표지 오른쪽 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 자리다. */
 .post-cover-mark {
-  align-self: flex-start; flex: none;
+  position: absolute; top: 6.497cqw; right: 5.104cqw;
   width: 3.9cqw; height: auto; color: #fff;
 }
 .post-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }

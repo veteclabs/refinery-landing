@@ -43,6 +43,19 @@
    200단계는 카드가 무거워지고 50단계는 흰 바탕과 구별되지 않는다(넷 다 렌더해 비교).
    표지 사진이 들어오면 사진이 덮으므로 이 색은 보이지 않는다. */
 .blog-list .res-thumb.is-empty[style*="--cover-bg"] { background: var(--cover-bg); }
+/* 글 쪽과 그래픽 쪽의 면 톤을 가른다. 밑색 위에 오른쪽만 한 겹 덮는 꼴이라
+   밑색을 바꿔도 두 쪽의 차이는 그대로다. 46cqw 는 세로 구분선과 같은 자리다.
+   ⚠️ 46cqw 가 아니라 46% 다. container-type 을 가진 칸은 자기 자신에게는 컨테이너가
+      아니다 — 이 칸에 cqw 를 쓰면 제 폭이 아니라 바깥(없으면 화면)을 센다.
+      1440px 화면에서 46cqw = 662px 이라 820px 짜리 상세 표지에서는 81% 자리에
+      경계가 섰다. 배경은 제 상자를 세는 % 를 쓴다 — 자식인 구분선의 46cqw 와 같은 자리다.
+   ⚠️ 바로 위 규칙이 background 단축 속성이라 background-image 를 지운다 —
+      선택자를 같은 무게로 맞춰 그 뒤에 적어야 먹는다. res-card.css 에 두면
+      이 파일이 나중에 읽혀 덮인다. */
+.blog-list .res-thumb.is-empty[style*="--cover-bg"]:has(.res-cover-graphic) {
+  background-image: linear-gradient(to right,
+    transparent 0 46%, rgba(22, 32, 44, .10) 46% 100%);
+}
 /* 글자색은 밑색 위에서 잘 읽히는 쪽을 빌드 때 골라 data-tone으로 넘겨 준다.
    밝은 밑색(앰버·틸)에는 잉크색, 짙은 밑색에는 흰색이 붙는다. */
 .blog-list .res-thumb[data-tone="ink"] .res-cover-line,

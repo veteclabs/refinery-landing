@@ -6,8 +6,7 @@ updatedDate: 2026-07-31
 author: "Refinery Team"
 tags: ["best practices", "data", "ontology"]
 category: "Guide"
-coverColor: "#D3E7F8"
-coverTextColor: "#173B6B"
+coverColor: "#2B62A8"
 coverIcon: "/icon_blog.svg"
 coverFoot: "Guide"
 titleBreakAfter: ["for turning", "industrial data"]

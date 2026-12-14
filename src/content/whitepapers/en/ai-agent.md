@@ -12,7 +12,7 @@ coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicW: 73.8
 coverGraphicX: 27.4
 hero: "art"
-coverColor: "#E0E5EA"
+coverColor: "#EFF2F5"
 lang: "en"
 summary:
   - "A dashboard shows numbers and leaves people the <strong>judgment</strong> of what, why and how."

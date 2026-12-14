@@ -18,13 +18,15 @@ export type ResItem = {
   href: string;
   /** 표지 밑색(hex). 사진 대신 단색 면을 깐다 — 자료마다 다른 색을 준다.
       밝은 회색 계열이다 — 인사이트 표지(어두운 먹색)와 명암으로 갈린다.
-      데이터 통합 #EFF2F5 는 팔레트의 --bg-card 그대로이고, AI 에이전트 #E0E5EA 는
+      데이터 통합 #EFF2F5 는 팔레트의 --bg-card 그대로이고, AI 에이전트 #EFF2F5 는
       그보다 한 단 내린 값이다. 자료가 늘면 같은 폭으로 한 단씩 더 내린다.
       ⚠️ 밝은 면이라 글자는 잉크색이 된다(cover-tone.ts 가 고른다). 라벨 박스 ·
          백서 히어로의 원판 빛도 data-tone 으로 밝은 면 쪽 값이 쓰인다.
       ⚠️ 백서 상세 표지(content/whitepapers/*.md 의 coverColor)와 같은 값을 쓴다 —
          카드에서 눌러 들어갔을 때 색이 끊기지 않아야 한다.
-      글자색(흰색 / 잉크색)은 cover-tone.ts 가 대비를 재서 고른다. */
+      글자색(흰색 / 잉크색)은 cover-tone.ts 가 대비를 재서 고른다.
+      ⚠️ 자료끼리는 같은 톤이다. 전에는 두 장을 한 단 떼어 놓았는데(EFF2F5 / E0E5EA)
+         표지 그래픽이 같은 팔레트라 톤까지 다르면 한 벌로 안 읽혔다. */
   coverColor: string;
   /** 표지 오른쪽 그래픽. 백서 상세 표지와 같은 파일을 쓴다. */
   coverGraphic?: string;
@@ -58,7 +60,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: '출처 있는 답변과 온프레미스 배포, 도입 준비 순서',
       kind: '백서',
       href: '/whitepapers/ai-agent',
-      coverColor: '#E0E5EA',
+      coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-ai-agent.svg',
     coverGraphicW: 73.8,
     coverGraphicX: 27.4,
@@ -84,7 +86,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: 'Sourced answers, on-premises deployment, adoption steps',
       kind: 'Whitepaper',
       href: '/en/whitepapers/ai-agent',
-      coverColor: '#E0E5EA',
+      coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-ai-agent.svg',
     coverGraphicW: 73.8,
     coverGraphicX: 27.4,

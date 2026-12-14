@@ -344,10 +344,10 @@
       rgba(118, 166, 215, .55) 0 .22cqw, transparent .22cqw 3.1cqw);
     -webkit-mask-image:
       repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-      radial-gradient(circle at 27.5cqw 50%, #000 0 7cqw, rgba(0,0,0,.92) 12cqw, rgba(0,0,0,.62) 17cqw, rgba(0,0,0,.26) 21.5cqw, transparent 25.5cqw);
+      radial-gradient(circle at 27.5cqw 50%, #000 0 4.5cqw, rgba(0,0,0,.9) 8cqw, rgba(0,0,0,.52) 11.5cqw, rgba(0,0,0,.2) 14.5cqw, transparent 17cqw);
     mask-image:
       repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-      radial-gradient(circle at 27.5cqw 50%, #000 0 7cqw, rgba(0,0,0,.92) 12cqw, rgba(0,0,0,.62) 17cqw, rgba(0,0,0,.26) 21.5cqw, transparent 25.5cqw);
+      radial-gradient(circle at 27.5cqw 50%, #000 0 4.5cqw, rgba(0,0,0,.9) 8cqw, rgba(0,0,0,.52) 11.5cqw, rgba(0,0,0,.2) 14.5cqw, transparent 17cqw);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }
@@ -361,7 +361,7 @@
   .res-thumb:has(.res-cover-graphic) .res-cover::after {
     content: ''; position: absolute; z-index: -1;
     top: 0; bottom: 0; left: 46cqw; width: 1px;
-    background: rgba(22, 32, 44, .14);
+    background: rgba(22, 32, 44, .07);
   }
 
   /* 종류 라벨과 주제를 한 줄에 둔다 — 「인사이트  에너지」. */
@@ -388,9 +388,11 @@
   /* 대제목 위 리파이너리 심볼. 라벨 박스와 대제목 사이에 선다.
      크기는 칸 폭 비율(cqw)이다 — 격자 카드(431px)에서 17px, 라벨 글자(14px)와
      거의 같은 높이다. 칸이 넓어지면 글자와 함께 같은 비율로 커진다.
-     ⚠️ flex 세로 칸이라 align-self 를 주지 않으면 심볼이 칸 폭만큼 늘어난다. */
+     자리는 표지 오른쪽 위다. flex 흐름에서 빼내 띄우므로 대제목 · 라벨 줄의
+     차례에 끼어들지 않는다 — 안여백은 .res-cover 의 위 6.497 · 오른쪽 5.104 와
+     같은 값을 직접 적는다(흐름 밖이라 부모 padding 이 닿지 않는다). */
   .res-cover-mark {
-    align-self: flex-start; flex: none;
+    position: absolute; top: 6.497cqw; right: 5.104cqw;
     width: max(14px, 3.944cqw); height: auto; color: #fff;
   }
   /* 표지 줄은 카드 아래 대제목(20px)보다 크게 둔다 — 카드에서 먼저 읽히는 자리다.
