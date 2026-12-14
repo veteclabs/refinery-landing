@@ -144,22 +144,24 @@
      ⚠️ 자리값은 % 가 아니라 cqw(칸 폭)로 잡는다. bottom 의 %는 칸 '높이'를 세는데
      목록 카드는 16:10 · 글 상세는 16:9 라, %로 두면 두 곳의 구도가 어긋난다.
      그림 속 내용은 원본의 가로 24~82% · 세로 30~69% 에 있다(셋 중 가장 큰 범위,
-     알파 채널을 재서 얻었다). 110cqw 면 내용이 칸의 30~94% 자리에 선다 —
-     구분선(46%)을 넘어 왼쪽으로 들어오고, 넘어온 만큼은 아래 mask 가 흘려 보낸다.
+     알파 채널을 재서 얻었다). 90cqw 면 내용이 칸의 44~96% 자리에 선다 —
+     구분선(46%)보다 2%만 왼쪽으로 들어오고, 그만큼만 아래 mask 가 흘려 보낸다.
+     ⚠️ 더 키우면(110cqw 에서 30% 부터) 왼쪽 덩어리가 통째로 사라져 그림이
+     무엇인지 읽히지 않았다. 선에 닿되 형태는 남는 선이 이 값이다.
      세로는 top 50% + translate 로 맞춘다 — 그림 속 내용이 원본 세로의 29.9~69.1%,
      즉 거의 한가운데라 상자를 가운데에 두면 내용도 가운데에 선다.
      목록 카드(16:10)와 글 상세(16:9) 둘 다 이 한 줄로 맞는다.
      ⚠️ z-index 0 이다. 모서리 · 가운데 아이콘은 글자 위(2)에 놓이지만 전면 그래픽은
      밑면이라, 2 로 두면 표지 안 대제목을 덮는다. */
   .blog-list .res-thumb img.thumb-icon.is-full {
-    z-index: 0; inset: auto -14cqw auto auto; top: 50%; translate: 0 -50%;
+    z-index: 0; inset: auto -12.4cqw auto auto; top: 50%; translate: 0 -50%;
     /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
-    width: 110cqw; height: auto; max-width: none;
+    width: 90cqw; height: auto; max-width: none;
     /* 왼쪽은 구분선(46cqw)에서 끊는다. 자르지 않고 투명으로 흘려 보낸다 —
-       칸 기준 46cqw 가 이 그림 상자의 38%, 60cqw 가 51% 다(상자가 4~114cqw 에 있다).
+       칸 기준 46cqw 가 이 그림 상자의 26%, 52cqw 가 33% 다(상자가 22.4~112.4cqw 에 있다).
        mask 라 그림의 왼쪽 끝이 선에 닿은 채 사라지고, 선은 그대로 또렷하다. */
-    -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 51%);
-    mask-image: linear-gradient(to right, transparent 38%, #000 51%);
+    -webkit-mask-image: linear-gradient(to right, transparent 26%, #000 33%);
+    mask-image: linear-gradient(to right, transparent 26%, #000 33%);
   }
   .blog-list .res-thumb img.thumb-icon.is-center {
     right: auto; bottom: auto; left: 50%; top: 50%; translate: -50% -50%;

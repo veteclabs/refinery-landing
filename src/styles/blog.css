@@ -113,14 +113,14 @@ img { max-width: 100%; height: auto; }
    맞추면 그림이 작고 가운데에 뜬다. 값은 목록 카드와 같다(res-card.css).
    ⚠️ z-index 0 이다 — 2 로 두면 표지 안 대제목을 덮는다. */
 .post-thumb .thumb-icon.is-full {
-  z-index: 0; inset: auto -14cqw auto auto; top: 50%; translate: 0 -50%;
+  z-index: 0; inset: auto -12.4cqw auto auto; top: 50%; translate: 0 -50%;
   /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
-  width: 110cqw; height: auto; max-width: none;
+  width: 90cqw; height: auto; max-width: none;
   /* 왼쪽은 구분선(46cqw)에서 끊는다. 자르지 않고 투명으로 흘려 보낸다 —
-     칸 기준 46cqw 가 이 그림 상자의 38%, 60cqw 가 51% 다(상자가 4~114cqw 에 있다).
+     칸 기준 46cqw 가 이 그림 상자의 26%, 52cqw 가 33% 다(상자가 22.4~112.4cqw 에 있다).
      mask 라 그림의 왼쪽 끝이 선에 닿은 채 사라지고, 선은 그대로 또렷하다. */
-  -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 51%);
-  mask-image: linear-gradient(to right, transparent 38%, #000 51%);
+  -webkit-mask-image: linear-gradient(to right, transparent 26%, #000 33%);
+  mask-image: linear-gradient(to right, transparent 26%, #000 33%);
 }
 /* 가운데 놓는 자리. 모서리에 붙을 때(23.24cqw)보다 키운다 — 옆에 아무것도 없어
    같은 크기면 작아 보인다. 좌우 여백을 지워 정확히 가운데에 둔다.
