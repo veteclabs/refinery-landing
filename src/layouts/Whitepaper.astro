@@ -76,7 +76,7 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
               --obj · --art 는 '어떤 그림이 있는가'의 표시다. 그림마다 자리값이 달라
               클래스로 가른다. */}
           <div class={`wp-thumb wp-thumb--${d.hero}`} data-tone={coverTone(d.coverColor)} style={`--cover-bg: ${d.coverColor}`}>
-            {d.hero === 'obj' && (
+            {!d.coverGraphic && d.hero === 'obj' && (
               <>
                 {/* 배경 무늬. 원본은 촘촘한 쪽이 왼쪽이라 좌우를 뒤집어 넣었다 —
                     글이 놓이는 왼쪽은 비우고 오른쪽에 무늬가 모인다. */}
@@ -92,7 +92,7 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
                 </div>
               </>
             )}
-            {d.hero === 'art' && (
+            {!d.coverGraphic && d.hero === 'art' && (
               /* 그라데이션 위에 바로 얹는 3D 그림. 이 쪽에는 무늬를 깔지 않는다 —
                  원판이 반투명이라 뒤에 무늬가 있으면 겹쳐 어수선하다.
                  원판과 아이콘을 두 장으로 나눠 받았으므로 칸 하나에 겹쳐 놓는다. */
@@ -100,6 +100,13 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
                 <img class="wp-art-glow"  src="/whitepapers/ai-hero-glow.webp"  alt="" width="900"  height="900"  decoding="async" fetchpriority="high" />
                 <img class="wp-art-icons" src="/whitepapers/ai-hero-icons.webp" alt="" width="1251" height="1200" decoding="async" fetchpriority="high" />
               </div>
+            )}
+            {/* 표지 오른쪽 그래픽. 인사이트 표지와 같은 자리 · 같은 방식이다 —
+                칸보다 크게 잡아 오른쪽으로 밀고, 글 쪽으로 넘어온 왼쪽은
+                mask 로 흘려 보낸다. 있으면 위의 3D 그림은 쓰지 않는다. */}
+            {d.coverGraphic && (
+              <img class="wp-thumb-graphic" src={d.coverGraphic} alt="" aria-hidden="true"
+                   width="1400" height="875" decoding="async" fetchpriority="high" />
             )}
             {/* 표지 안 글. 자리 · 크기 규칙은 블로그 글 표지(.post-cover)와 같고,
                 담는 값은 자료 카드(ResourceCard)와 같다 — 종류 · 주제.

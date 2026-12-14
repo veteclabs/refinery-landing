@@ -26,6 +26,8 @@ export type ResItem = {
          카드에서 눌러 들어갔을 때 색이 끊기지 않아야 한다.
       글자색(흰색 / 잉크색)은 cover-tone.ts 가 대비를 재서 고른다. */
   coverColor: string;
+  /** 표지를 채우는 그래픽. 백서 상세 표지와 같은 파일을 쓴다. */
+  coverGraphic?: string;
   /** 표지 위에 얹는 한 줄(명사구). 대제목은 문장이라 여기만 짧게 쓴다. */
   cover: string;
 };
@@ -38,6 +40,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       kind: '백서',
       href: '/whitepapers/data-integration',
       coverColor: '#EFF2F5',
+    coverGraphic: '/img_cover-wp-data-integration.svg',
       cover: '데이터 통합',
     },
     {
@@ -46,6 +49,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       kind: '백서',
       href: '/whitepapers/ai-agent',
       coverColor: '#E0E5EA',
+    coverGraphic: '/img_cover-wp-ai-agent.svg',
       cover: 'AI 에이전트',
     },
   ],
@@ -56,6 +60,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       kind: 'Whitepaper',
       href: '/en/whitepapers/data-integration',
       coverColor: '#EFF2F5',
+    coverGraphic: '/img_cover-wp-data-integration.svg',
       cover: 'Data integration',
     },
     {
@@ -64,6 +69,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       kind: 'Whitepaper',
       href: '/en/whitepapers/ai-agent',
       coverColor: '#E0E5EA',
+    coverGraphic: '/img_cover-wp-ai-agent.svg',
       cover: 'AI agents',
     },
   ],

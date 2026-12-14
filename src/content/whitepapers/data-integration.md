@@ -7,6 +7,7 @@ jsonLdDescription: "산업 현장의 데이터는 부족하지 않고 흩어져 
 kind: "백서"
 topic: "데이터 통합"
 sub: "현장에는 데이터가 부족하지 않습니다. 문제는 흩어져 있다는 것입니다.<br>파이프를 잇는 통합을 넘어 데이터에 의미를 부여하는 방법을 정리합니다."
+coverGraphic: "/img_cover-wp-data-integration.svg"
 hero: "obj"
 coverColor: "#EFF2F5"
 lang: "ko"

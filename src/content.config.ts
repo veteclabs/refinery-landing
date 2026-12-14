@@ -85,6 +85,8 @@ const whitepapers = defineCollection({
     kind: z.string(),
     /** 태그라인 오른쪽 — 주제(데이터 통합 · AI 에이전트). */
     topic: z.string(),
+    /** 표지 오른쪽에 놓는 그래픽. 있으면 hero 의 3D 그림 대신 이것이 쓰인다. */
+    coverGraphic: z.string().optional(),
     /** 히어로 부제. <br> 허용. */
     sub: z.string(),
     /** 히어로 그림. obj = 3D 오브젝트 셋(무늬 위) · art = 원판 + 아이콘 한 벌. */

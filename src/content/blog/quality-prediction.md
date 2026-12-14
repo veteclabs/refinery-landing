@@ -6,6 +6,7 @@ pubDate: 2026-07-31
 updatedDate: 2026-07-31
 author: "Refinery팀"
 tags: ["품질", "데이터", "AI 에이전트"]
+titleBreakAfter: ["불량은", "검사보다"]
 category: "인사이트"
 coverColor: "#151B23"
 coverIcon: "/img_cover-insight-quality.svg"

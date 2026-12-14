@@ -151,13 +151,17 @@ img { max-width: 100%; height: auto; }
 /* 전면 그래픽이 있는 표지는 왼쪽 절반이 글 자리다 — 목록 카드와 같은 규칙이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover { padding-right: 58cqw; }
 /* 라벨은 표지 맨 아래로 — 목록 카드와 같은 규칙이다. */
-.post-thumb:has(.thumb-icon.is-full) .post-cover-kind { order: 1; margin-top: auto; }
+/* 라벨 줄은 표지 맨 아래로. ⚠️ 라벨이 아니라 감싼 줄에 건다 — res-card.css 와 같다. */
+.post-thumb:has(.thumb-icon.is-full) .post-cover-meta { order: 1; margin-top: auto; }
+.post-cover-meta { display: flex; align-items: center; gap: 2.32cqw; align-self: flex-start; flex: none; }
+.post-cover-topic { font-size: 3.248cqw; font-weight: 500; letter-spacing: -.2px; color: rgba(255,255,255,.70); white-space: nowrap; }
+.post-thumb[data-tone="ink"] .post-cover-topic { color: rgba(22,32,44,.62); }
 /* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
   content: ''; position: absolute; z-index: -1;
   inset: 0 auto 0 0; width: 46cqw;
   background: linear-gradient(to right in oklab,
-    rgba(118, 166, 215, .50) 0%,
+    rgba(118, 166, 215, 1) 0%,
     rgba(118, 166, 215, .30) 45%,
     rgba(118, 166, 215, .10) 75%,
     rgba(118, 166, 215, 0) 100%);

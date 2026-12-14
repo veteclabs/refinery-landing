@@ -62,6 +62,28 @@ export const splitAt = (text: string, at?: string): [string, string] => {
 };
 
 /**
+ * 제목을 지정한 말들 바로 뒤에서 끊어 여러 줄로 만든다. 지점 수 + 1 줄이 된다.
+ * 앞에서부터 차례로 자르므로 같은 말이 두 번 나와도 뒤엣것이 먼저 잘리지 않는다.
+ * ⚠️ 한 곳이라도 못 찾으면 null 이다 — 오타를 조용히 넘기지 않으려는 것이다.
+ *    부르는 쪽에서 원래 제목으로 되돌려 둔다.
+ */
+export const splitLines = (text: string, at?: string | string[]): string[] | null => {
+  if (!at) return null;
+  const marks = Array.isArray(at) ? at : [at];
+  const lines: string[] = [];
+  let rest = text;
+  for (const m of marks) {
+    const i = rest.indexOf(m);
+    if (i < 0) return null;
+    const cut = i + m.length;
+    lines.push(rest.slice(0, cut));
+    rest = rest.slice(cut).trimStart();
+  }
+  if (rest) lines.push(rest);
+  return lines;
+};
+
+/**
  * 읽는 시간(분). 마크다운 기호 · 링크 주소를 걷어 낸 본문으로 센다.
  * 한국어는 분당 500자(공백 제외), 영어는 분당 230낱말로 잡는다. 1분 아래는 1분이다.
  */

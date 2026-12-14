@@ -6,6 +6,7 @@ pubDate: 2026-07-31
 updatedDate: 2026-07-31
 author: "Refinery팀"
 tags: ["에너지", "ESG", "최적화"]
+titleBreakAfter: ["낭비는", "어디에"]
 category: "인사이트"
 coverColor: "#151B23"
 coverIcon: "/img_cover-insight-energy.svg"

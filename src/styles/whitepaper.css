@@ -31,6 +31,16 @@
   display: flex; flex-direction: column; gap: 2.089cqw;
   pointer-events: none;
 }
+/* 표지 그래픽. 무늬와 개체가 한 장에 들어 있는 통짜 표지다 — 밀거나 가리지 않고
+   칸을 그대로 채운다. 개체는 그림 안에서 이미 오른쪽에 모여 있어, 왼쪽에 놓이는
+   라벨 · 주제와 자리를 다투지 않는다.
+   ⚠️ 원본은 16:10(1400×875)이고 칸은 16:10(카드) · 16:9(상세)다. cover 로 채워
+      상세에서는 위아래가 조금 잘린다 — 개체가 가운데에 모여 있어 잘려도 온전하다. */
+.wp-thumb-graphic {
+  position: absolute; z-index: 0; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
+
 /* 라벨 — 블로그 표지(.res-cover-kind / .post-cover-kind)와 같은 박스다.
    둥글기 6px 은 헤더 CTA 버튼(.btn-primary)과 같은 값이다. */
 .wp-cover-kind {

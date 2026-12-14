@@ -7,6 +7,7 @@ jsonLdDescription: "Industrial sites do not lack data. The problem is that it is
 kind: "Whitepaper"
 topic: "Data integration"
 sub: "Sites do not lack data. The problem is that it is scattered.<br>This paper goes beyond connecting pipes to how meaning is given to data."
+coverGraphic: "/img_cover-wp-data-integration.svg"
 hero: "obj"
 coverColor: "#EFF2F5"
 lang: "en"
