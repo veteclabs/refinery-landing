@@ -34,10 +34,16 @@
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
 .bi-featured { padding-top: 56px; }
 .bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 28px; grid-auto-rows: 1fr; }
-/* ⚠️ 표지 안 글자는 덮어쓰지 않는다 — 격자 카드와 같은 고정값(14px · 24px ·
-   안여백 28/22/30)을 그대로 쓴다. 칸이 1.5배 넓다고 글자도 1.5배로 키우면
-   같은 종류의 카드가 자리마다 다른 크기로 읽힌다.
-   (한때 cqw 로 비율을 맞췄다가, 비율이 같아도 눈에는 대표 카드만 커 보여 걷었다.) */
+/* 표지 안 글자는 칸 폭 비율(cqw)로 잡는다 — 칸이 넓어진 만큼 글자도 같이 커진다.
+   ⚠️ 비율은 격자 카드(칸 431px)에서 그대로 뽑은 값이다. 글 상세 표지 값
+      (3.655 · 6.266 …)을 쓰면 대표 카드만 한 단 더 커진다.
+        안여백 28/22/30 → 6.497 / 5.104 / 6.961 · 사이 8 → 1.856
+        라벨 14 → 3.248(안여백 4/11 → 0.928 / 2.552) · 대제목 24 → 5.568
+        아래 글 13 → 3.016 */
+.blog-list .bi-feature-grid .res-cover { padding: 6.497cqw 5.104cqw 6.497cqw 6.961cqw; gap: 1.856cqw; }
+.blog-list .bi-feature-grid .res-cover-kind { font-size: 3.248cqw; padding: 0.928cqw 2.552cqw; }
+.blog-list .bi-feature-grid .res-cover-line { font-size: 5.568cqw; }
+.blog-list .bi-feature-grid .res-cover-foot { font-size: 3.016cqw; }
 /* 카드 아래 글도 한 단 키운다 — 칸이 넓어진 만큼 격자 카드와 같은 크기면 작아 보인다. */
 .blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 1.9vw, 26px); }
 .blog-list .bi-feature-grid .res-card p { font-size: 16px; }
