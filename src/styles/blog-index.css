@@ -2,10 +2,9 @@
    카드 자체는 res-card.css · blog-card.css다. 한국어 · 영어 목록이 같은 파일을 쓴다.
    ⚠️ 전역 CSS다 — 선택자는 모두 .blog-list 안이거나 .bi-* 다. */
 
-.blog-list .bi-lede { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
 
 /* ── 종류 탭 + 검색 ── 히어로 바로 아래 한 줄.
-   아래 구분선은 두지 않는다 — 고른 탭의 밑줄만 남아 지금 보는 종류를 가리킨다. */
+   줄 아래 구분선도, 고른 탭의 밑줄도 두지 않는다 — 글자색과 굵기로만 가린다. */
 .bi-bar { margin-top: 56px; scroll-margin-top: 70px; } /* 70px = 고정 내비 */
 .bi-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .bi-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
@@ -13,10 +12,11 @@
 .bi-tab {
   display: inline-flex; align-items: baseline; gap: 6px; flex: none;
   padding: 16px 0; font-size: 16px; font-weight: 500; color: var(--text-muted);
-  box-shadow: inset 0 -2px 0 transparent; transition: color .15s;
+  transition: color .15s;
 }
 .bi-tab:hover { color: var(--text); }
-.bi-tab.is-active { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text); }
+/* 고른 탭은 밑줄 없이 글자색 · 굵기로만 가린다. */
+.bi-tab.is-active { color: var(--text); font-weight: 600; }
 .bi-tab-count { font-size: 13px; font-weight: 500; color: var(--text-muted); }
 .bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -67,7 +67,6 @@
 .bi-empty a { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--accent-ink); }
 
 @media (max-width: 900px) {
-  .blog-list .bi-lede { font-size: 16px; }
   .bi-bar { margin-top: 0; }
   /* 좁은 화면에서는 검색을 탭 위 한 줄로 올린다 — 탭은 가로로 밀어 본다. */
   .bi-bar-inner { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
