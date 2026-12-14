@@ -51,7 +51,6 @@
 .blog-list .res-thumb[data-tone="ink"] .res-cover-kind {
   background: rgba(22,32,44,.07); border-color: rgba(22,32,44,.16);
 }
-.blog-list .res-thumb[data-tone="ink"] .res-cover::after { background: rgba(22,32,44,.14); }
 .blog-list .res-thumb[data-tone="white"] .res-cover-line,
 .blog-list .res-thumb[data-tone="white"] .res-cover-kind { color: #fff; }
 /* 글에서 색을 직접 정했으면 자동 판정보다 우선한다(선택자를 하나 더 얹어 이긴다). */

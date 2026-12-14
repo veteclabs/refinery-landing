@@ -262,10 +262,20 @@
      ⚠️ 전면 그래픽이 있는 표지(인사이트)에만 건다. 자료 · 가이드 표지는 라벨이
         위에 그대로 있다 — 그쪽은 심볼도 그래픽도 없어 위가 비어 버린다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover-kind { order: 1; margin-top: auto; }
-  /* 글과 그래픽 사이 세로 직선. 표지 위에서 아래까지 끊지 않고 긋는다. */
+  /* 글이 놓이는 왼쪽에 브랜드색 면을 깐다. 오른쪽으로 갈수록 투명해져
+     그래픽 쪽에서 소리 없이 끝난다 — 구분선 하나를 긋던 자리를 대신한다.
+     ⚠️ z-index: -1 이다. 위치를 잡은 가상요소는 기본적으로 글자 위에 그려져,
+        그냥 두면 면이 대제목을 덮는다. .res-cover 가 z-index: 2 로 자기 쌓임을
+        만들므로 -1 은 그 안에서만 내려가고 표지 밑색 위에는 그대로 남는다.
+     ⚠️ 그래픽이 없는 표지(자료 · 사진 표지)에는 깔지 않는다 — :has() 로 가른다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover::after {
-    content: ''; position: absolute; left: 46cqw; top: 0; bottom: 0;
-    width: 1px; background: rgba(255,255,255,.18);
+    content: ''; position: absolute; z-index: -1;
+    inset: 0 auto 0 0; width: 52cqw;
+    background: linear-gradient(to right in oklab,
+      rgba(43, 98, 168, .50) 0%,
+      rgba(43, 98, 168, .30) 45%,
+      rgba(43, 98, 168, .10) 75%,
+      rgba(43, 98, 168, 0) 100%);
   }
   /* 크기는 카드 소제목(.res-card p, 15px)보다 한 단계 작은 14px이다. */
   /* 표지 라벨 — 글 · 자료의 종류(인사이트 · 가이드 · 백서)를 담는 알약 박스다.

@@ -152,11 +152,16 @@ img { max-width: 100%; height: auto; }
 .post-thumb:has(.thumb-icon.is-full) .post-cover { padding-right: 58cqw; }
 /* 라벨은 표지 맨 아래로 — 목록 카드와 같은 규칙이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover-kind { order: 1; margin-top: auto; }
+/* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
-  content: ''; position: absolute; left: 46cqw; top: 0; bottom: 0;
-  width: 1px; background: rgba(255,255,255,.18);
+  content: ''; position: absolute; z-index: -1;
+  inset: 0 auto 0 0; width: 52cqw;
+  background: linear-gradient(to right in oklab,
+    rgba(43, 98, 168, .50) 0%,
+    rgba(43, 98, 168, .30) 45%,
+    rgba(43, 98, 168, .10) 75%,
+    rgba(43, 98, 168, 0) 100%);
 }
-.post-thumb:not([data-tone="white"]) .post-cover::after { background: rgba(22,32,44,.14); }
 
 /* 표지 라벨 — 목록 카드(.res-cover-kind)와 같은 박스다. 둥글기 6px 은 헤더 CTA
    버튼(.btn-primary)과 같은 값이고, 안여백만 칸 폭 비율(cqw)로 잡아 칸이 커져도
