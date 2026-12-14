@@ -2,13 +2,17 @@
 /**
  * 블로그 목록. 한국어(/blog)와 영어(/en/blog)가 같은 컴포넌트를 쓰고 문구만 다르다.
  *
- * 구조(2026-10 개편, sionic.ai/blog 구성을 참고했다):
- *   히어로 → 종류 탭 + 검색 → 대표 글(최신 1편) → 종류별 섹션(01 인사이트 · 02 가이드 · 03 소식)
- *   - 탭을 고르거나 검색어를 넣으면 대표 글 · 섹션을 감추고, 조건에 맞는 카드만 한 그리드로 보인다.
- *   - 종류별 섹션은 대표 글을 뺀 나머지를 보인다. 같은 화면에 같은 글이 두 번 나오지 않게 한다.
- *     섹션 머리의 숫자는 그 종류의 전체 글 수다(「전체 보기」가 그 수만큼 보인다).
- *   - 탭 · 「전체 보기」는 #<종류> 링크다. 스크립트가 없으면 그 섹션으로 내려가기만 한다.
+ * 구조(2026-12 개편):
+ *   히어로 → 종류 탭 + 검색 → 자료(백서) → 글 전체 격자(최신순)
+ *   - 종류로 섹션을 끊지 않는다. 항목이 일곱이던 때 「가이드 1」「소식 1」이 카드 한 장짜리
+ *     섹션이 되어 비어 보였다. 종류는 카드 위 라벨로만 남긴다.
+ *   - 자료만 맨 위에 따로 둔다. 최신순에 섞으면 「받을 수 있는 것」이 아래로 밀린다.
+ *   - 탭을 고르거나 검색어를 넣으면 이 둘을 감추고, 조건에 맞는 카드만 한 그리드로 보인다.
  *     주소의 #insight · #q=<검색어> 로 바로 들어와도 같은 상태가 열린다(글 상세의 태그가 이 주소를 쓴다).
+ *   - 탭의 href(#<종류>)는 스크립트가 없을 때의 대비일 뿐이다. 종류별 섹션이 없어져 지금은
+ *     제자리에 머문다 — 어차피 한 화면에 전부 있으므로 못 보는 글은 없다.
+ *   ⚠️ 종류별로 3편이 넘고 전체가 12개를 넘으면 섹션으로 다시 끊는다. 탭 · 검색 스크립트는
+ *     그때 그대로 쓸 수 있게 남겨 두었다.
  *
  * 카드 · 표지 마크업은 BlogCard · BlogThumb에, 카드 스타일은 res-card.css · blog-card.css에 있다.
  * 이 페이지에만 있는 것(탭 · 대표 글 · 섹션 머리)은 blog-index.css다.
@@ -17,10 +21,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
 import BlogCard from './BlogCard.astro';
-import BlogThumb from './BlogThumb.astro';
 import ResourceCard from './ResourceCard.astro';
 import { RESOURCES } from '../data/resources';
-import { CATEGORIES, categorySlug, formatPostDate, getPosts, postHref, type Lang } from '../utils/blog';
+import { CATEGORIES, categorySlug, getPosts, type Lang } from '../utils/blog';
 import '../styles/industry.css';
 import '../styles/res-card.css';
 import '../styles/blog-card.css';
@@ -44,7 +47,6 @@ const t = ko
       tabs: '글 종류',
       search: '글 검색',
       latest: '최신 글',
-      more: '전체 보기',
       result: (q: string) => `‘${q}’ 검색 결과`,
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
       reset: '전체 글 보기',
@@ -62,7 +64,6 @@ const t = ko
       tabs: 'Post types',
       search: 'Search posts',
       latest: 'Latest',
-      more: 'View all',
       result: (q: string) => `Results for “${q}”`,
       empty: 'No posts match. Try a different word.',
       reset: 'Show all posts',
@@ -71,20 +72,17 @@ const t = ko
     };
 
 const posts = await getPosts(lang);
-const [featured, ...rest] = posts;
+/* 종류는 이제 탭(과 그 숫자)에만 쓴다. 목록 자체는 종류로 나누지 않는다. */
 const groups = CATEGORIES.map((c) => ({
   ...c,
   name: c[lang],
   total: posts.filter((p) => categorySlug(p.data.category) === c.slug).length,
-  items: rest.filter((p) => categorySlug(p.data.category) === c.slug),
 })).filter((g) => g.total > 0);
 
 /* 자료(백서 …). 글과 같은 판에 놓고 종류 탭 한 칸을 더 쓴다 — 탭 · 검색은 카드의
-   data-cat · data-search 를 읽으므로 글이 아니어도 같은 스크립트가 함께 거른다.
-   ⚠️ 섹션 번호는 자료가 01 이고 글의 종류가 02 부터다. 받을 수 있는 것을 먼저 둔다. */
+   data-cat · data-search 를 읽으므로 글이 아니어도 같은 스크립트가 함께 거른다. */
 const resources = RESOURCES[lang];
 const resSlug = 'resource';
-const num = (i: number) => String(i + (resources.length > 0 ? 2 : 1)).padStart(2, '0');
 
 // 결과 머리 문구는 스크립트가 만든다 — 종류 이름 · 문구를 data 속성으로 넘긴다.
 const labels = JSON.stringify({
@@ -128,38 +126,14 @@ const labels = JSON.stringify({
     </div>
 
     <div class="bi-overview" id="bi-overview">
-      {/* 대표 글 — 최신 1편. 접힘선 위라 표지에 lazy를 걸지 않는다. */}
-      {featured && (
-        <section class="bi-featured" aria-label={t.latest}>
-          <div class="ind-container">
-            <a class="bi-feature" href={postHref(featured)}>
-              <BlogThumb post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
-              <div class="bi-feature-body">
-                <div class="bi-feature-meta">
-                  <span class="bi-pill">{t.latest}</span>
-                  {featured.data.category && <span>{featured.data.category}</span>}
-                  <span class="blog-meta-bar" aria-hidden="true"></span>
-                  <time datetime={featured.data.pubDate.toISOString()}>{formatPostDate(featured.data.pubDate, lang)}</time>
-                </div>
-                <h2>{featured.data.title}</h2>
-                <p>{featured.data.description}</p>
-                {featured.data.tags.length > 0 && (
-                  <ul class="bi-tags">{featured.data.tags.map((tag) => <li>#{tag}</li>)}</ul>
-                )}
-              </div>
-            </a>
-          </div>
-        </section>
-      )}
-
-      {/* 자료 — 글보다 먼저 둔다. 받을 수 있는 것이 먼저 보여야 한다.
-          ⚠️ 대표 글과 달리 자료는 걸러내지 않는다. 수가 적어 아래 섹션에서 빠지면 아예 안 보인다. */}
+      {/* 자료 — 맨 위에 둔다. 받을 수 있는 것이 먼저 보여야 한다.
+          접힘선 위라 표지에 lazy 를 걸지 않는 쪽이 맞지만, ResourceCard 는 목록 어디에나 놓이므로
+          카드 쪽을 건드리지 않고 그대로 둔다(자료 수가 늘면 다시 본다). */}
       {resources.length > 0 && (
         <section class="bi-cat" id={resSlug}>
           <div class="ind-container">
             <div class="bi-cat-head">
-              <h2><span class="bi-num">01</span>{t.resources}<span class="bi-count">{resources.length}</span></h2>
-              <a class="bi-more" href={`#${resSlug}`} data-filter={resSlug}>{t.more}<span aria-hidden="true"> →</span></a>
+              <h2>{t.resources}<span class="bi-count">{resources.length}</span></h2>
             </div>
             <div class="ind-grid ind-grid-3">
               {resources.map((item) => <ResourceCard item={item} />)}
@@ -168,20 +142,19 @@ const labels = JSON.stringify({
         </section>
       )}
 
-      {/* 종류별 섹션 */}
-      {groups.map((g, i) => g.items.length > 0 && (
-        <section class="bi-cat" id={g.slug}>
+      {/* 글 — 종류로 끊지 않고 최신순 격자 하나로 흘린다. */}
+      {posts.length > 0 && (
+        <section class="bi-cat" id="posts">
           <div class="ind-container">
             <div class="bi-cat-head">
-              <h2><span class="bi-num">{num(i)}</span>{g.name}<span class="bi-count">{g.total}</span></h2>
-              <a class="bi-more" href={`#${g.slug}`} data-filter={g.slug}>{t.more}<span aria-hidden="true"> →</span></a>
+              <h2>{t.latest}<span class="bi-count">{posts.length}</span></h2>
             </div>
             <div class="ind-grid ind-grid-3">
-              {g.items.map((post) => <BlogCard post={post} />)}
+              {posts.map((post) => <BlogCard post={post} />)}
             </div>
           </div>
         </section>
-      ))}
+      )}
     </div>
 
     {/* 탭 · 검색 결과. 모든 글을 미리 그려 두고 스크립트가 조건에 맞지 않는 카드를 감춘다. */}
