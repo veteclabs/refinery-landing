@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BrandMark from '../components/BrandMark.astro';
+import BrandLogo from '../components/BrandLogo.astro';
 import type { ImageMetadata } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import { formatDateKo } from '../utils/date';
@@ -151,7 +152,8 @@ const jsonLd = {
               fetchpriority="high"
             />
           )}
-          {image && <BrandMark class="thumb-mark" />}
+          {/* 사진 표지 한가운데 로고 — 목록 카드와 같다. */}
+          {image && <BrandLogo class="thumb-mark" />}
           {coverTexture && (
             <img class="thumb-texture" src={coverTexture} alt="" aria-hidden="true" loading="lazy" decoding="async" />
           )}

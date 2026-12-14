@@ -214,9 +214,12 @@
   }
   /* 표지 한가운데 브랜드 심볼. 도형만 그대로 얹는다(글 머리와 같다) —
      뒷판도 그림자도 없다. 글자 막(.res-cover, z-index 1)보다 위에 둔다. */
+  /* 사진 표지 한가운데 로고. 심볼만 두던 때는 78px 정사각이었는데, 글자가 붙어
+     가로로 길어졌으므로 폭을 칸의 42%로 잡는다(431px 칸에서 181px).
+     ⚠️ cqw 다 — 대표 자리의 넓은 칸에서도 칸에 대해 같은 크기로 보여야 한다. */
   .blog-list .res-thumb .thumb-mark {
     position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
-    width: 78px; height: auto; color: #fff;
+    width: 42cqw; height: auto; color: #fff;
   }
   /* 표지 위 글의 종류는 흰색으로 올린다. 하늘색 밑판에 사진이 얹히면 글자
      뒤가 rgb(90,116,147)쯤이 되어 #76A6D7이 1.88:1까지 떨어진다(실측).

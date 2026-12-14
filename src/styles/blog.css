@@ -194,11 +194,12 @@ img { max-width: 100%; height: auto; }
 /* 표지 한가운데 브랜드 심볼. 도형만 그대로 얹는다 — 뒷판도, 그림자도 없다.
    (판 + #16202C 블러를 얹었다가 걷어냈다. 표지가 고른 면이라 획이 그대로 읽힌다.)
    색은 흰색이다. 원본 파일의 잉크색(#0b0e14)은 어두운 표지 위에서 보이지 않는다. */
+/* 사진 표지 한가운데 로고 — 목록 카드와 같은 비율(칸의 42%)이다.
+   심볼만 두던 때는 120px 정사각이었다. */
 .post-thumb .thumb-mark {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
-  width: 120px; height: auto; color: #fff;
+  width: 42cqw; height: auto; color: #fff;
 }
-@media (max-width: 560px) { .post-thumb .thumb-mark { width: 86px; } }
 /* 표지가 위 여백을 맡으므로 글 머리는 40px에서 시작한다(32px이었다).
    아래 구분선의 위아래 여백(48px)은 절 구분선(.post-body h2)과 같은 값이다. */
 /* 날짜 줄 아래 80px. 표지 위 여백(110px)과 같게 뒀다가 한 단계 좁힌 값이다.

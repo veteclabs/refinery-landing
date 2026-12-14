@@ -8,6 +8,7 @@
  */
 import { Image } from 'astro:assets';
 import BrandMark from './BrandMark.astro';
+import BrandLogo from './BrandLogo.astro';
 import { coverTone } from '../utils/cover-tone';
 import { splitAt, type Post } from '../utils/blog';
 
@@ -39,7 +40,8 @@ const d = post.data;
       decoding="async"
     />
   )}
-  {d.image && <BrandMark class="thumb-mark" />}
+  {/* 사진 표지 한가운데 로고. 심볼만 두던 것을 글자까지 있는 로고로 바꿨다. */}
+  {d.image && <BrandLogo class="thumb-mark" />}
   {/* 밑색 위에 깔리는 무늬. 표지 사진(image)과 달리 덮지 않고 섞인다. */}
   {d.coverTexture && (
     <img class="thumb-texture" src={d.coverTexture} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />
