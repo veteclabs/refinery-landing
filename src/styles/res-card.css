@@ -139,12 +139,19 @@
   }
   /* 가운데 놓는 자리(글 머리 표지와 같은 값). */
   /* 전면 — 칸을 통째로 채우는 표지 그래픽(모서리 아이콘 · 가운데 그림과 다른 쓰임이다).
-     원본이 칸과 같은 16:10 이라 cover 로 깔아도 잘리는 곳이 없다.
+     원본 둘레에 빈 여백이 넓어 칸에 딱 맞추면 그림이 작고 가운데에 뜬다.
+     칸보다 크게 키워 오른쪽 아래로 민다.
+     ⚠️ 자리값은 % 가 아니라 cqw(칸 폭)로 잡는다. bottom 의 %는 칸 '높이'를 세는데
+     목록 카드는 16:10 · 글 상세는 16:9 라, %로 두면 두 곳의 구도가 어긋난다.
+     그림 속 내용은 원본의 가로 24.6~81.6% · 세로 30.5~68% 에 있다(셋 중 가장 큰 범위).
+     168cqw 면 내용 폭이 칸의 96%가 되고, -30.5cqw 면 내용 밑단이 칸 밑변에서
+     3cqw 위에 선다 — 어느 칸에서도 잘리지 않는다.
      ⚠️ z-index 0 이다. 모서리 · 가운데 아이콘은 글자 위(2)에 놓이지만 전면 그래픽은
      밑면이라, 2 로 두면 표지 안 대제목을 덮는다. */
   .blog-list .res-thumb img.thumb-icon.is-full {
-    z-index: 0; inset: 0; right: auto; bottom: auto;
-    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    z-index: 0; inset: auto -28.9cqw -30.5cqw auto;
+    /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
+    width: 168cqw; height: auto; max-width: none;
   }
   .blog-list .res-thumb img.thumb-icon.is-center {
     right: auto; bottom: auto; left: 50%; top: 50%; translate: -50% -50%;

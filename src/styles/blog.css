@@ -109,12 +109,13 @@ img { max-width: 100%; height: auto; }
   width: 23.24cqw; height: auto;
 }
 /* 전면 — 칸을 통째로 채우는 표지 그래픽. 목록 카드(.thumb-icon.is-full)와 같다.
-   원본은 카드와 같은 16:10 이고 이 칸은 16:9 라, cover 로 위아래가 조금 잘린다
-   (그림 둘레에 여백이 있어 잘려도 내용이 닿지 않는다).
+   칸보다 크게 키워 오른쪽 아래로 민다 — 원본 둘레에 빈 여백이 넓어 칸에 딱
+   맞추면 그림이 작고 가운데에 뜬다. 값은 목록 카드와 같다(res-card.css).
    ⚠️ z-index 0 이다 — 2 로 두면 표지 안 대제목을 덮는다. */
 .post-thumb .thumb-icon.is-full {
-  z-index: 0; inset: 0; right: auto; bottom: auto;
-  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  z-index: 0; inset: auto -28.9cqw -30.5cqw auto;
+  /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
+  width: 168cqw; height: auto; max-width: none;
 }
 /* 가운데 놓는 자리. 모서리에 붙을 때(23.24cqw)보다 키운다 — 옆에 아무것도 없어
    같은 크기면 작아 보인다. 좌우 여백을 지워 정확히 가운데에 둔다.
