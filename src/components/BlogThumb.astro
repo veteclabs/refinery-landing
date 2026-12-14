@@ -45,7 +45,7 @@ const d = post.data;
     <img class="thumb-texture" src={d.coverTexture} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}
   {d.coverIcon && (
-    <img class:list={['thumb-icon', d.coverIconAt === 'center' && 'is-center']} src={d.coverIcon} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class:list={['thumb-icon', d.coverIconAt === 'center' && 'is-center', d.coverIconAt === 'full' && 'is-full']} src={d.coverIcon} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}
   {d.tags[0] && !d.hideCoverKind && (
     <div class="res-cover">

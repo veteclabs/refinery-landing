@@ -8,6 +8,8 @@ author: "Refinery팀"
 tags: ["에너지", "ESG", "최적화"]
 category: "인사이트"
 coverColor: "#151B23"
+coverIcon: "/img_cover-insight-energy.svg"
+coverIconAt: "full"
 ---
 
 에너지 비용을 줄이려면 먼저 어디서 새는지를 알아야 합니다. 그런데 낭비는 대체로

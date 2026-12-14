@@ -7,6 +7,8 @@ author: "Refinery Team"
 tags: ["energy", "ESG", "optimization"]
 category: "Insight"
 coverColor: "#151B23"
+coverIcon: "/img_cover-insight-energy.svg"
+coverIconAt: "full"
 cardBreakAfter: "looks at, not the obvious ones."
 lang: "en"
 ---

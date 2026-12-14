@@ -7,6 +7,8 @@ author: "Refinery Team"
 tags: ["quality", "data", "AI agents"]
 category: "Insight"
 coverColor: "#151B23"
+coverIcon: "/img_cover-insight-quality.svg"
+coverIconAt: "full"
 cardBreakAfter: "Final inspection is too late."
 lang: "en"
 ---
