@@ -16,10 +16,9 @@ export type ResItem = {
   /** 종류 — 표지 왼쪽 위에 얹는다(백서 · 리포트 …). */
   kind: string;
   href: string;
-  image: string;
-  /** 원본 비율을 알려 주는 용도다. 표지는 히어로 캡처라 파일마다 값이 다르다. */
-  imageW: number;
-  imageH: number;
+  /** 표지 밑색(hex). 사진 대신 단색 면을 깐다 — 자료마다 다른 색을 준다.
+      글자색(흰색 / 잉크색)은 cover-tone.ts 가 대비를 재서 고른다. */
+  coverColor: string;
   /** 표지 위에 얹는 한 줄(명사구). 대제목은 문장이라 여기만 짧게 쓴다. */
   cover: string;
 };
@@ -31,8 +30,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: '파이프 연결과 온톨로지의 차이, 두 가지 도입 경로',
       kind: '백서',
       href: '/whitepapers/data-integration',
-      image: '/resources/data-integration.webp',
-      imageW: 1400, imageH: 875,
+      coverColor: '#16365C',
       cover: '데이터 통합',
     },
     {
@@ -40,8 +38,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: '출처 있는 답변과 온프레미스 배포, 도입 준비 순서',
       kind: '백서',
       href: '/whitepapers/ai-agent',
-      image: '/resources/ai-agent.webp',
-      imageW: 1400, imageH: 875,
+      coverColor: '#2B62A8',
       cover: 'AI 에이전트',
     },
   ],
@@ -51,8 +48,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: 'Pipes versus ontology, and the two paths to adoption',
       kind: 'Whitepaper',
       href: '/en/whitepapers/data-integration',
-      image: '/resources/data-integration.webp',
-      imageW: 1400, imageH: 875,
+      coverColor: '#16365C',
       cover: 'Data integration',
     },
     {
@@ -60,8 +56,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       desc: 'Sourced answers, on-premises deployment, adoption steps',
       kind: 'Whitepaper',
       href: '/en/whitepapers/ai-agent',
-      image: '/resources/ai-agent.webp',
-      imageW: 1400, imageH: 875,
+      coverColor: '#2B62A8',
       cover: 'AI agents',
     },
   ],
