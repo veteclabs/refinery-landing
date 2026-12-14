@@ -270,8 +270,15 @@
   /* 라벨 줄은 표지 맨 아래로 — 심볼 · 대제목이 위에 서고 종류가 바닥을 받친다.
      ⚠️ order · margin-top 은 라벨 자체가 아니라 감싼 줄(.res-cover-meta)에 건다.
         라벨에 걸어 두면 줄 안에서만 밀려 제자리에 선다. */
-  .res-thumb:has(.thumb-icon.is-full) .res-cover-meta,
-  .res-thumb:has(.res-cover-graphic) .res-cover-meta { order: 1; margin-top: auto; }
+  .res-thumb:has(.thumb-icon.is-full) .res-cover-meta { order: 1; margin-top: auto; }
+  /* 자료 표지에서는 종류 · 주제 줄이 그래픽 쪽 아래에 선다 — 글 쪽에는 대제목만 남는다.
+     왼쪽 52.96cqw 는 구분선(46) + 글 칸의 왼쪽 안여백(6.961)이고, 그래픽 내용이
+     시작하는 자리(53cqw)와도 같은 줄이다.
+     ⚠️ 흐름에서 빼내므로 .res-cover 의 padding 이 닿지 않는다 — 아래 여백을 직접 적는다.
+        .res-cover 가 inset: 0 이라 자리값은 표지 칸 전체를 센다. */
+  .res-thumb:has(.res-cover-graphic) .res-cover-meta {
+    position: absolute; left: 52.96cqw; bottom: 6.497cqw;
+  }
   /* 밝은 면(자료 표지)에서는 주제를 잉크색 쪽으로 */
   .blog-list .res-thumb[data-tone="ink"] .res-cover-topic { color: rgba(22, 32, 44, .62); }
   /* 글이 놓이는 왼쪽에 브랜드색 면을 깐다 — 구분선 하나를 긋던 자리를 대신한다.
@@ -313,13 +320,13 @@
      폭(--g-w) · 왼쪽 자리(--g-x)는 그림마다 다르다 — 데이터에서 낱개로 넘긴다.
      그림 안 내용(개체)이 시작하는 자리가 제각각이라 한 값으로 묶이지 않는다.
      getBBox 로 잰 값: data-integration 46.9~96.2% · ai-agent 30.6~94.3%.
-     둘 다 내용 왼쪽 끝이 50cqw(구분선 46 에서 4 띄움) · 오른쪽 끝이 97cqw 에 서도록 맞췄다.
+     둘 다 내용이 53~93cqw 에 서도록 맞췄다 — 오른쪽 칸(46~100)의 가운데다.
      ⚠️ 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버리므로 none 으로 푼다.
      ⚠️ 선택자를 .blog-list .res-thumb img.… 로 쓴다. 위의 .res-thumb img(선택자 2개)가
         이미 width/height 100% · cover 를 걸고 있어 .res-cover-graphic 하나로는 밀린다 —
         --g-x 는 먹는데 --g-w 만 안 먹어 그림이 칸 폭 그대로 서는 꼴이 된다. */
   .blog-list .res-thumb img.res-cover-graphic {
-    position: absolute; z-index: 0;
+    position: absolute; z-index: 1;
     left: var(--g-x, 0cqw); top: 50%; translate: 0 -50%;
     width: var(--g-w, 100cqw); height: auto; max-width: none;
     object-fit: fill;
@@ -339,7 +346,7 @@
      ⚠️ 그래픽보다 뒤에 서야 한다. 둘 다 z-index: 0 이고 ::before 가 DOM 에서 앞서므로
         먼저 그려진다 — 그래픽에 z-index 를 올리면 이 순서가 깨진다. */
   .res-thumb:has(.res-cover-graphic)::before {
-    content: ''; position: absolute; z-index: 0; inset: 0 0 0 46cqw; pointer-events: none;
+    content: ''; position: absolute; z-index: 1; inset: 0 0 0 46cqw; pointer-events: none;
     background: repeating-radial-gradient(circle at 27.5cqw 50%,
       rgba(118, 166, 215, .55) 0 .22cqw, transparent .22cqw 3.1cqw);
     -webkit-mask-image:
@@ -352,6 +359,19 @@
     mask-composite: intersect;
   }
 
+  /* 라벨 줄이 그래픽 쪽으로 가면서 비는 왼쪽 아래에 화살표를 놓는다.
+     흰 면 · #80A5D3 테두리 · #4C75A9 획 — 표지 그래픽의 노드(동그라미)와 같은 재질이다.
+     따로 그리지 않고 그 모티브를 그대로 쓴다.
+     ⚠️ .res-cover 의 ::after 는 세로 구분선이 쓰고 있어 ::before 로 둔다. */
+  .res-thumb:has(.res-cover-graphic) .res-cover::before {
+    content: ''; position: absolute; z-index: 1;
+    left: 6.961cqw; bottom: 6.497cqw;
+    width: max(30px, 7cqw); height: max(30px, 7cqw);
+    border-radius: 50%; box-sizing: border-box;
+    border: max(1px, .2cqw) solid #80A5D3;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C75A9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.8 5.8L16 12l-6.2 6.2'/%3E%3C/svg%3E") center / 46% no-repeat;
+  }
+
   /* 글과 그래픽 사이 세로 구분선. 인사이트 표지의 브랜드색 면이 끝나는 자리(46cqw)와
      같은 값이다 — 두 종류 표지가 나란히 섰을 때 가르는 선이 같은 자리에 선다.
      밝은 면이라 잉크색 쪽으로 옅게 긋는다.
@@ -360,8 +380,9 @@
         -1 은 그 안에서만 내려가고 그래픽(z 0) 위에는 그대로 남는다. */
   .res-thumb:has(.res-cover-graphic) .res-cover::after {
     content: ''; position: absolute; z-index: -1;
-    top: 0; bottom: 0; left: 46cqw; width: 1px;
-    background: rgba(22, 32, 44, .07);
+    /* 위아래는 안쪽 테두리 상자(inset 4.2cqw)에 맞춘다 — 선 셋이 한 틀로 읽힌다. */
+    top: 4.2cqw; bottom: 4.2cqw; left: 46cqw; width: 1px;
+    background: rgba(128, 165, 211, .45);
   }
 
   /* 종류 라벨과 주제를 한 줄에 둔다 — 「인사이트  에너지」. */
