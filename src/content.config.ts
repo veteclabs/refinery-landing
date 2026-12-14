@@ -87,6 +87,9 @@ const whitepapers = defineCollection({
     topic: z.string(),
     /** 표지 오른쪽에 놓는 그래픽. 있으면 hero 의 3D 그림 대신 이것이 쓰인다. */
     coverGraphic: z.string().optional(),
+    /** 그래픽의 폭 · 왼쪽 자리(cqw). 내용이 구분선(46cqw)을 넘지 않도록 낱개로 잡는다. */
+    coverGraphicW: z.number().optional(),
+    coverGraphicX: z.number().optional(),
     /** 히어로 부제. <br> 허용. */
     sub: z.string(),
     /** 히어로 그림. obj = 3D 오브젝트 셋(무늬 위) · art = 원판 + 아이콘 한 벌. */

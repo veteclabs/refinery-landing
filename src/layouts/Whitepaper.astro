@@ -106,15 +106,21 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
                 mask 로 흘려 보낸다. 있으면 위의 3D 그림은 쓰지 않는다. */}
             {d.coverGraphic && (
               <img class="wp-thumb-graphic" src={d.coverGraphic} alt="" aria-hidden="true"
-                   width="1400" height="875" decoding="async" fetchpriority="high" />
+                   width="1400" height="875"
+                   style={`--g-w: ${d.coverGraphicW ?? 100}cqw; --g-x: ${d.coverGraphicX ?? 0}cqw`} decoding="async" fetchpriority="high" />
             )}
             {/* 표지 안 글. 자리 · 크기 규칙은 블로그 글 표지(.post-cover)와 같고,
                 담는 값은 자료 카드(ResourceCard)와 같다 — 종류 · 주제.
                 대제목은 여기 넣지 않는다. 카드가 표지에 주제를, 그 아래 대제목을
                 두는 것과 같은 나눔이다. */}
             <div class="wp-cover">
-              <span class="wp-cover-kind">{d.kind}</span>
-              <strong class="wp-cover-line">{d.topic}</strong>
+              {/* 대제목이 위, 종류 · 주제가 아래 — 자료 카드 · 인사이트 표지와 같다.
+                  대제목은 아래 <h1>과 같은 값(d.title)이다. */}
+              <strong class="wp-cover-line" set:html={d.title}></strong>
+              <span class="wp-cover-meta">
+                <span class="wp-cover-kind">{d.kind}</span>
+                <span class="wp-cover-topic">{d.topic}</span>
+              </span>
             </div>
           </div>
 

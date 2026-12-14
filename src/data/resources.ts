@@ -26,10 +26,17 @@ export type ResItem = {
          카드에서 눌러 들어갔을 때 색이 끊기지 않아야 한다.
       글자색(흰색 / 잉크색)은 cover-tone.ts 가 대비를 재서 고른다. */
   coverColor: string;
-  /** 표지를 채우는 그래픽. 백서 상세 표지와 같은 파일을 쓴다. */
+  /** 표지 오른쪽 그래픽. 백서 상세 표지와 같은 파일을 쓴다. */
   coverGraphic?: string;
-  /** 표지 위에 얹는 한 줄(명사구). 대제목은 문장이라 여기만 짧게 쓴다. */
+  /** 그래픽의 폭 · 왼쪽 자리(cqw). 그림마다 여백이 달라 한 값으로 묶이지 않는다 —
+      내용(개체)의 왼쪽 끝이 구분선 46cqw 오른쪽에 서도록 낱개로 잡는다. */
+  coverGraphicW?: number;
+  coverGraphicX?: number;
+  /** 표지 안 대제목. 카드 아래 대제목(label)과 같은 말이고 <br>로 줄만 나눈다 —
+      인사이트 표지가 글 제목을 그대로 싣는 것과 같다. */
   cover: string;
+  /** 종류 라벨 옆에 서는 주제(데이터 통합 · AI 에이전트). */
+  coverTopic?: string;
 };
 
 export const RESOURCES: Record<Lang, ResItem[]> = {
@@ -41,7 +48,10 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/whitepapers/data-integration',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-data-integration.svg',
-      cover: '데이터 통합',
+    coverGraphicW: 95.3,
+    coverGraphicX: 5.3,
+      cover: '흩어진 데이터를<br>하나의 지식으로',
+      coverTopic: '데이터 통합',
     },
     {
       label: '근거를 들어 판단을 돕는 AI',
@@ -50,7 +60,10 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/whitepapers/ai-agent',
       coverColor: '#E0E5EA',
     coverGraphic: '/img_cover-wp-ai-agent.svg',
-      cover: 'AI 에이전트',
+    coverGraphicW: 73.8,
+    coverGraphicX: 27.4,
+      cover: '근거를 들어<br>판단을 돕는 AI',
+      coverTopic: 'AI 에이전트',
     },
   ],
   en: [
@@ -61,7 +74,10 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/en/whitepapers/data-integration',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-data-integration.svg',
-      cover: 'Data integration',
+    coverGraphicW: 95.3,
+    coverGraphicX: 5.3,
+      cover: 'Scattered data into<br>one body of knowledge',
+      coverTopic: 'Data integration',
     },
     {
       label: 'AI that helps decide, with the evidence shown',
@@ -70,7 +86,10 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/en/whitepapers/ai-agent',
       coverColor: '#E0E5EA',
     coverGraphic: '/img_cover-wp-ai-agent.svg',
-      cover: 'AI agents',
+    coverGraphicW: 73.8,
+    coverGraphicX: 27.4,
+      cover: 'AI that helps you decide,<br>with the evidence shown',
+      coverTopic: 'AI agents',
     },
   ],
 };

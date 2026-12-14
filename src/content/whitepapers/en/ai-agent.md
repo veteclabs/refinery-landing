@@ -8,6 +8,8 @@ kind: "Whitepaper"
 topic: "AI agent"
 sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper sets out an AI agent that reasons over an ontology and shows its evidence."
 coverGraphic: "/img_cover-wp-ai-agent.svg"
+coverGraphicW: 73.8
+coverGraphicX: 27.4
 hero: "art"
 coverColor: "#E0E5EA"
 lang: "en"
