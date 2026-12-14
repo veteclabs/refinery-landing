@@ -262,7 +262,7 @@
      좁은 칸에서 긴 제목이 서너 줄이 되는데, 줄 나눔은 .res-cover-line 의
      text-wrap: balance 가 고르게 맡는다.
      ⚠️ 그래픽이 없는 표지(자료 · 사진 표지)는 그대로 칸 전체를 쓴다 — :has() 로 가른다. */
-  .res-thumb:has(.thumb-icon.is-full) .res-cover { padding-right: 58cqw; }
+  .res-thumb:has(.thumb-icon.is-full) .res-cover { padding-right: 63cqw; }
   /* 라벨은 표지 맨 아래로 내린다 — 심볼 · 대제목이 위에 서고 종류가 바닥을 받는다.
      order 로 차례를 뒤로 보내고 margin-top: auto 로 밀어 붙인다.
      ⚠️ 전면 그래픽이 있는 표지(인사이트)에만 건다. 자료 · 가이드 표지는 라벨이
@@ -383,11 +383,14 @@
     background: rgba(22, 32, 44, .14);
   }
 
+  /* 자료 표지는 밝은 면이라 심볼을 잉크색 쪽으로 둔다 — 흰색은 사라진다. */
+  .res-thumb:has(.res-cover-graphic) .res-cover-mark { color: rgba(22, 32, 44, .32); }
+
   /* 자료 표지는 글 칸이 구분선(46cqw) 앞에서 끝나고 대제목이 두 줄이다 —
      인사이트 표지(24px)보다 한 단 작게 잡아야 두 줄이 칸 안에 들어간다.
-     padding-right 58cqw 는 글이 42cqw 에서 끊긴다는 뜻이다(구분선에서 4 띄움). */
-  .res-thumb:has(.res-cover-graphic) .res-cover { padding-right: 58cqw; }
-  .res-thumb:has(.res-cover-graphic) .res-cover-line { font-size: max(15px, 4.2cqw); }
+     padding-right 63cqw 는 글이 37cqw 에서 끊긴다는 뜻이다(구분선에서 9 띄움). */
+  .res-thumb:has(.res-cover-graphic) .res-cover { padding-right: 63cqw; }
+  .res-thumb:has(.res-cover-graphic) .res-cover-line { font-size: max(13px, 3.55cqw); }
 
   /* 종류 라벨과 주제를 한 줄에 둔다 — 「인사이트  에너지」. */
   .res-cover-meta {

@@ -130,9 +130,16 @@
 }
 .wp-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; }
 .wp-thumb[data-tone="white"] .wp-cover-line { color: #fff; }
+/* 오른쪽 위 심볼 — 자료 카드(.res-cover-mark)와 같은 자리 · 같은 값이다.
+   밝은 면이라 잉크색 쪽으로 둔다. 흐름에서 빼내므로 안여백을 직접 적는다. */
+.wp-cover-mark {
+  position: absolute; top: 7.311cqw; right: 5.744cqw;
+  width: 3.9cqw; height: auto; color: rgba(22, 32, 44, .32);
+}
+
 /* 글 칸은 구분선(46cqw) 앞에서 끝나고 대제목은 두 줄이다 — 자료 카드와 같은 값이다. */
-.wp-thumb:has(.wp-thumb-graphic) .wp-cover { padding-right: 58cqw; }
-.wp-thumb:has(.wp-thumb-graphic) .wp-cover-line { font-size: 4.2cqw; }
+.wp-thumb:has(.wp-thumb-graphic) .wp-cover { padding-right: 63cqw; }
+.wp-thumb:has(.wp-thumb-graphic) .wp-cover-line { font-size: 3.55cqw; }
 
 /* 그라데이션 위에 얹는 무늬. 글보다는 아래(z-index 없음), 배경보다는 위다. */
 .wp-thumb-pattern {
