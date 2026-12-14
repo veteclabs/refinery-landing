@@ -29,7 +29,7 @@
 .bi-search input::placeholder { color: var(--text-muted); }
 .bi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ── 섹션 머리 ── 자료 · 글 두 덩어리뿐이라 번호(01 · 02)는 두지 않는다. */
+/* ── 섹션 ── 「전체」는 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
 .bi-overview, .bi-results { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
 .bi-cat { padding-top: 95px; scroll-margin-top: 70px; }
 .bi-overview > .bi-cat:first-child { padding-top: 56px; } /* 탭 줄 바로 아래 — 95px 은 비어 보인다 */

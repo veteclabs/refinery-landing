@@ -3,10 +3,12 @@
  * 블로그 목록. 한국어(/blog)와 영어(/en/blog)가 같은 컴포넌트를 쓰고 문구만 다르다.
  *
  * 구조(2026-12 개편):
- *   히어로 → 종류 탭 + 검색 → 자료(백서) → 글 전체 격자(최신순)
+ *   히어로 → 종류 탭 + 검색 → 격자 하나(자료 + 글)
  *   - 종류로 섹션을 끊지 않는다. 항목이 일곱이던 때 「가이드 1」「소식 1」이 카드 한 장짜리
  *     섹션이 되어 비어 보였다. 종류는 카드 위 라벨로만 남긴다.
- *   - 자료만 맨 위에 따로 둔다. 최신순에 섞으면 「받을 수 있는 것」이 아래로 밀린다.
+ *   - 「전체」는 말 그대로 한 덩어리다. 자료를 따로 떼면 탭의 「백서」와 하는 일이 겹친다.
+ *     ⚠️ 자료에는 날짜가 없어(resources.ts) 글과 날짜순으로 섞을 수 없다. 격자 맨 앞에 둔다.
+ *     아래 결과 격자도 같은 차례라 탭 · 검색을 오갈 때 카드 순서가 바뀌지 않는다.
  *   - 탭을 고르거나 검색어를 넣으면 이 둘을 감추고, 조건에 맞는 카드만 한 그리드로 보인다.
  *     주소의 #insight · #q=<검색어> 로 바로 들어와도 같은 상태가 열린다(글 상세의 태그가 이 주소를 쓴다).
  *   - 탭의 href(#<종류>)는 스크립트가 없을 때의 대비일 뿐이다. 종류별 섹션이 없어져 지금은
@@ -46,7 +48,6 @@ const t = ko
       all: '전체',
       tabs: '글 종류',
       search: '글 검색',
-      latest: '최신 글',
       result: (q: string) => `‘${q}’ 검색 결과`,
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
       reset: '전체 글 보기',
@@ -63,7 +64,6 @@ const t = ko
       all: 'All',
       tabs: 'Post types',
       search: 'Search posts',
-      latest: 'Latest',
       result: (q: string) => `Results for “${q}”`,
       empty: 'No posts match. Try a different word.',
       reset: 'Show all posts',
@@ -125,36 +125,16 @@ const labels = JSON.stringify({
       </div>
     </div>
 
+    {/* 「전체」 — 자료 · 글을 한 격자에 흘린다. 머리글은 두지 않는다(탭의 「전체」와 겹친다). */}
     <div class="bi-overview" id="bi-overview">
-      {/* 자료 — 맨 위에 둔다. 받을 수 있는 것이 먼저 보여야 한다.
-          접힘선 위라 표지에 lazy 를 걸지 않는 쪽이 맞지만, ResourceCard 는 목록 어디에나 놓이므로
-          카드 쪽을 건드리지 않고 그대로 둔다(자료 수가 늘면 다시 본다). */}
-      {resources.length > 0 && (
-        <section class="bi-cat" id={resSlug}>
-          <div class="ind-container">
-            <div class="bi-cat-head">
-              <h2>{t.resources}<span class="bi-count">{resources.length}</span></h2>
-            </div>
-            <div class="ind-grid ind-grid-3">
-              {resources.map((item) => <ResourceCard item={item} />)}
-            </div>
+      <section class="bi-cat">
+        <div class="ind-container">
+          <div class="ind-grid ind-grid-3">
+            {resources.map((item) => <ResourceCard item={item} />)}
+            {posts.map((post) => <BlogCard post={post} />)}
           </div>
-        </section>
-      )}
-
-      {/* 글 — 종류로 끊지 않고 최신순 격자 하나로 흘린다. */}
-      {posts.length > 0 && (
-        <section class="bi-cat" id="posts">
-          <div class="ind-container">
-            <div class="bi-cat-head">
-              <h2>{t.latest}<span class="bi-count">{posts.length}</span></h2>
-            </div>
-            <div class="ind-grid ind-grid-3">
-              {posts.map((post) => <BlogCard post={post} />)}
-            </div>
-          </div>
-        </section>
-      )}
+        </div>
+      </section>
     </div>
 
     {/* 탭 · 검색 결과. 모든 글을 미리 그려 두고 스크립트가 조건에 맞지 않는 카드를 감춘다. */}
