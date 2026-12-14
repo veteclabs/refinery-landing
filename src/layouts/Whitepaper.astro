@@ -25,6 +25,7 @@ import BlogCard from '../components/BlogCard.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import { RESOURCES } from '../data/resources';
 import { getPosts, blogBase } from '../utils/blog';
+import { coverTone } from '../utils/cover-tone';
 import '../styles/industry.css';
 import '../styles/res-card.css';
 import '../styles/blog-card.css';
@@ -74,7 +75,7 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
               히어로 띠였고 그 안에 대제목까지 들어 있었다.
               --obj · --art 는 '어떤 그림이 있는가'의 표시다. 그림마다 자리값이 달라
               클래스로 가른다. */}
-          <div class={`wp-thumb wp-thumb--${d.hero}`}>
+          <div class={`wp-thumb wp-thumb--${d.hero}`} data-tone={coverTone(d.coverColor)} style={`--cover-bg: ${d.coverColor}`}>
             {d.hero === 'obj' && (
               <>
                 {/* 배경 무늬. 원본은 촘촘한 쪽이 왼쪽이라 좌우를 뒤집어 넣었다 —

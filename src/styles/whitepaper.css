@@ -13,13 +13,10 @@
   container-type: inline-size;
   position: relative; overflow: hidden;
   border-radius: var(--radius, 12px);
-  /* 절 머리 띠(.wp-md h2) · CTA와 같은 방사형 그라데이션. 밝은 부분이 오른쪽 아래
-     모서리에 모이고 왼쪽 위로 갈수록 어두워진다 — 글이 놓이는 왼쪽이 가장 어둡다.
-     ⚠️ 팔레트에 500만 hex가 적혀 있어 어두운/밝은 끝 값은 추정치다. */
-  background: radial-gradient(125% 190% at 100% 100%,
-    #D5E4F7 0%, #9CC2E7 12%, #4E86CA 30%, #2B62A8 48%, #1B4374 70%, #16365C 100%);
-  background: radial-gradient(125% 190% at 100% 100% in oklab,
-    #D5E4F7 0%, #9CC2E7 12%, #4E86CA 30%, #2B62A8 48%, #1B4374 70%, #16365C 100%);
+  /* 밑색은 자료마다 다르다(content/whitepapers/*.md 의 coverColor).
+     먹색 계열이다 — 리소스 목록의 자료 카드와 같은 값이라, 카드에서 눌러
+     들어왔을 때 색이 끊기지 않는다. 글자색은 cover-tone.ts 가 고른다. */
+  background: var(--cover-bg, #1E2632);
 }
 @media (max-width: 900px) { .wp-thumb { margin-top: 50px; } }
 
@@ -27,7 +24,7 @@
    크기를 px이 아니라 칸 폭 비율(cqw)로 잡아, 칸이 좁아져도 카드와 같은 생김새가 된다.
      종류 14/383 = 3.655cqw · 주제 24 → 6.266 · 사이 8 → 2.089
      안여백 28/22/28/30 → 7.311 / 5.744 / 7.311 / 7.833
-   글자는 늘 흰색이다 — 밑면이 짙은 파랑 그라데이션으로 고정이라 판정할 것이 없다. */
+   글자색은 밑색에 따라 갈린다 — cover-tone.ts 가 대비를 재서 data-tone 으로 넘긴다. */
 .wp-cover {
   position: absolute; inset: 0; z-index: 2;
   padding: 7.311cqw 5.744cqw 7.311cqw 7.833cqw;
@@ -37,12 +34,18 @@
 /* 라벨 — 블로그 표지(.res-cover-kind / .post-cover-kind)와 같은 박스다.
    둥글기 6px 은 헤더 CTA 버튼(.btn-primary)과 같은 값이다. */
 .wp-cover-kind {
-  font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em; color: #fff;
-  align-self: flex-start;
+  font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em;
+  align-self: flex-start; white-space: nowrap;
   padding: 1.044cqw 2.872cqw; border-radius: 6px;
-  background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
+  /* 밝은 면이 기본이다 — 어두운 밑색을 주면 아래 [data-tone="white"] 가 뒤집는다. */
+  color: #16202C;
+  background: rgba(22,32,44,.07); border: 1px solid rgba(22,32,44,.16);
 }
-.wp-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #fff; }
+.wp-thumb[data-tone="white"] .wp-cover-kind {
+  color: #fff; background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.24);
+}
+.wp-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; }
+.wp-thumb[data-tone="white"] .wp-cover-line { color: #fff; }
 
 /* 그라데이션 위에 얹는 무늬. 글보다는 아래(z-index 없음), 배경보다는 위다. */
 .wp-thumb-pattern {
@@ -105,7 +108,10 @@
    185%면 -42.5%씩이다. 칸 밖으로 나가는 부분은 표지가 잘라낸다.
    투명도 .55는 데이터 통합 표지의 네모 무늬(.wp-thumb-pattern)와 같은 값이다 —
    두 표지의 배경 요소가 같은 세기로 깔린다. */
-.wp-art-glow { left: -42.5%; top: -42.5%; width: 185%; opacity: .55; }
+/* ⚠️ 투명도 .55 는 짙은 파란 면 위에서 잡은 값이다. 밑색이 밝은 회색으로 바뀌면서
+   그 값이면 원판이 면을 거의 덮어 회색이 보이지 않았다. 밝은 면에서는 .3 이다. */
+.wp-art-glow { left: -42.5%; top: -42.5%; width: 185%; opacity: .3; }
+.wp-thumb[data-tone="white"] .wp-art-glow { opacity: .55; }
 /* 아이콘은 원본(76.30%)보다 조금 줄여 71.7%로 둔다.
    줄인 만큼 left·top을 다시 잡아 중심(칸의 48.5%, 50.0%)은 그대로 둔다 —
    원판과의 관계가 유지된다. 세로는 71.7 * (2259/2355) = 68.85%다. */

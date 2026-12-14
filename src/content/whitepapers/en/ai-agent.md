@@ -8,6 +8,7 @@ kind: "Whitepaper"
 topic: "AI agent"
 sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper sets out an AI agent that reasons over an ontology and shows its evidence."
 hero: "art"
+coverColor: "#2B3543"
 lang: "en"
 summary:
   - "A dashboard shows numbers and leaves people the <strong>judgment</strong> of what, why and how."

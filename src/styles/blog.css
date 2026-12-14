@@ -150,6 +150,8 @@ img { max-width: 100%; height: auto; }
 }
 /* 전면 그래픽이 있는 표지는 왼쪽 절반이 글 자리다 — 목록 카드와 같은 규칙이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover { padding-right: 58cqw; }
+/* 라벨은 표지 맨 아래로 — 목록 카드와 같은 규칙이다. */
+.post-thumb:has(.thumb-icon.is-full) .post-cover-kind { order: 1; margin-top: auto; }
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
   content: ''; position: absolute; left: 46cqw; top: 0; bottom: 0;
   width: 1px; background: rgba(255,255,255,.18);
@@ -168,7 +170,7 @@ img { max-width: 100%; height: auto; }
 /* 대제목 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 값이다. */
 .post-cover-mark {
   align-self: flex-start; flex: none;
-  width: 5.6cqw; height: auto; color: #fff;
+  width: 3.9cqw; height: auto; color: #fff;
 }
 .post-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
 /* 카드와 같이 아래로 밀어 붙인다. */

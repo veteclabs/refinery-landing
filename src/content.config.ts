@@ -89,6 +89,8 @@ const whitepapers = defineCollection({
     sub: z.string(),
     /** 히어로 그림. obj = 3D 오브젝트 셋(무늬 위) · art = 원판 + 아이콘 한 벌. */
     hero: z.enum(['obj', 'art']),
+    /** 표지 밑색(hex). 자료 카드(data/resources.ts)와 같은 값을 쓴다. */
+    coverColor: z.string(),
     lang: z.enum(['ko', 'en']).default('ko'),
     /** 본문 맨 위 핵심 요약. <strong> 허용. */
     summary: z.array(z.string()),

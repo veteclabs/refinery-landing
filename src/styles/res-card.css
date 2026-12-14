@@ -254,6 +254,11 @@
      text-wrap: balance 가 고르게 맡는다.
      ⚠️ 그래픽이 없는 표지(자료 · 사진 표지)는 그대로 칸 전체를 쓴다 — :has() 로 가른다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover { padding-right: 58cqw; }
+  /* 라벨은 표지 맨 아래로 내린다 — 심볼 · 대제목이 위에 서고 종류가 바닥을 받는다.
+     order 로 차례를 뒤로 보내고 margin-top: auto 로 밀어 붙인다.
+     ⚠️ 전면 그래픽이 있는 표지(인사이트)에만 건다. 자료 · 가이드 표지는 라벨이
+        위에 그대로 있다 — 그쪽은 심볼도 그래픽도 없어 위가 비어 버린다. */
+  .res-thumb:has(.thumb-icon.is-full) .res-cover-kind { order: 1; margin-top: auto; }
   /* 글과 그래픽 사이 세로 직선. 표지 위에서 아래까지 끊지 않고 긋는다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover::after {
     content: ''; position: absolute; left: 46cqw; top: 0; bottom: 0;
@@ -274,11 +279,13 @@
     background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
   }
   /* 대제목 위 리파이너리 심볼. 라벨 박스와 대제목 사이에 선다.
-     크기는 칸 폭 비율(cqw)로 — 라벨 글자(3.655cqw)보다 한 단 크다.
+     크기는 고정 17px 이다 — 라벨 글자(14px)와 거의 같은 높이다.
+     ⚠️ cqw 로 두면 대표 카드(넓은 칸)에서만 심볼이 커진다. 목록의 카드끼리는
+        칸 폭이 달라도 표지 안 글자 · 심볼이 같은 크기여야 한다.
      ⚠️ flex 세로 칸이라 align-self 를 주지 않으면 심볼이 칸 폭만큼 늘어난다. */
   .res-cover-mark {
     align-self: flex-start; flex: none;
-    width: 5.6cqw; height: auto; color: #fff;
+    width: 17px; height: auto; color: #fff;
   }
   /* 표지 줄은 카드 아래 대제목(20px)보다 크게 둔다 — 카드에서 먼저 읽히는 자리다.
      줄바꿈은 cover 값 안의 <br>로 명시한다(마크업 안의 개행은 공백으로 합쳐진다). */
