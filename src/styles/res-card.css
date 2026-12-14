@@ -263,10 +263,12 @@
         위에 그대로 있다 — 그쪽은 심볼도 그래픽도 없어 위가 비어 버린다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover-kind { order: 1; margin-top: auto; }
   /* 글이 놓이는 왼쪽에 브랜드색 면을 깐다 — 구분선 하나를 긋던 자리를 대신한다.
-     어두운 끝(#16365C)에서 기본 하늘색(#76A6D7)으로 흐른다. 세 색 모두 백서
+     왼쪽 위(#16365C)에서 오른쪽 아래(#76A6D7)로 비스듬히 흐른다. 세 색 모두 백서
      히어로 · CTA 가 쓰는 그라데이션의 정지점이다 — 새 색을 들이지 않는다.
-     ⚠️ 오른쪽 끝은 투명해지지 않는다. 면이 52cqw 에서 딱 끊겨 표지 밑색과
+     ⚠️ 오른쪽 끝은 투명해지지 않는다. 면이 46cqw 에서 딱 끊겨 표지 밑색과
         갈린다 — 그 경계가 글 자리와 그래픽 자리를 나눈다.
+        대제목은 42cqw 에서 끝나므로(.res-cover 의 padding-right 58cqw) 면 안에
+        4cqw 여유를 두고 들어앉는다 — 면을 더 줄이려면 그 안여백도 함께 본다.
      ⚠️ 글이 놓이는 왼쪽일수록 어둡다. 반대로 두면 흰 대제목이 하늘색 위에 얹혀
         2.3:1 까지 떨어진다.
      ⚠️ z-index: -1 이다. 위치를 잡은 가상요소는 기본적으로 글자 위에 그려져,
@@ -275,8 +277,8 @@
      ⚠️ 그래픽이 없는 표지(자료 · 사진 표지)에는 깔지 않는다 — :has() 로 가른다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover::after {
     content: ''; position: absolute; z-index: -1;
-    inset: 0 auto 0 0; width: 52cqw;
-    background: linear-gradient(to right in oklab, #16365C 0%, #2B62A8 52%, #76A6D7 100%);
+    inset: 0 auto 0 0; width: 46cqw;
+    background: linear-gradient(to bottom right in oklab, #16365C 0%, #2B62A8 52%, #76A6D7 100%);
   }
   /* 크기는 카드 소제목(.res-card p, 15px)보다 한 단계 작은 14px이다. */
   /* 표지 라벨 — 글 · 자료의 종류(인사이트 · 가이드 · 백서)를 담는 알약 박스다.
