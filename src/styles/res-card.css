@@ -231,9 +231,15 @@
   .res-cover {
     position: absolute; inset: 0; z-index: 1;
     /* 위·왼쪽을 넓혀 글자를 모서리에서 떼어 놓는다(20/22 -> 28/30).
-       표지 칸이 383x239px이라 위 28은 칸 높이의 11.7%, 왼쪽 30은 폭의 7.8%다.
-       오른쪽·아래는 글자가 닿지 않는 자리라 22px 그대로 둔다. */
-    padding: 28px 22px 28px 30px; display: flex; flex-direction: column; gap: 8px;
+       ⚠️ px 이 아니라 cqw 다 — 표지 안은 전부 칸 폭에 대한 비율로 잡는다.
+          ⚠️ 글자에는 max() 로 바닥을 깐다. 1024px 에서 격자 카드가 286px 까지
+             줄어드는데, 비율만 두면 라벨이 9.3px 이 되어 읽히지 않는다.
+             여백은 바닥을 깔지 않는다 — 좁을 때 오히려 좁아야 글이 들어간다.
+          격자 카드(431px)에서 재던 px 을 그대로 환산한 값이고, 대표 자리처럼
+          칸이 커지면 글자 · 여백이 같은 비율로 함께 커진다.
+          28/22/28/30 -> 6.497 / 5.104 / 6.497 / 6.961 · 사이 8 -> 1.856 */
+    padding: 6.497cqw 5.104cqw 6.497cqw 6.961cqw;
+    display: flex; flex-direction: column; gap: 1.856cqw;
     background: linear-gradient(to bottom, rgba(16, 20, 27, .55) 0%, rgba(16, 20, 27, .18) 45%, rgba(16, 20, 27, 0) 75%);
     pointer-events: none;
   }
@@ -364,18 +370,19 @@
     align-self: flex-start; flex: none;
   }
   .res-cover-topic {
-    font-size: 3.248cqw; font-weight: 500; letter-spacing: -.2px;
+    font-size: max(12px, 3.248cqw); font-weight: 500; letter-spacing: -.2px;
     color: rgba(255, 255, 255, .70); white-space: nowrap;
   }
   .blog-list .res-thumb.is-empty[data-tone="ink"] .res-cover-topic { color: rgba(22, 32, 44, .62); }
 
   .res-cover-kind {
     /* 굵기는 각 페이지 히어로 태그라인(.wr-tag / .wp-eyebrow)과 같은 600이다.
-       크기만 14px으로 다르다 — 작은 표지 칸이라 카드 소제목(15px)보다 한 단계 작다.
+       크기는 격자 카드(431px)에서 14px 이 되는 3.248cqw 다 — 작은 표지 칸이라
+       카드 소제목(15px)보다 한 단계 작고, 칸이 커지면 비율대로 함께 커진다.
        자간도 히어로와 같은 -0.2px으로 둔다(전에는 +0.6px으로 방향이 반대였다). */
-    font-size: 14px; font-weight: 600; letter-spacing: -0.2px; color: #fff;
+    font-size: max(12px, 3.248cqw); font-weight: 600; letter-spacing: -0.2px; color: #fff;
     align-self: flex-start; white-space: nowrap;
-    padding: 4px 11px; border-radius: 6px;
+    padding: 0.928cqw 2.552cqw; border-radius: 6px;
     background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
   }
   /* 대제목 위 리파이너리 심볼. 라벨 박스와 대제목 사이에 선다.
@@ -384,12 +391,14 @@
      ⚠️ flex 세로 칸이라 align-self 를 주지 않으면 심볼이 칸 폭만큼 늘어난다. */
   .res-cover-mark {
     align-self: flex-start; flex: none;
-    width: 3.944cqw; height: auto; color: #fff;
+    width: max(14px, 3.944cqw); height: auto; color: #fff;
   }
   /* 표지 줄은 카드 아래 대제목(20px)보다 크게 둔다 — 카드에서 먼저 읽히는 자리다.
      줄바꿈은 cover 값 안의 <br>로 명시한다(마크업 안의 개행은 공백으로 합쳐진다). */
   .res-cover-line {
-    font-size: clamp(19px, 2.2vw, 24px); font-weight: 600; line-height: 1.4; color: #fff;
+    /* 격자 카드(431px)에서 24px 이 되는 값. vw 가 아니라 cqw 라 화면이 아니라
+       표지 칸을 센다 — 대표 자리처럼 칸이 커지면 제목도 같은 비율로 커진다. */
+    font-size: max(19px, 5.568cqw); font-weight: 600; line-height: 1.4; color: #fff;
     letter-spacing: -0.02em;
     /* 글 칸이 좁아 긴 제목은 서너 줄이 된다. balance 가 줄 길이를 고르게 나눠
        마지막 글자 하나가 혼자 떨어지는 것을 막는다 — 어디서 끊을지는 브라우저가 고른다.

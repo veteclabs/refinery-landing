@@ -40,10 +40,8 @@
         안여백 28/22/30 → 6.497 / 5.104 / 6.961 · 사이 8 → 1.856
         라벨 14 → 3.248(안여백 4/11 → 0.928 / 2.552) · 대제목 24 → 5.568
         아래 글 13 → 3.016 */
-.blog-list .bi-feature-grid .res-cover { padding: 6.497cqw 5.104cqw 6.497cqw 6.961cqw; gap: 1.856cqw; }
-.blog-list .bi-feature-grid .res-cover-kind { font-size: 3.248cqw; padding: 0.928cqw 2.552cqw; }
-.blog-list .bi-feature-grid .res-cover-line { font-size: 5.568cqw; }
-.blog-list .bi-feature-grid .res-cover-foot { font-size: 3.016cqw; }
+/* 표지 안 글자 · 여백은 res-card.css 가 이미 cqw 로 잡는다 — 칸이 커지면
+   비율대로 함께 커지므로 대표 자리 전용 값은 두지 않는다. */
 /* 카드 아래 글도 한 단 키운다 — 칸이 넓어진 만큼 격자 카드와 같은 크기면 작아 보인다. */
 .blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 1.9vw, 26px); }
 .blog-list .bi-feature-grid .res-card p { font-size: 16px; }
