@@ -113,9 +113,14 @@ img { max-width: 100%; height: auto; }
    맞추면 그림이 작고 가운데에 뜬다. 값은 목록 카드와 같다(res-card.css).
    ⚠️ z-index 0 이다 — 2 로 두면 표지 안 대제목을 덮는다. */
 .post-thumb .thumb-icon.is-full {
-  z-index: 0; inset: auto -16.6cqw -24.3cqw auto;
+  z-index: 0; inset: auto -14cqw auto auto; top: 50%; translate: 0 -50%;
   /* 전역 img { max-width: 100% } 가 칸 폭에서 잘라 버린다 — 풀어야 커진다. */
-  width: 142cqw; height: auto; max-width: none;
+  width: 110cqw; height: auto; max-width: none;
+  /* 왼쪽은 구분선(46cqw)에서 끊는다. 자르지 않고 투명으로 흘려 보낸다 —
+     칸 기준 46cqw 가 이 그림 상자의 38%, 60cqw 가 51% 다(상자가 4~114cqw 에 있다).
+     mask 라 그림의 왼쪽 끝이 선에 닿은 채 사라지고, 선은 그대로 또렷하다. */
+  -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 51%);
+  mask-image: linear-gradient(to right, transparent 38%, #000 51%);
 }
 /* 가운데 놓는 자리. 모서리에 붙을 때(23.24cqw)보다 키운다 — 옆에 아무것도 없어
    같은 크기면 작아 보인다. 좌우 여백을 지워 정확히 가운데에 둔다.
@@ -143,6 +148,14 @@ img { max-width: 100%; height: auto; }
   display: flex; flex-direction: column; gap: 2.089cqw;
   pointer-events: none;
 }
+/* 전면 그래픽이 있는 표지는 왼쪽 절반이 글 자리다 — 목록 카드와 같은 규칙이다. */
+.post-thumb:has(.thumb-icon.is-full) .post-cover { padding-right: 58cqw; }
+.post-thumb:has(.thumb-icon.is-full) .post-cover::after {
+  content: ''; position: absolute; left: 46cqw; top: 0; bottom: 0;
+  width: 1px; background: rgba(255,255,255,.18);
+}
+.post-thumb:not([data-tone="white"]) .post-cover::after { background: rgba(22,32,44,.14); }
+
 /* 표지 라벨 — 목록 카드(.res-cover-kind)와 같은 박스다. 둥글기 6px 은 헤더 CTA
    버튼(.btn-primary)과 같은 값이고, 안여백만 칸 폭 비율(cqw)로 잡아 칸이 커져도
    글자와 면의 관계가 유지된다(383px 카드의 4px · 11px 과 같은 비율이다). */
@@ -152,7 +165,7 @@ img { max-width: 100%; height: auto; }
   padding: 1.044cqw 2.872cqw; border-radius: 6px;
   background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
 }
-.post-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; }
+.post-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
 /* 카드와 같이 아래로 밀어 붙인다. */
 .post-cover-foot { margin-top: auto; font-size: 3.394cqw; font-weight: 400; letter-spacing: -0.015em; color: #16202C; }
 /* ⚠️ :has(img)만으로는 안 된다 — 표지 오른쪽 아래 아이콘(.thumb-icon)도 img라

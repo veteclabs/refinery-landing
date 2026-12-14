@@ -4,20 +4,10 @@
 
 .blog-list .bi-lede { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
 
-/* ── 종류 탭 + 검색 ── 히어로 바로 아래 한 줄. 아래 선이 탭의 밑줄과 맞닿는다. */
+/* ── 검색 ── 히어로 바로 아래 한 줄. 종류 탭이 있던 자리다(2026-12-14 걷었다).
+   탭이 왼쪽 · 검색이 오른쪽이던 줄에서 탭만 빠졌으므로 검색은 오른쪽에 그대로 둔다. */
 .bi-bar { margin-top: 56px; border-bottom: 1px solid var(--border); scroll-margin-top: 70px; } /* 70px = 고정 내비 */
-.bi-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.bi-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
-.bi-tabs::-webkit-scrollbar { display: none; }
-.bi-tab {
-  display: inline-flex; align-items: baseline; gap: 6px; flex: none;
-  padding: 16px 0; font-size: 16px; font-weight: 500; color: var(--text-muted);
-  box-shadow: inset 0 -2px 0 transparent; transition: color .15s;
-}
-.bi-tab:hover { color: var(--text); }
-.bi-tab.is-active { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text); }
-.bi-tab-count { font-size: 13px; font-weight: 500; color: var(--text-muted); }
-.bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bi-bar-inner { display: flex; align-items: center; justify-content: flex-end; gap: 24px; padding: 14px 0; }
 
 .bi-search {
   display: flex; align-items: center; gap: 8px; flex: none; width: 240px; height: 40px;
@@ -29,12 +19,39 @@
 .bi-search input::placeholder { color: var(--text-muted); }
 .bi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ── 섹션 ── 「전체」는 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
+/* ── 대표 글 ── 가장 최신 1편. 표지를 왼쪽에 크게 두고 오른쪽에 글을 놓는다.
+   1.3fr : 1fr 은 표지가 먼저 읽히되 글이 좁아 접히지 않는 비율이다. */
+.bi-featured { padding-top: 56px; }
+.bi-feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.blog-list .bi-feature .res-thumb { margin: 0; border-radius: var(--radius); }
+.bi-feature-body { min-width: 0; word-break: keep-all; overflow-wrap: break-word; }
+.bi-feature-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--text-muted); }
+.bi-feature h2 { margin: 16px 0 12px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.6px; line-height: 1.35; color: var(--text); text-wrap: balance; }
+.bi-feature p { font-size: 16px; line-height: 1.7; color: var(--text-muted); }
+.bi-feature:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 표지 안 글자는 칸 폭 비율(cqw)로 잡는다 — 목록 카드의 고정 14px 을 그대로 쓰면
+   표지가 두 배 가까이 커진 여기서만 글자가 작아 보인다. 값은 글 상세 표지와 같다. */
+.blog-list .bi-feature .res-cover { padding: 7.311cqw 5.744cqw 7.311cqw 7.833cqw; gap: 2.089cqw; }
+.blog-list .bi-feature .res-cover-kind { font-size: 3.655cqw; padding: 1.044cqw 2.872cqw; }
+.blog-list .bi-feature .res-cover-line { font-size: 6.266cqw; }
+.blog-list .bi-feature .res-cover-foot { font-size: 3.394cqw; }
+@media (max-width: 900px) {
+  .bi-featured { padding-top: 40px; }
+  .bi-feature { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 검색 · 주소 결과에만 쓴다. */
 .bi-overview, .bi-results { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
 .bi-cat { padding-top: 95px; scroll-margin-top: 70px; }
-.bi-overview > .bi-cat:first-child { padding-top: 56px; } /* 탭 줄 바로 아래 — 95px 은 비어 보인다 */
 .bi-results { padding-top: 56px; }
+/* 카드 사이는 공통값(.ind-grid 18px)보다 넓게 둔다 — 표지가 큰 카드라 18px 에서는
+   옆 카드의 표지와 이어 붙어 한 덩어리로 보였다. 세로는 카드 아래 글까지 끝난 뒤의
+   숨이라 더 크게 잡는다. 이 페이지 안에서만 바꾼다(.ind-grid 는 62쪽이 함께 쓴다). */
+.blog-list .ind-grid-3 { gap: 64px 28px; }
 .bi-cat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+/* 전체로 돌아가는 길. 탭이 있던 때는 탭의 「전체」가 맡던 자리다. */
+.bi-reset { flex: none; font-size: 15px; font-weight: 500; color: var(--text-muted); transition: color .15s; }
+.bi-reset:hover { color: var(--text); }
 .bi-cat-head h2 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.5px; line-height: 1.3; color: var(--text); }
 .bi-count { margin-left: 10px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); vertical-align: middle; }
 
