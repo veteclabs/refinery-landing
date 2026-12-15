@@ -315,11 +315,11 @@
      쓰지 않는다(밝은 면 위라 반투명으로 두면 흐려진다).
      인사이트 표지의 라벨은 반대로 테두리가 있는 반투명 유리다. */
   .res-thumb:has(.res-cover-graphic) .res-cover-kind {
-    font-size: max(10px, 2.6cqw); font-weight: 600; letter-spacing: -.2px;
+    font-size: max(9px, 2.2cqw); font-weight: 600; letter-spacing: -.2px;
     /* 면을 인사이트 표지의 밑색(#151B23)으로 채운다 — 두 종류 표지가 한 격자에
        섰을 때 라벨 면과 인사이트 카드 면이 같은 색이다. 글자는 흰색(15.9:1). */
     color: #fff;
-    padding: 1.1cqw 2.6cqw; border-radius: 0;
+    padding: 0.9cqw 2.2cqw; border-radius: 0;
     background: #151B23; border: none;
   }
 
