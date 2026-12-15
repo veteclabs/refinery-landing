@@ -7,7 +7,8 @@ author: "Refinery Team"
 tags: ["best practices", "data", "ontology"]
 category: "Guide"
 coverColor: "#E8E3DC"
-coverIcon: "/icon_blog.svg"
+# 표지 아이콘은 비워 둔다 — 자리 표시만 뜬다(.res-cover-slot).
+coverIconSlot: true
 coverFoot: "Guide"
 titleBreakAfter: ["for turning", "industrial data"]
 cardBreakAfter: "Practical principles for turning scattered field data"

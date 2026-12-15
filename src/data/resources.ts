@@ -31,7 +31,8 @@ export type ResItem = {
   /** 표지 오른쪽 그래픽. 백서 상세 표지와 같은 파일을 쓴다. */
   coverGraphic?: string;
   /** 그래픽의 폭 · 왼쪽 자리(cqw). 그림마다 여백이 달라 한 값으로 묶이지 않는다 —
-      내용(개체)의 왼쪽 끝이 구분선 46cqw 오른쪽에 서도록 낱개로 잡는다. */
+      내용의 가로 가운데가 오른쪽 칸(구분선 42 ~ 테두리 95.8)의 가운데 68.9cqw 에
+      서도록 낱개로 잡는다. */
   coverGraphicW?: number;
   coverGraphicX?: number;
   /** 그림 안 내용의 세로 가운데(0~1). 그림마다 달라 세로 정렬에 쓴다. */
@@ -56,7 +57,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphic: '/img_cover-wp-data-integration.svg',
     coverGraphicCy: 0.504,
     coverGraphicW: 81.1,
-    coverGraphicX: 12.9,
+    coverGraphicX: 10.9,
       cover: '흩어진 데이터를<br>하나의 지식으로',
       coverTopic: 'Data Integration',
     },
@@ -69,7 +70,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphic: '/img_cover-wp-ai-agent.svg',
     coverGraphicCy: 0.6,
     coverGraphicW: 62.8,
-    coverGraphicX: 31.7,
+    coverGraphicX: 29.7,
       cover: '근거를 들어 판단을<br>돕는 산업 AI',
       coverTopic: 'AI Agent',
     },
@@ -84,7 +85,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphic: '/img_cover-wp-data-integration.svg',
     coverGraphicCy: 0.504,
     coverGraphicW: 81.1,
-    coverGraphicX: 12.9,
+    coverGraphicX: 10.9,
       cover: 'Scattered data into<br>one body of knowledge',
       coverTopic: 'Data Integration',
     },
@@ -97,7 +98,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphic: '/img_cover-wp-ai-agent.svg',
     coverGraphicCy: 0.6,
     coverGraphicW: 62.8,
-    coverGraphicX: 31.7,
+    coverGraphicX: 29.7,
       cover: 'AI that helps you decide,<br>with the evidence shown',
       coverTopic: 'AI Agent',
     },

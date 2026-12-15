@@ -11,7 +11,7 @@ coverTitle: "근거를 들어 판단을<br>돕는 산업 AI"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicCy: 0.6
 coverGraphicW: 62.8
-coverGraphicX: 31.7
+coverGraphicX: 29.7
 hero: "art"
 coverColor: "#EFF2F5"
 lang: "ko"

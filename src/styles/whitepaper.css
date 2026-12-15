@@ -58,22 +58,22 @@
       26.5cqw)보다 먼저 끝나야 점선이 표지 테두리에서 뚝 잘리지 않는다. 상세는
       16:9 라 위아래가 28.1cqw 로 더 가깝지도 않다 — 오른쪽이 늘 기준이다.
    (뻗는 선 + 동심원 mask 로 하면 방사형 점선이 된다 — 둘을 맞바꾼 꼴이다.)
-   구분선(46cqw) 오른쪽에만 깐다 — 왼쪽 글 자리까지 선이 뻗으면 구분선이 무의미해진다.
-   모이는 자리는 그래픽 내용의 가운데다. 표지 기준 73.5cqw 인데 이 칸이 46cqw 에서
-   시작하므로 27.5cqw 로 적는다(cqw 는 이 칸이 아니라 표지 폭을 센다 — 73.5 로 적으면
-   119.5cqw 자리가 되어 화면 밖으로 나간다).
+   구분선(42cqw) 오른쪽에만 깐다 — 왼쪽 글 자리까지 선이 뻗으면 구분선이 무의미해진다.
+   모이는 자리는 그래픽 내용의 가운데다. 표지 기준 68.9cqw 인데 이 칸이 42cqw 에서
+   시작하므로 26.9cqw 로 적는다(cqw 는 이 칸이 아니라 표지 폭을 센다 — 68.9 로 적으면
+   110.9cqw 자리가 되어 화면 밖으로 나간다).
    ⚠️ 그래픽보다 뒤에 서야 한다. 둘 다 z-index: 0 이고 ::before 가 DOM 에서 앞서므로
       먼저 그려진다 — 그래픽에 z-index 를 올리면 이 순서가 깨진다. */
 .wp-thumb:has(.wp-thumb-graphic)::before {
-  content: ''; position: absolute; z-index: 1; inset: 0 0 0 46cqw; pointer-events: none;
-  background: repeating-radial-gradient(circle at 27.5cqw 50%,
+  content: ''; position: absolute; z-index: 1; inset: 0 0 0 42cqw; pointer-events: none;
+  background: repeating-radial-gradient(circle at 26.9cqw 50%,
     rgba(118, 166, 215, .55) 0 .22cqw, transparent .22cqw 3.1cqw);
   -webkit-mask-image:
-    repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 27.5cqw 50%, #000 0 6.5cqw, rgba(0,0,0,.92) 9cqw, rgba(0,0,0,.6) 11cqw, rgba(0,0,0,.24) 12.5cqw, transparent 13.8cqw);
+    repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
+    radial-gradient(circle at 26.9cqw 50%, #000 0 6.5cqw, rgba(0,0,0,.92) 9cqw, rgba(0,0,0,.6) 11cqw, rgba(0,0,0,.24) 12.5cqw, transparent 13.8cqw);
   mask-image:
-    repeating-conic-gradient(from 0deg at 27.5cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 27.5cqw 50%, #000 0 6.5cqw, rgba(0,0,0,.92) 9cqw, rgba(0,0,0,.6) 11cqw, rgba(0,0,0,.24) 12.5cqw, transparent 13.8cqw);
+    repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
+    radial-gradient(circle at 26.9cqw 50%, #000 0 6.5cqw, rgba(0,0,0,.92) 9cqw, rgba(0,0,0,.6) 11cqw, rgba(0,0,0,.24) 12.5cqw, transparent 13.8cqw);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -94,7 +94,7 @@
 .wp-thumb:has(.wp-thumb-graphic) .wp-cover::after {
   content: ''; position: absolute; z-index: -1;
   /* 위아래는 안쪽 테두리 상자(inset 4.2cqw)에 맞춘다. */
-  top: 4.2cqw; bottom: 4.2cqw; left: 46cqw; width: 1px;
+  top: 4.2cqw; bottom: 4.2cqw; left: 42cqw; width: 1px;
   background: rgba(22, 32, 44, .14);
 }
 .wp-thumb[data-tone="white"]:has(.wp-thumb-graphic) .wp-cover::after { background: rgba(255, 255, 255, .11); }
@@ -102,11 +102,11 @@
 /* 종류 라벨과 주제를 한 줄에 두고 표지 맨 아래로 내린다 — 자료 카드와 같다.
    ⚠️ order · margin-top 은 라벨이 아니라 감싼 줄에 건다. */
 /* 그래픽 쪽 아래 두 칸 상자 — 왼쪽 로고 · 오른쪽 주제. 둘 다 칸 가운데에 선다.
-   자리는 구분선(46cqw)부터 안쪽 테두리 상자의 오른쪽 · 아래(4.2cqw)까지이고 높이는 9cqw 다.
+   자리는 구분선(42cqw)부터 안쪽 테두리 상자의 오른쪽 · 아래(4.2cqw)까지이고 높이는 9cqw 다.
    위 테두리와 가운데 세로선만 긋는다 — 바깥 두 변은 테두리 상자가 이미 그었다. */
 .wp-cover-foot-box {
   position: absolute; z-index: 1;
-  left: 46cqw; right: 4.2cqw; bottom: 4.2cqw; height: 9cqw;
+  left: 42cqw; right: 4.2cqw; bottom: 4.2cqw; height: 9cqw;
   /* 로고 칸을 좁혀 오른쪽 주제가 한 줄에 들어가게 한다 —
      'Data Integration'(16자)이 모노로 약 22cqw 다. */
   display: grid; grid-template-columns: 0.7fr 1fr;
@@ -114,7 +114,9 @@
 }
 .wp-foot-cell { display: flex; align-items: center; justify-content: center; min-width: 0; }
 .wp-foot-cell:first-child { border-right: 1px solid rgba(22, 32, 44, .14); }
-.wp-foot-logo { width: 44%; height: auto; color: #16202C; }
+/* 로고는 오른쪽 칸의 주제 글자와 비슷한 크기로 보이게 키운다 — 폭이 아니라
+   글자 높이를 맞추는 값이다(로고는 가로가 길어 폭으로 맞추면 작아 보인다). */
+.wp-foot-logo { width: 68%; height: auto; color: #16202C; }
 .wp-foot-topic {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 2.3cqw; font-weight: 500; letter-spacing: 0; line-height: 1.3;
@@ -123,6 +125,14 @@
      칸(약 25cqw)을 넘는다 — 넘치게 두지 말고 두 줄로 접는다.
      안여백은 칸 테두리에 글자가 닿지 않게 하는 값이다. */
   padding: 0 2cqw; text-align: center; overflow-wrap: break-word;
+}
+
+/* 종류 라벨은 선만 남긴다 — 자료 카드와 같은 값이다. */
+.wp-thumb:has(.wp-thumb-graphic) .wp-cover-kind {
+  font-size: 2.6cqw; font-weight: 600; letter-spacing: -.2px;
+  color: rgba(22, 32, 44, .72);
+  padding: 1.1cqw 2.6cqw; border-radius: 0;
+  background: none; border: 1px solid rgba(22, 32, 44, .20);
 }
 
 /* 종류 · 주제 줄은 왼쪽 글 칸 아래에 선다 — 자료 카드와 같다.

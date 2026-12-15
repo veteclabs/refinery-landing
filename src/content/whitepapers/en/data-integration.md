@@ -11,7 +11,7 @@ coverTitle: "Scattered data into<br>one body of knowledge"
 coverGraphic: "/img_cover-wp-data-integration.svg"
 coverGraphicCy: 0.504
 coverGraphicW: 81.1
-coverGraphicX: 12.9
+coverGraphicX: 10.9
 hero: "obj"
 coverColor: "#EFF2F5"
 lang: "en"

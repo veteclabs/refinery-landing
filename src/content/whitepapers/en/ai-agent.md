@@ -11,7 +11,7 @@ coverTitle: "AI that helps you decide,<br>with the evidence shown"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicCy: 0.6
 coverGraphicW: 62.8
-coverGraphicX: 31.7
+coverGraphicX: 29.7
 hero: "art"
 coverColor: "#EFF2F5"
 lang: "en"

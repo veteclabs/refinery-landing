@@ -9,7 +9,8 @@ tags: ["모범사례", "데이터", "온톨로지"]
 category: "가이드"
 coverColor: "#E8E3DC"
 coverFoot: "가이드"
-coverIcon: "/icon_blog.svg"
+# 표지 아이콘은 비워 둔다 — 자리 표시만 뜬다(.res-cover-slot).
+coverIconSlot: true
 titleBreakAfter: "자산으로"
 ---
 
