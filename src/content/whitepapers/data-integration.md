@@ -9,6 +9,7 @@ topic: "Data Integration"
 sub: "현장에는 데이터가 부족하지 않습니다. 문제는 흩어져 있다는 것입니다.<br>파이프를 잇는 통합을 넘어 데이터에 의미를 부여하는 방법을 정리합니다."
 coverTitle: "흩어진 데이터를<br>하나의 지식으로"
 coverGraphic: "/img_cover-wp-data-integration.svg"
+coverGraphicCy: 0.504
 coverGraphicW: 81.1
 coverGraphicX: 12.9
 hero: "obj"

@@ -34,6 +34,8 @@ export type ResItem = {
       내용(개체)의 왼쪽 끝이 구분선 46cqw 오른쪽에 서도록 낱개로 잡는다. */
   coverGraphicW?: number;
   coverGraphicX?: number;
+  /** 그림 안 내용의 세로 가운데(0~1). 그림마다 달라 세로 정렬에 쓴다. */
+  coverGraphicCy?: number;
   /** 표지 안 대제목. 카드 아래 대제목(label)과 같은 말이고 <br>로 줄만 나눈다 —
       인사이트 표지가 글 제목을 그대로 싣는 것과 같다. */
   cover: string;
@@ -52,6 +54,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/whitepapers/data-integration',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-data-integration.svg',
+    coverGraphicCy: 0.504,
     coverGraphicW: 81.1,
     coverGraphicX: 12.9,
       cover: '흩어진 데이터를<br>하나의 지식으로',
@@ -64,6 +67,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/whitepapers/ai-agent',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-ai-agent.svg',
+    coverGraphicCy: 0.6,
     coverGraphicW: 62.8,
     coverGraphicX: 31.7,
       cover: '근거를 들어 판단을<br>돕는 산업 AI',
@@ -78,6 +82,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/en/whitepapers/data-integration',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-data-integration.svg',
+    coverGraphicCy: 0.504,
     coverGraphicW: 81.1,
     coverGraphicX: 12.9,
       cover: 'Scattered data into<br>one body of knowledge',
@@ -90,6 +95,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       href: '/en/whitepapers/ai-agent',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-ai-agent.svg',
+    coverGraphicCy: 0.6,
     coverGraphicW: 62.8,
     coverGraphicX: 31.7,
       cover: 'AI that helps you decide,<br>with the evidence shown',

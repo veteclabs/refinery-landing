@@ -35,7 +35,7 @@ const search = [item.label, item.desc, item.kind, item.cover].join(' ').toLowerC
     {item.coverGraphic && (
     <img class="res-cover-graphic" src={item.coverGraphic} alt="" aria-hidden="true"
          width="1400" height="875"
-         style={`--g-w: ${item.coverGraphicW ?? 100}cqw; --g-x: ${item.coverGraphicX ?? 0}cqw`}
+         style={`--g-w: ${item.coverGraphicW ?? 100}cqw; --g-x: ${item.coverGraphicX ?? 0}cqw; --g-cy: ${item.coverGraphicCy ?? 0.5}`}
          loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   )}
   <div class="res-cover">

@@ -93,6 +93,8 @@ const whitepapers = defineCollection({
     /** 그래픽의 폭 · 왼쪽 자리(cqw). 내용이 구분선(46cqw)을 넘지 않도록 낱개로 잡는다. */
     coverGraphicW: z.number().optional(),
     coverGraphicX: z.number().optional(),
+    /** 그림 안 내용의 세로 가운데(0~1). 세로 정렬에 쓴다. */
+    coverGraphicCy: z.number().optional(),
     /** 히어로 부제. <br> 허용. */
     sub: z.string(),
     /** 히어로 그림. obj = 3D 오브젝트 셋(무늬 위) · art = 원판 + 아이콘 한 벌. */

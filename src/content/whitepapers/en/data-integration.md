@@ -9,6 +9,7 @@ topic: "Data Integration"
 sub: "Sites do not lack data. The problem is that it is scattered.<br>This paper goes beyond connecting pipes to how meaning is given to data."
 coverTitle: "Scattered data into<br>one body of knowledge"
 coverGraphic: "/img_cover-wp-data-integration.svg"
+coverGraphicCy: 0.504
 coverGraphicW: 81.1
 coverGraphicX: 12.9
 hero: "obj"
