@@ -85,6 +85,12 @@ export const navMenu: Record<Lang, NavMenu[]> = {
       href: '/blog',
     },
     {
+      // 제품 문서. 지금은 /docs 한 장(각 항목은 '준비중')이라 패널 없이 단독 링크다.
+      // 개별 문서가 생기면 묶음(시작하기 · 플랫폼 가이드 · 운영) 그대로 패널을 연다.
+      label: '문서',
+      href: '/docs',
+    },
+    {
       // 패널을 열어도 갈 수 있는 곳이 회사 소개 하나뿐이었다(나머지 셋은 '예정').
       // 한 장을 위해 패널을 여는 값을 못 해 단독 링크로 둔다.
       // 연혁 · 팀 · 채용 · 뉴스룸 페이지가 생기면 패널을 되살린다.
@@ -143,6 +149,10 @@ export const navMenu: Record<Lang, NavMenu[]> = {
     {
       label: 'Resources',
       href: '/en/blog',
+    },
+    {
+      label: 'Docs',
+      href: '/en/docs',
     },
     {
       label: 'About',
