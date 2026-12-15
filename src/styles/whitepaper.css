@@ -134,7 +134,7 @@
      섰을 때 라벨 면과 인사이트 카드 면이 같은 색이다. 글자는 흰색(15.9:1). */
   color: #fff;
   padding: 1.1cqw 2.6cqw; border-radius: 0;
-  background: #151B23; border: 1px solid #151B23;
+  background: #151B23; border: none;
 }
 
 /* 종류 · 주제 줄은 왼쪽 글 칸 아래에 선다 — 자료 카드와 같다.
@@ -174,7 +174,7 @@
    왼쪽 9.5cqw 라 테두리와 글 사이가 4.8 · 5.3cqw 남는다.
    오른쪽 59cqw 는 글이 41cqw 에서 끊긴다는 뜻이다(구분선 46 에서 5 띄움).
    글 칸이 좁아지므로 대제목도 3.55 -> 3.3cqw 로 한 단 더 줄인다. */
-.wp-thumb:has(.wp-thumb-graphic) .wp-cover { padding: 9cqw 63cqw 9cqw 9.5cqw; }
+.wp-thumb:has(.wp-thumb-graphic) .wp-cover { padding: 7.3cqw 63cqw 7.3cqw 7.8cqw; }
 .wp-thumb:has(.wp-thumb-graphic) .wp-cover-line { font-size: 3.6cqw; }
 
 /* 그라데이션 위에 얹는 무늬. 글보다는 아래(z-index 없음), 배경보다는 위다. */
