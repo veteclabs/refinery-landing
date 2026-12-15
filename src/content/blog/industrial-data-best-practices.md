@@ -7,7 +7,7 @@ updatedDate: 2026-07-31
 author: "Refinery팀"
 tags: ["모범사례", "데이터", "온톨로지"]
 category: "가이드"
-coverColor: "#E8E3DC"
+coverColor: "#C9D9EC"
 coverFoot: "가이드"
 # 표지 아이콘은 비워 둔다 — 자리 표시만 뜬다(.res-cover-slot).
 coverIconSlot: true
