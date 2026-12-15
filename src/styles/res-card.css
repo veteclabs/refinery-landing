@@ -447,7 +447,7 @@
     align-self: flex-start; flex: none;
   }
   .res-cover-topic {
-    font-size: max(12px, 3.248cqw); font-weight: 500; letter-spacing: -.2px;
+    font-size: max(10px, 2.7cqw); font-weight: 500; letter-spacing: -.2px;
     color: rgba(255, 255, 255, .70); white-space: nowrap;
   }
   /* 자료 표지의 주제는 영문이라 글꼴을 JetBrains Mono 로 바꾼다 — 푸터 태그라인 ·
@@ -461,12 +461,12 @@
 
   .res-cover-kind {
     /* 굵기는 각 페이지 히어로 태그라인(.wr-tag / .wp-eyebrow)과 같은 600이다.
-       크기는 격자 카드(431px)에서 14px 이 되는 3.248cqw 다 — 작은 표지 칸이라
-       카드 소제목(15px)보다 한 단계 작고, 칸이 커지면 비율대로 함께 커진다.
+       크기는 2.7cqw — 격자 카드(431px)에서 12px 이다. 표지 안에서 대제목 다음이
+       아니라 가장 작은 글이라 한 단 더 내렸다. 칸이 커지면 비율대로 함께 커진다.
        자간도 히어로와 같은 -0.2px으로 둔다(전에는 +0.6px으로 방향이 반대였다). */
-    font-size: max(12px, 3.248cqw); font-weight: 600; letter-spacing: -0.2px; color: #fff;
+    font-size: max(10px, 2.7cqw); font-weight: 600; letter-spacing: -0.2px; color: #fff;
     align-self: flex-start; white-space: nowrap;
-    padding: 0.928cqw 2.552cqw; border-radius: 6px;
+    padding: 0.8cqw 2.1cqw; border-radius: 6px;
     background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
   }
   /* 대제목 위 리파이너리 심볼. 라벨 박스와 대제목 사이에 선다.
