@@ -6,7 +6,7 @@ updatedDate: 2026-07-31
 author: "Refinery Team"
 tags: ["best practices", "data", "ontology"]
 category: "Guide"
-coverColor: "#C9D9EC"
+coverColor: "#D9DCE0"
 # 표지 아이콘은 비워 둔다 — 자리 표시만 뜬다(.res-cover-slot).
 coverIconSlot: true
 coverFoot: "Guide"
