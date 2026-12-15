@@ -448,3 +448,13 @@ img { max-width: 100%; height: auto; }
 .post-toc-fold li { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 .post-toc-fold a:hover { color: var(--text); }
 @media (min-width: 1280px) { .post-toc-fold { display: none; } }
+
+/* 아이콘이 아직 없는 표지(가이드)는 면이 민짜라 비어 보인다 — 그래픽 대신
+   브랜드 하늘색 빛을 오른쪽 위에서 옅게 흘려 깊이만 준다.
+   ⚠️ 밑색을 깔던 규칙이 background 단축 속성이라 background-image 를 지운다 —
+      같은 무게로 그 뒤에 적어야 먹는다. */
+.post-thumb:has(.res-cover-slot) {
+  background-image:
+    radial-gradient(86% 108% at 100% 0%, rgba(118, 166, 215, .30) 0%, rgba(118, 166, 215, 0) 62%),
+    linear-gradient(145deg in oklab, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 48%);
+}
