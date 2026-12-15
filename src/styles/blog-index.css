@@ -33,6 +33,15 @@
 /* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
 .bi-featured { padding-top: 56px; }
+/* 대표 자리 두 칸. 각 칸이 머리글 한 줄 + 카드다 — 칸 자체가 세로 flex 라
+   카드가 남은 높이를 채우고 두 칸의 바닥선이 맞는다. */
+.bi-slot { display: flex; flex-direction: column; min-width: 0; }
+.bi-slot > :last-child { flex: 1; }
+.bi-slot-label {
+  margin: 0 0 16px; font-size: 15px; font-weight: 600; letter-spacing: -0.2px;
+  color: var(--text-muted);
+}
+
 .bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 28px; grid-auto-rows: 1fr; }
 /* 표지 안 글자는 칸 폭 비율(cqw)로 잡는다 — 칸이 넓어진 만큼 글자도 같이 커진다.
    ⚠️ 비율은 격자 카드(칸 431px)에서 그대로 뽑은 값이다. 글 상세 표지 값

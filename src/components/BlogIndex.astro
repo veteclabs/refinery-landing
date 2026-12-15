@@ -48,6 +48,8 @@ const t = ko
       all: '전체',
       tabs: '글 종류',
       latest: '최신',
+      slotNew: '최신 소식',
+      slotPick: '추천',
       search: '글 검색',
       result: (q: string) => `‘${q}’ 검색 결과`,
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
@@ -65,6 +67,8 @@ const t = ko
       all: 'All',
       tabs: 'Post types',
       latest: 'Latest',
+      slotNew: 'Latest',
+      slotPick: 'Editor\u2019s pick',
       search: 'Search posts',
       result: (q: string) => `Results for “${q}”`,
       empty: 'No posts match. Try a different word.',
@@ -145,8 +149,20 @@ const labels = JSON.stringify({
         <section class="bi-featured" aria-label={t.latest}>
           <div class="ind-container">
             <div class="ind-grid bi-feature-grid">
-              {featured && <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />}
-              {featuredRes && <ResourceCard item={featuredRes} eager />}
+              {/* 두 자리에 각각 이름을 붙인다 — 왼쪽은 새로 올라온 것, 오른쪽은 골라 둔 것.
+                  이름이 없으면 왜 이 둘만 크게 떠 있는지 읽히지 않는다. */}
+              {featured && (
+                <div class="bi-slot">
+                  <h2 class="bi-slot-label">{t.slotNew}</h2>
+                  <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
+                </div>
+              )}
+              {featuredRes && (
+                <div class="bi-slot">
+                  <h2 class="bi-slot-label">{t.slotPick}</h2>
+                  <ResourceCard item={featuredRes} eager />
+                </div>
+              )}
             </div>
           </div>
         </section>

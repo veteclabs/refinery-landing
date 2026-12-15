@@ -10,7 +10,7 @@
  */
 import type { ResItem } from '../data/resources';
 import { coverTone } from '../utils/cover-tone';
-import BrandMark from './BrandMark.astro';
+import BrandLogo from './BrandLogo.astro';
 
 interface Props { item: ResItem; /** 접힘선 위(대표 자리)면 표지에 lazy 를 걸지 않는다. */ eager?: boolean }
 const { item, eager = false } = Astro.props;
@@ -39,15 +39,20 @@ const search = [item.label, item.desc, item.kind, item.cover].join(' ').toLowerC
          loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   )}
   <div class="res-cover">
-      {/* 오른쪽 위 리파이너리 심볼 — 인사이트 표지와 같은 자리다. */}
-      {item.coverGraphic && <BrandMark class="res-cover-mark" />}
       {/* 대제목이 위, 종류 · 주제가 아래 — 인사이트 표지와 같은 차례다. */}
       <strong class="res-cover-line" set:html={item.cover}></strong>
       <span class="res-cover-meta">
         <span class="res-cover-kind">{item.kind}</span>
-        {item.coverTopic && <span class="res-cover-topic">{item.coverTopic}</span>}
       </span>
     </div>
+    {/* 그래픽 쪽 아래 — 로고와 주제를 테두리로 나눈 두 칸에 담는다. 표지 글(.res-cover)
+        밖에 두어야 그쪽 안여백 · 세로 flex 에 끌려가지 않는다. */}
+    {item.coverGraphic && (
+      <div class="res-cover-foot-box">
+        <span class="res-foot-cell"><BrandLogo class="res-foot-logo" /></span>
+        <span class="res-foot-cell res-foot-topic">{item.coverTopic}</span>
+      </div>
+    )}
   </div>
   <h3>{item.label}</h3>
   <p>{item.desc}</p>
