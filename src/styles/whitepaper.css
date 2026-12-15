@@ -127,7 +127,7 @@
   padding: 0 2cqw; text-align: center; overflow-wrap: break-word;
 }
 
-/* 종류 라벨은 선만 남긴다 — 자료 카드와 같은 값이다. */
+/* 종류 라벨 — 자료 카드와 같은 값이다. 면은 꽉 채우고 투명도는 쓰지 않는다. */
 .wp-thumb:has(.wp-thumb-graphic) .wp-cover-kind {
   font-size: 2.6cqw; font-weight: 600; letter-spacing: -.2px;
   /* 면을 인사이트 표지의 밑색(#151B23)으로 채운다 — 두 종류 표지가 한 격자에
