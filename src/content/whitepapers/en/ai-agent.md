@@ -10,7 +10,7 @@ sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper set
 coverTitle: "AI that helps you decide,<br>with the evidence shown"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicW: 62.8
-coverGraphicX: 33.8
+coverGraphicX: 31.7
 hero: "art"
 coverColor: "#EFF2F5"
 lang: "en"

@@ -10,7 +10,7 @@ sub: "대시보드의 숫자는 판단을 대신하지 못합니다.<br>온톨�
 coverTitle: "근거를 들어 판단을<br>돕는 산업 AI"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
 coverGraphicW: 62.8
-coverGraphicX: 33.8
+coverGraphicX: 31.7
 hero: "art"
 coverColor: "#EFF2F5"
 lang: "ko"

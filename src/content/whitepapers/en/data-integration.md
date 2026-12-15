@@ -10,7 +10,7 @@ sub: "Sites do not lack data. The problem is that it is scattered.<br>This paper
 coverTitle: "Scattered data into<br>one body of knowledge"
 coverGraphic: "/img_cover-wp-data-integration.svg"
 coverGraphicW: 81.1
-coverGraphicX: 15.0
+coverGraphicX: 12.9
 hero: "obj"
 coverColor: "#EFF2F5"
 lang: "en"
