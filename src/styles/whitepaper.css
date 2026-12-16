@@ -70,10 +70,10 @@
     rgba(118, 166, 215, .55) 0 .22cqw, transparent .22cqw 3.1cqw);
   -webkit-mask-image:
     repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 26.9cqw 50%, #000 0 6.5cqw, rgba(0,0,0,.92) 9cqw, rgba(0,0,0,.6) 11cqw, rgba(0,0,0,.24) 12.5cqw, transparent 13.8cqw);
+    radial-gradient(circle at 26.9cqw 50%, #000 0 12.4cqw, rgba(0,0,0,.5) 13.3cqw, transparent 14.2cqw);
   mask-image:
     repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 26.9cqw 50%, #000 0 6.5cqw, rgba(0,0,0,.92) 9cqw, rgba(0,0,0,.6) 11cqw, rgba(0,0,0,.24) 12.5cqw, transparent 13.8cqw);
+    radial-gradient(circle at 26.9cqw 50%, #000 0 12.4cqw, rgba(0,0,0,.5) 13.3cqw, transparent 14.2cqw);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
