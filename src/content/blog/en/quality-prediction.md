@@ -1,5 +1,7 @@
 ---
-title: "Defects show up before inspection"
+title: "Defects show up in process data long before final inspection"
+coverTitle: "Defects show up before inspection"
+titleBreakAfter: ["Defects show up", "before"]
 description: "Final inspection is too late. How to read the early signs of a quality problem in process data."
 pubDate: 2026-07-31
 updatedDate: 2026-07-31

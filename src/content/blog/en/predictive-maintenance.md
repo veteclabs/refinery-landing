@@ -1,5 +1,7 @@
 ---
-title: "What predictive maintenance actually predicts"
+title: "What predictive maintenance actually predicts, and what it does not"
+coverTitle: "What predictive maintenance predicts"
+titleBreakAfter: ["What predictive", "maintenance"]
 description: "Not magic that guesses failures in advance, but the work of reading early signs in data. How predictive maintenance actually works."
 pubDate: 2026-07-30
 updatedDate: 2026-07-31

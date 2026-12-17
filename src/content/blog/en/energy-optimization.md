@@ -1,5 +1,7 @@
 ---
-title: "Where the waste hides"
+title: "Energy waste hides where nobody is looking, not in the big machines"
+coverTitle: "Where the waste hides"
+titleBreakAfter: ["Where the", "waste"]
 description: "Energy cost leaks from the places nobody looks at, not the obvious ones. How to find waste and peaks in the data."
 pubDate: 2026-07-31
 updatedDate: 2026-07-31

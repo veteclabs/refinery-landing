@@ -1,5 +1,5 @@
 ---
-title: "The Refinery blog starts here"
+title: "Notes on industrial data, AI agents and field operations start here"
 description: "Insights and product news on industrial data, AI agents and field operations, starting here."
 pubDate: 2026-07-29
 updatedDate: 2026-07-31

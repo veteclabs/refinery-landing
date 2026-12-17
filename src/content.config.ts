@@ -55,6 +55,11 @@ const blog = defineCollection({
       // title 자체에 <br>을 넣지 않는 이유는 cardBreakAfter와 같다 — 같은 값이
       // <title>·og:title·JSON-LD에도 쓰여 태그가 그대로 새어 나간다.
       titleBreakAfter: z.union([z.string(), z.array(z.string())]).optional(),
+      // 표지 안 큰 글씨. 주면 title 대신 이 말이 표지에 올라간다.
+      // 카드 아래 대제목(title)은 목록에서 두 줄이 되도록 길게 쓰는데, 그 길이를
+      // 표지에 그대로 올리면 여섯 줄까지 터져 표지가 글자로 꽉 찬다.
+      // 자료 카드가 label(카드 아래)과 cover(표지)를 따로 두는 것과 같은 길이다.
+      coverTitle: z.string().optional(),
       // 글의 종류. 목록 카드에서 날짜 옆에 적는다(자료실 표지의 '백서'·'리포트'와 같은 자리).
       // 미지정 시 카드에 종류를 적지 않는다.
       category: z.string().optional(),
