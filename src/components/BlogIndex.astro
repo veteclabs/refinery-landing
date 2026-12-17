@@ -41,6 +41,9 @@ const t = ko
       canonical: '/blog',
       eyebrow: '리소스',
       h1: '현장의 판단을 바꾼 자료들',
+      /* 소제목 — 제품 소개(/why-refinery) 히어로와 같은 자리 · 같은 규격(.ind-lede)이다.
+         대제목이 「무엇을 모아 두었는지」를 말하고, 이 줄이 「어떤 내용인지」를 받는다. */
+      sub: '산업 데이터와 AI 에이전트, 현장 운영을 다룬 자료와 글을 한곳에 모았습니다.',
       /* 종류 이름이다. 카드 표지에 적히는 이름(resources.ts 의 kind)과 같은 말을 쓴다 —
          인사이트 · 가이드 · 소식이 탭 이름과 표지 라벨이 같듯, 자료도 같다.
          ⚠️ 리포트가 목록에 들어오면 백서와 한 이름으로 묶인다. 가를 일이 생기면
@@ -59,6 +62,7 @@ const t = ko
       canonical: '/en/blog',
       eyebrow: 'Resources',
       h1: 'Reading that changed how the field decides',
+      sub: 'Papers and field notes on industrial data, AI agents and plant operations — gathered in one place.',
       resources: 'Papers',
       latest: 'Latest',
       slotNew: 'Latest',
@@ -104,6 +108,7 @@ const labels = JSON.stringify({
             말하는 문장으로 둔다. 태그라인 규격은 /why-refinery 등 다른 히어로와 같다. */}
         <p class="ind-eyebrow">{t.eyebrow}</p>
         <h1>{t.h1}</h1>
+        <p class="ind-lede">{t.sub}</p>
       </div>
     </section>
 
