@@ -69,7 +69,7 @@
 /* 날짜 줄은 부제에서 한참 떨어진다 — 날짜 · 분량 · 링크 복사 · 구분선이
    머리말의 '아랫단' 한 덩어리로 읽히게 한다. 선까지는 14px 뿐이라,
    위가 멀수록 그 묶음이 또렷해진다. */
-.wp-header-row .wp-meta { margin-top: 72px; }
+.wp-header-row .wp-meta { margin-top: 48px; }
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
 }
