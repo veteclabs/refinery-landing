@@ -17,6 +17,7 @@
  *    링크를 걸 때는 빌드된 HTML에서 id를 확인하고 쓴다.
  */
 import type { CollectionEntry } from 'astro:content';
+import BrandLogo from '../components/BrandLogo.astro';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/Nav.astro';
@@ -135,6 +136,12 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
               </nav>
               <h1 class="wp-title" set:html={d.title}></h1>
               <p class="wp-sub" set:html={d.sub}></p>
+            </div>
+            {/* 아래 띠 왼쪽 — 로고 · 영문 주제. 오른쪽의 날짜 줄과 같은 줄이고,
+                위의 세로선이 여기까지 이어진다. */}
+            <div class="wp-foot">
+              <span class="wp-foot-cell"><BrandLogo class="wp-foot-logo" /></span>
+              <span class="wp-foot-cell wp-foot-topic">{d.topic}</span>
             </div>
             <div class="wp-meta">
               {/* 발행일 · 종류 · 분량 — 블로그 글(.post-meta)과 같은 차례다.
