@@ -46,7 +46,10 @@
 /* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
 .blog-list .bi-featured .res-card h3 { grid-row: 2; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
 .blog-list .bi-featured .res-card p { grid-row: 3; font-size: 17px; }
-.blog-list .bi-featured .res-card .blog-meta { grid-row: 4; }
+/* 날짜 줄은 격자 카드와 같은 16px 이다 — 대표 카드가 제일 큰데 날짜만 13px 으로
+   남으면 페이지에서 가장 작은 글이 되어 차례가 거꾸로 선다. */
+.blog-list .bi-featured .res-card .blog-meta { grid-row: 4; font-size: 16px; }
+.blog-list .bi-featured .res-card .blog-meta-bar { height: 13px; }
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */
 @media (max-width: 900px) {
@@ -55,14 +58,24 @@
   .blog-list .bi-featured .res-card { display: block; }
 }
 
-/* 날짜 | 종류 줄은 이 페이지에서만 한 단 키운다(13 -> 15px). 아래 카드는
-   소제목을 감춰 대제목 다음에 바로 오는 줄이라, 13px 으로는 가늘게 떠 있었다.
-   ⚠️ blog-card.css 의 바탕값은 그대로 13px 이다 — 글 끝 「다른 글」 등
-      다른 자리까지 함께 커지지 않게 여기서만 덮어쓴다. */
-.blog-list #bi-overview .blog-meta,
-.blog-list #bi-results .blog-meta { font-size: 15px; }
-.blog-list #bi-overview .blog-meta-bar,
-.blog-list #bi-results .blog-meta-bar { height: 12px; }
+/* 카드 아래 대제목 · 날짜 줄은 이 페이지에서만 키운다. 소제목을 감춰 글이
+   두 줄뿐이라, 바탕값(20 / 13px)으로는 표지에 비해 가늘게 떠 있었다.
+   ⚠️ res-card.css · blog-card.css 의 바탕값은 그대로다(20 / 13px) —
+      글 끝 「다른 글」 · 산업 페이지까지 함께 커지지 않게 여기서만 덮어쓴다.
+   ⚠️ 대표 카드(.bi-featured)는 건드리지 않는다. #bi-overview 로 잡으면 그
+      안의 대표 카드까지 걸리는데, id 가 들어가 특정도가 높아 뒤에 오는
+      .bi-featured 규칙(30px)을 이겨 버린다 — 격자 쪽만 집어 잡는다.
+   굵기는 한 단 내린다(600 -> 550) — 크기를 키운 만큼 굵기까지 그대로면
+   표지 대제목과 무게가 비슷해져 카드 안에서 둘이 다툰다. */
+.blog-list .bi-cat .res-card h3,
+.blog-list .bi-results .res-card h3 { font-size: clamp(18px, 2.05vw, 24px); font-weight: 550; }
+/* 대제목 바로 아래에 붙인다 — 소제목이 없어 둘이 한 덩어리로 읽혀야 한다.
+   ⚠️ h3 의 행간(1.65)이 글자 아래로 빈칸을 남기므로, 눈에 보이는 사이는
+      이 값보다 넓다. 바탕값 10px 에서 4px 으로 내렸다. */
+.blog-list .bi-cat .blog-meta,
+.blog-list .bi-results .blog-meta { font-size: 16px; margin-top: 4px; }
+.blog-list .bi-cat .blog-meta-bar,
+.blog-list .bi-results .blog-meta-bar { height: 13px; }
 
 /* 아래 격자 카드는 대제목 · 날짜 | 종류만 보인다 — 소제목은 감춘다.
    대표 카드(.bi-featured)에는 그대로 둔다. 거기 한 장만 글을 길게 보인다.
