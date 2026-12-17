@@ -1,10 +1,10 @@
 ---
 title: "Scattered data into<br>one body of knowledge"
 headline: "Industrial data integration: scattered data into one body of knowledge"
-seoTitle: "Whitepaper ⁠· Industrial data integration: scattered data into one body of knowledge | Refinery"
+seoTitle: "Paper ⁠· Industrial data integration: scattered data into one body of knowledge | Refinery"
 description: "Industrial data is not scarce. It is scattered. A whitepaper on integrating beyond connecting pipes, giving data meaning through an ontology, and on the two paths of layering onto what you have or building new."
 jsonLdDescription: "Industrial sites do not lack data. The problem is that it is scattered. This paper sets out a way to integrate that goes beyond connecting pipes, giving data meaning through an ontology."
-kind: "Whitepaper"
+kind: "Paper"
 topic: "Data Integration"
 sub: "Sites do not lack data. The problem is that it is scattered.<br>This paper goes beyond connecting pipes to how meaning is given to data."
 coverTitle: "Scattered data into<br>one body of knowledge"

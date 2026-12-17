@@ -13,7 +13,7 @@ export type ResItem = {
   label: string;
   /** 대제목 아래 한 줄. */
   desc: string;
-  /** 종류 — 표지 왼쪽 위에 얹는다(백서 · 리포트 …). */
+  /** 종류 — 표지에 얹는 라벨. 목록 탭 이름과 같은 말을 쓴다(지금은 '자료'). */
   kind: string;
   href: string;
   /** 표지 밑색(hex). 사진 대신 단색 면을 깐다 — 자료마다 다른 색을 준다.
@@ -51,7 +51,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     {
       label: '흩어진 데이터를 하나의 지식으로',
       desc: '파이프 연결과 온톨로지의 차이, 두 가지 도입 경로',
-      kind: '백서',
+      kind: '자료',
       href: '/whitepapers/data-integration',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-data-integration.svg',
@@ -64,7 +64,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     {
       label: '근거를 들어 판단을 돕는 AI',
       desc: '출처 있는 답변과 온프레미스 배포, 도입 준비 순서',
-      kind: '백서',
+      kind: '자료',
       href: '/whitepapers/ai-agent',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-ai-agent.svg',
@@ -79,7 +79,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     {
       label: 'Scattered data into one body of knowledge',
       desc: 'Pipes versus ontology, and the two paths to adoption',
-      kind: 'Whitepaper',
+      kind: 'Paper',
       href: '/en/whitepapers/data-integration',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-data-integration.svg',
@@ -92,7 +92,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     {
       label: 'AI that helps decide, with the evidence shown',
       desc: 'Sourced answers, on-premises deployment, adoption steps',
-      kind: 'Whitepaper',
+      kind: 'Paper',
       href: '/en/whitepapers/ai-agent',
       coverColor: '#EFF2F5',
     coverGraphic: '/img_cover-wp-ai-agent.svg',

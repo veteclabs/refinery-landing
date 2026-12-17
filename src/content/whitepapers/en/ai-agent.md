@@ -1,10 +1,10 @@
 ---
 title: "AI that helps you decide,<br>with the evidence shown"
 headline: "Industrial AI agents: AI that helps you decide, with the evidence shown"
-seoTitle: "Whitepaper ⁠· Industrial AI agents: AI that helps you decide, with the evidence shown | Refinery"
+seoTitle: "Paper ⁠· Industrial AI agents: AI that helps you decide, with the evidence shown | Refinery"
 description: "Numbers on a dashboard cannot make the judgment for you. A whitepaper on how an industrial AI agent reasons over an ontology, shows the sources behind its answers, and suggests the next action."
 jsonLdDescription: "Numbers on a dashboard cannot make the judgment for you. This paper sets out how an industrial AI agent reasons over an ontology, shows the sources behind its answers, and suggests the next action."
-kind: "Whitepaper"
+kind: "Paper"
 topic: "AI Agent"
 sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper sets out an AI agent that reasons over an ontology and shows its evidence."
 coverTitle: "AI that helps you decide,<br>with the evidence shown"
