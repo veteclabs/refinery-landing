@@ -68,14 +68,8 @@
   content: ''; position: absolute; z-index: 1; inset: 0 0 0 42cqw; pointer-events: none;
   background: repeating-radial-gradient(circle at 26.9cqw 50%,
     rgba(118, 166, 215, .55) 0 .22cqw, transparent .22cqw 3.1cqw);
-  -webkit-mask-image:
-    repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 26.9cqw 50%, #000 0 12.4cqw, rgba(0,0,0,.5) 13.3cqw, transparent 14.2cqw);
-  mask-image:
-    repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg),
-    radial-gradient(circle at 26.9cqw 50%, #000 0 12.4cqw, rgba(0,0,0,.5) 13.3cqw, transparent 14.2cqw);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  -webkit-mask-image: repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg);
+  mask-image: repeating-conic-gradient(from 0deg at 26.9cqw 50%, #000 0 1.1deg, transparent 1.1deg 4deg);
 }
 
 /* 글과 그래픽 사이 세로 구분선. 자료 카드(.res-cover::after)와 같은 자리 · 같은 값이다.
