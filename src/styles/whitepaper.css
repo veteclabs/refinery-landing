@@ -223,9 +223,12 @@
   margin-bottom: 44px;
   /* 번호를 제목 위에 올린다. 솔루션 섹션 머리도 번호가 제목 위에 선다. */
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
-  /* 글자값은 .ind-head h2 그대로다. */
-  font-size: clamp(26px, 3.4vw, 38px); font-weight: 650;
-  letter-spacing: -0.02em; line-height: 1.25; color: var(--text);
+  /* 글자값은 솔루션의 섹션 제목(.ind-page .ind-head h2) 그대로다.
+     ⚠️ industry.css 의 바탕값(.ind-head h2, 38px)이 아니라 솔루션 페이지가
+        덮어쓰는 쪽을 본다 — 화면에 보이는 건 45px 이다.
+     ⚠️ 자간은 em 이 아니라 px 다. 저쪽이 px 로 박아 두었으므로 같이 간다. */
+  font-size: clamp(28px, 4vw, 45px); font-weight: 600;
+  letter-spacing: -0.8px; line-height: 1.3; color: var(--text);
 }
 /* 번호 배지 — .ind-sec-label 과 같은 값이다.
    흰 면에서 #3F76AE 가 4.76:1 이라 18px 기준을 넘긴다(--accent #76A6D7 은 2.51:1 로 미달).
@@ -320,7 +323,7 @@
 }
 @media (max-width: 430px) {
   .wp-article .wp-summary { padding-left: 20px; padding-right: 20px; }
-  /* 절 제목은 clamp 의 아래끝(26px)에서 멈춘다. 이 폭에서는 한 단 더 줄인다. */
+  /* 절 제목은 clamp 의 아래끝(28px)에서 멈춘다. 이 폭에서는 한 단 더 줄인다. */
   .wp-md h2 { font-size: 22px; }
   /* 번호 배지도 제목을 따라 한 단 줄인다. */
   .wp-md h2::before { font-size: 15px; padding: 6px 12px; }
