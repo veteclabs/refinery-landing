@@ -81,29 +81,38 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
     <div class="ind-container">
       <div class:list={['wp-shell', hasToc && 'has-toc']}>
 
-        <article class="wp-article">
-          <header class="wp-header">
-            {/* 위치 표시 — 리소스 / 종류. 종류는 목록의 그 탭으로 바로 간다. */}
-            <nav class="wp-crumb" aria-label={ko ? '위치' : 'Breadcrumb'}>
-              <a href={blogBase(lang)}>{T.home}</a>
-              <span aria-hidden="true">/</span>
-              <a href={`${blogBase(lang)}#resource`}>{d.kind}</a>
-            </nav>
-            <h1 class="wp-title" set:html={d.title}></h1>
-            <p class="wp-sub" set:html={d.sub}></p>
-            <div class="wp-meta">
-              {/* 발행일 · 종류 · 분량 — 블로그 글(.post-meta)과 같은 차례다.
-                  문서는 읽기 전에 규모를 알려 준다는 뜻이라, 링크 복사보다 앞에 둔다. */}
-              <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
-              <span class="wp-bar" aria-hidden="true"></span><span>{d.kind}</span>
-              <span class="wp-bar" aria-hidden="true"></span><span>{T.min(minutes)}</span>
-              {/* 링크 복사 — 공유 대상을 고르게 하지 않고 주소만 복사한다(블로그 글과 같은 방식). */}
-              <button type="button" class="wp-copy" data-copied={T.copied} data-label={T.copy}>
-                <i class="ph ph-link" aria-hidden="true"></i><span>{T.copy}</span>
-              </button>
+        {/* 머리말은 기둥 밖, 칸 전체 폭이다 — 솔루션 페이지(.ind-hero)와 같은 틀이다.
+            왼쪽에 눈썹 · 대제목 · 메타, 오른쪽 칸에 부제. 본문만 좁은 기둥으로 들어간다. */}
+        <header class="wp-header">
+          <div class="wp-header-row">
+            <div class="wp-header-main">
+              {/* 위치 표시 — 리소스 / 종류. 종류는 목록의 그 탭으로 바로 간다. */}
+              <nav class="wp-crumb" aria-label={ko ? '위치' : 'Breadcrumb'}>
+                <a href={blogBase(lang)}>{T.home}</a>
+                <span aria-hidden="true">/</span>
+                <a href={`${blogBase(lang)}#resource`}>{d.kind}</a>
+              </nav>
+              <h1 class="wp-title" set:html={d.title}></h1>
+              <div class="wp-meta">
+                {/* 발행일 · 종류 · 분량 — 블로그 글(.post-meta)과 같은 차례다.
+                    문서는 읽기 전에 규모를 알려 준다는 뜻이라, 링크 복사보다 앞에 둔다. */}
+                <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+                <span class="wp-bar" aria-hidden="true"></span><span>{d.kind}</span>
+                <span class="wp-bar" aria-hidden="true"></span><span>{T.min(minutes)}</span>
+                {/* 링크 복사 — 공유 대상을 고르게 하지 않고 주소만 복사한다(블로그 글과 같은 방식). */}
+                <button type="button" class="wp-copy" data-copied={T.copied} data-label={T.copy}>
+                  <i class="ph ph-link" aria-hidden="true"></i><span>{T.copy}</span>
+                </button>
+              </div>
             </div>
-          </header>
+            <p class="wp-sub" set:html={d.sub}></p>
+          </div>
+        </header>
 
+        {/* 본문 — 좁은 기둥과 왼쪽 목차가 여기 안에서 자리를 잡는다.
+            목차를 셸이 아니라 이 칸에 매달아야 머리말 아래에서 시작한다. */}
+        <div class:list={['wp-body', hasToc && 'has-toc']}>
+        <article class="wp-article">
           <div class="wp-summary">
             <ul>{d.summary.map((line) => <li set:html={line}></li>)}</ul>
           </div>
@@ -125,9 +134,7 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
           </div>
         </article>
 
-        {/* 목차 — 본문 기둥(820px)은 가운데 그대로 두고 오른쪽 여백에만 붙는다.
-            예전 왼쪽 목차는 본문을 오른쪽으로 밀어 화면 가운데가 비었다
-            (블로그 글이 먼저 걷어낸 구성이다). */}
+        {/* 목차 — 본문 기둥은 가운데 그대로 두고 왼쪽 여백에만 붙는다. */}
         {hasToc && (
           <aside class="wp-toc-col" aria-label={T.toc}>
             <div class="wp-toc-inner">
@@ -140,6 +147,7 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
             </div>
           </aside>
         )}
+        </div>
       </div>
 
       {/* 다른 자료 — 카드는 리소스 목록과 같은 컴포넌트라 바깥 클래스(res-page · blog-list)가 필요하다. */}
