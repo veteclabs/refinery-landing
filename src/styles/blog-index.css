@@ -25,12 +25,14 @@
 
 /* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
-.bi-featured { padding-top: 56px; }
+/* 대표 카드는 위아래로 바짝 붙인다 — 검색 줄에서 24px, 구분선까지 32px.
+   섹션 사이를 넓게 쓰는 다른 자리(95px)와 일부러 다르다. */
+.bi-featured { padding-top: 24px; }
 /* 대표 자리와 아래 격자 사이 구분선. 칸(.ind-container)의 글 상자 안에 블록으로
    놓는다 — 섹션에 걸면 화면 끝까지, 칸에 border 를 두면 좌우 안여백만큼
-   글보다 넓게 뻗는다. 아래 격자의 윗여백(.bi-cat 95px)과 같은 값으로 띄운다. */
+   글보다 넓게 뻗는다. 아래 격자의 윗여백(.bi-cat)과 같은 값으로 띄운다. */
 .bi-featured > .ind-container::after {
-  content: ''; display: block; height: 1px; margin-top: 95px; background: var(--border);
+  content: ''; display: block; height: 1px; margin-top: 32px; background: var(--border);
 }
 /* 대표 카드 안의 눈썹 — 대제목 바로 위에 선다. 카드 밖에 따로 서던 머리글
    (.bi-slot-label)을 카드 안으로 들였다. 면을 채운 색 라벨이다.
@@ -74,7 +76,7 @@
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */
 @media (max-width: 900px) {
-  .bi-featured { padding-top: 40px; }
+  .bi-featured { padding-top: 20px; }
   /* 좁은 화면에서는 아래 격자 카드와 같은 세로로 돌아간다. */
   .blog-list .bi-featured .res-card { display: block; }
 }
@@ -138,7 +140,8 @@
 
 /* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
 .bi-overview, .bi-results { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
-.bi-cat { padding-top: 95px; scroll-margin-top: 70px; }
+/* 구분선에서 머리글까지 32px — 대표 카드 쪽(32px)과 같아 선이 가운데에 선다. */
+.bi-cat { padding-top: 32px; scroll-margin-top: 70px; }
 .bi-results { padding-top: 56px; }
 /* 카드 사이는 공통값(.ind-grid 18px)보다 넓게 둔다 — 표지가 큰 카드라 18px 에서는
    옆 카드의 표지와 이어 붙어 한 덩어리로 보였다. 세로는 카드 아래 글까지 끝난 뒤의
