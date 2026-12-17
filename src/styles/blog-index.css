@@ -84,6 +84,26 @@
 .blog-list .bi-cat .res-card > p,
 .blog-list .bi-results .res-card > p { display: none; }
 
+/* 카드에 마우스를 올리면 한 뼘 커진다. 눌러 들어갈 수 있는 카드(<a>)에만 건다 —
+   .res-card 는 position: relative 라 z-index 를 받을 수 있고, 올린 카드가
+   이웃 위로 올라와 모서리가 잘리지 않는다.
+   ⚠️ 배율은 칸 크기를 따라 다르다. 격자 카드(431px)의 1.02 는 9px 이 늘지만,
+      대표 카드(1504px)에 같은 값을 주면 30px 이 늘어 줄이 출렁인다.
+   ⚠️ 표지 사진의 확대(res-card.css, scale 1.10)는 그대로다 — 사진 표지에만
+      걸리고 여기 둘은 겹쳐 걸려도 서로 어긋나지 않는다.
+   움직임은 사이트 공통 .4s cubic-bezier(.22, 1, .36, 1)와 같은 곡선에
+   시간만 줄인 값이다. */
+#blog-index .res-card.is-link {
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+#blog-index .res-card.is-link:hover { transform: scale(1.02); z-index: 1; }
+#blog-index .bi-featured .res-card.is-link:hover { transform: scale(1.012); }
+/* 움직임을 줄여 달라고 한 사용자에게는 걸지 않는다. */
+@media (prefers-reduced-motion: reduce) {
+  #blog-index .res-card.is-link { transition: none; }
+  #blog-index .res-card.is-link:hover { transform: none; }
+}
+
 /* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
 .bi-overview, .bi-results { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
 .bi-cat { padding-top: 95px; scroll-margin-top: 70px; }
