@@ -449,7 +449,9 @@
      차례에 끼어들지 않는다 — 안여백은 .res-cover 의 위 6.497 · 오른쪽 5.104 와
      같은 값을 직접 적는다(흐름 밖이라 부모 padding 이 닿지 않는다). */
   .res-cover-mark {
-    position: absolute; top: 6.497cqw; right: 5.104cqw;
+    /* 위 · 오른쪽을 같은 값으로 둔다 — .res-cover 의 오른쪽 안여백(5.104cqw)을
+       따라가면 모서리에서 위 48 · 오른 38px 로 어긋나 보인다. */
+    position: absolute; top: 6.497cqw; right: 6.497cqw;
     width: max(14px, 3.944cqw); height: auto; color: #fff;
   }
   /* 표지 줄은 카드 아래 대제목(20px)보다 크게 둔다 — 카드에서 먼저 읽히는 자리다.
