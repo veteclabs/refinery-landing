@@ -44,23 +44,34 @@
 .blog-list .bi-featured .res-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  /* ⚠️ 맨 아래 1fr 한 줄이 남는 높이를 먹는다. 글 넉 줄만 두면 표지(1 / -1)가
+  /* ⚠️ 맨 위 1fr 한 줄이 남는 높이를 먹는다. 글 넉 줄만 두면 표지(1 / -1)가
      제 높이를 그 넉 줄에 나눠 주어 눈썹 · 제목 · 요약 · 날짜가 카드 높이만큼
      벌어진다. align-content 로는 막지 못한다 — 걸친 항목의 높이는 늘 줄로 간다.
-     위에는 1fr 을 두지 않는다 — 글 묶음이 표지 윗변에서 시작해야 한다. */
-  grid-template-rows: auto auto auto auto 1fr;
+     아래에는 1fr 을 두지 않는다 — 날짜 줄의 아랫변이 표지 아랫변에 맞아야 한다. */
+  grid-template-rows: 1fr auto auto auto auto;
   column-gap: 44px;
 }
+/* ⚠️ 표지의 아래 여백(res-card.css 의 margin: 0 0 18px)을 0 으로 돌린다.
+   세로 카드에서는 표지와 그 아래 제목 사이를 벌리는 값인데, 가로로 누운 이 한
+   장에서는 표지가 격자의 높이를 정한다 — 18px 이 남아 글의 아랫변이 표지
+   아랫변보다 그만큼 내려갔다.
+   ⚠️ aspect-ratio(16/10)는 건드리지 않는다. 표지 안은 전부 절대배치라 제 높이가
+      0 이고, 비율을 끄면 칸이 글 높이(178px)까지 납작해진다. */
 .blog-list .bi-featured .res-card .res-thumb { grid-column: 2; grid-row: 1 / -1; }
+/* ⚠️ 900px 아래에는 걸지 않는다. 거기서는 카드가 세로로 쌓여 이 18px 이 표지와
+   제목 사이를 벌리는 제 일을 한다 — 0 으로 두면 제목이 표지에 붙는다. */
+@media (min-width: 901px) {
+  .blog-list .bi-featured .res-card .res-thumb { margin-bottom: 0; }
+}
 .blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 1; }
 /* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
 /* inline-block 이라 격자 칸에서 글자 폭만 차지한다 — 왼쪽에 붙인다. */
-.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 1; justify-self: start; }
-.blog-list .bi-featured .res-card h3 { grid-row: 2; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
-.blog-list .bi-featured .res-card p { grid-row: 3; font-size: 17px; }
+.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 2; justify-self: start; }
+.blog-list .bi-featured .res-card h3 { grid-row: 3; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
+.blog-list .bi-featured .res-card p { grid-row: 4; font-size: 17px; }
 /* 날짜 줄은 격자 카드와 같은 16px 이다 — 대표 카드가 제일 큰데 날짜만 13px 으로
    남으면 페이지에서 가장 작은 글이 되어 차례가 거꾸로 선다. */
-.blog-list .bi-featured .res-card .blog-meta { grid-row: 4; font-size: 16px; }
+.blog-list .bi-featured .res-card .blog-meta { grid-row: 5; font-size: 16px; }
 .blog-list .bi-featured .res-card .blog-meta-bar { height: 13px; }
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */
