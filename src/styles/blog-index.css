@@ -66,7 +66,9 @@
 /* 대제목 바로 아래에 붙인다 — 소제목이 없어 둘이 한 덩어리로 읽혀야 한다.
    ⚠️ h3 의 행간(1.65)이 글자 아래로 빈칸을 남기므로, 눈에 보이는 사이는
       이 값보다 넓다. 바탕값 10px 에서 4px 으로 내렸다. */
-.blog-list .bi-cat .blog-meta { font-size: 16px; margin-top: 4px; }
+/* 날짜 · 구분 막대 · 종류 사이를 벌린다 — 바탕값 6px 은 글자가 커진 뒤로
+   셋이 한 덩어리로 붙어 보였다. 양쪽 6px 씩이라 막대 좌우가 12px 이다. */
+.blog-list .bi-cat .blog-meta { font-size: 16px; margin-top: 4px; gap: 12px; }
 .blog-list .bi-cat .blog-meta-bar { height: 13px; }
 
 /* 아래 격자 카드는 대제목 · 날짜 | 종류만 보인다 — 소제목은 감춘다.
