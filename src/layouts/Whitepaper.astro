@@ -17,7 +17,6 @@
  *    링크를 걸 때는 빌드된 HTML에서 id를 확인하고 쓴다.
  */
 import type { CollectionEntry } from 'astro:content';
-import BrandLogo from '../components/BrandLogo.astro';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/Nav.astro';
@@ -64,15 +63,12 @@ const gW = d.coverGraphicW ?? 100;
 const gX = d.coverGraphicX ?? 0;
 const gCy = d.coverGraphicCy ?? 0.5;
 /* 상자는 1:1 이고 안쪽 테두리 칸은 사방 4.2cqw 를 들인다(= 91.6cqw 정사각).
-   그 칸 아래 15cqw 는 로고 · 주제 두 칸이 쓰므로, 그림이 쓰는 자리는
-   가로 91.6 · 세로 76.6cqw 다. 모든 값은 상자 폭에 대한 비율(cqw)이다. */
+   칸 전체가 그림 자리다. 모든 값은 상자 폭에 대한 비율(cqw)이다. */
 const sideInset = 4.2;
-const sideFootH = 15;
 const sideFrameW = 100 - sideInset * 2;              // 91.6
-const sideAreaH = sideFrameW - sideFootH;            // 76.6
 const sideScale = (sideFrameW * 0.78) / (40 / gW);   // 그림 폭 — 내용이 칸의 78% 를 쓴다
 const sideLeft = sideFrameW / 2 - ((68.9 - gX) / gW) * sideScale;
-const sideTop = sideAreaH / 2 - gCy * sideScale * 0.625;
+const sideTop = sideFrameW / 2 - gCy * sideScale * 0.625;
 
 const SITE = 'https://refinery.kr';
 const path = `${ko ? '' : '/en'}/whitepapers/${entry.id.replace(/^en\//, '')}`;
@@ -123,11 +119,6 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
                     <img class="wp-side-graphic" src={d.coverGraphic} alt="" width="1400" height="875"
                          style={`--s-w: ${sideScale}cqw; --s-x: ${sideLeft}cqw; --s-y: ${sideTop}cqw`}
                          loading="lazy" decoding="async" />
-                    {/* 아래 두 칸 — 왼쪽 로고 · 오른쪽 영문 주제. 목록 카드의 그것과 같다. */}
-                    <div class="wp-side-foot">
-                      <span class="wp-side-cell"><BrandLogo class="wp-side-logo" /></span>
-                      <span class="wp-side-cell wp-side-topic">{d.topic}</span>
-                    </div>
                   </div>
                 </div>
               </aside>

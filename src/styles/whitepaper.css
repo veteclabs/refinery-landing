@@ -175,19 +175,6 @@
     position: absolute; width: var(--s-w, 100cqw); max-width: none; height: auto;
     left: var(--s-x, 0); top: var(--s-y, 0);
   }
-  /* 아래 두 칸 — 목록 카드의 .res-cover-foot-box 와 같은 짜임이다. */
-  .wp-side-foot {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 15cqw;
-    display: grid; grid-template-columns: 0.7fr 1fr;
-    border-top: 1px solid var(--border);
-  }
-  .wp-side-cell { display: flex; align-items: center; justify-content: center; min-width: 0; }
-  .wp-side-cell:first-child { border-right: 1px solid var(--border); }
-  .wp-side-logo { width: 56%; height: auto; color: #16202C; }
-  .wp-side-topic {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: max(9px, 3.8cqw); letter-spacing: -.2px; color: rgba(22, 32, 44, .62);
-  }
 }
 @media (min-width: 1280px) {
   /* 기준 상자는 머리말 아래의 .wp-body 다 — 셸에 매달면 둘 다 머리말 옆으로 올라간다. */
