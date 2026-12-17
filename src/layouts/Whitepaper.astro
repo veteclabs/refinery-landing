@@ -3,7 +3,7 @@
  * 백서 한 편. 본문은 마크다운(src/content/whitepapers/*.md)이고 이 파일이 겉을 입힌다.
  *
  * 구성: 820px 기둥 하나 — 표지 카드(그림 + 종류 · 주제) → 머리글(위치 · 대제목 ·
- *       부제 · 링크 복사) → 요약 카드 → 절 → 맺음말 → 다른 자료 → 파랑 CTA.
+ *       부제 · 링크 복사) → 요약 카드 → 절 → 맺음말 → 파랑 CTA.
  *       목차는 넓은 화면에서만 오른쪽 여백에 붙는다.
  *
  * ⚠️ 블로그 글(BlogPost.astro)과 같은 뼈대다 — 표지 자리 · 기둥 폭 · 머리글 차례 ·
@@ -21,14 +21,9 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import BlogCard from '../components/BlogCard.astro';
-import ResourceCard from '../components/ResourceCard.astro';
-import { RESOURCES } from '../data/resources';
-import { getPosts, blogBase, readingMinutes } from '../utils/blog';
+import { blogBase, readingMinutes } from '../utils/blog';
 import { formatDateKo } from '../utils/date';
 import '../styles/industry.css';
-import '../styles/res-card.css';
-import '../styles/blog-card.css';
 import '../styles/whitepaper.css';
 
 interface Props { entry: CollectionEntry<'whitepapers'>; headings: MarkdownHeading[] }
@@ -38,9 +33,9 @@ const lang = d.lang;
 const ko = lang === 'ko';
 
 const T = ko
-  ? { toc: '목차', copy: '링크 복사', copied: '복사했습니다', related: '다른 자료', all: '리소스 전체 보기', home: '리소스',
+  ? { toc: '목차', copy: '링크 복사', copied: '복사했습니다', home: '리소스',
       locale: 'ko-KR', min: (n: number) => `${n}분 분량` }
-  : { toc: 'On this page', copy: 'Copy link', copied: 'Copied', related: 'More resources', all: 'View all resources', home: 'Resources',
+  : { toc: 'On this page', copy: 'Copy link', copied: 'Copied', home: 'Resources',
       locale: 'en-US', min: (n: number) => `${n} min read` };
 
 /* 발행일 · 분량 — 블로그 글(.post-meta)과 같은 함수 · 같은 꼴이다.
@@ -70,11 +65,6 @@ const jsonLd = {
 // 셋보다 적으면 목차가 하는 일이 없어 달지 않는다(블로그 글과 같은 기준).
 const toc = headings.filter((h) => h.depth === 2);
 const hasToc = toc.length >= 3;
-
-/* 다른 자료 — 같은 언어의 다른 백서를 먼저 놓고, 남는 칸을 최신 글로 채워 석 장을 만든다.
-   카드는 리소스 목록과 같은 컴포넌트다. */
-const others = RESOURCES[lang].filter((r) => r.href !== path);
-const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
 ---
 <BaseLayout title={d.seoTitle} description={d.description} canonical={path} robots="index, follow" jsonLd={jsonLd}>
   <Nav />
@@ -162,20 +152,6 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
         )}
         </div>
       </div>
-
-      {/* 다른 자료 — 카드는 리소스 목록과 같은 컴포넌트라 바깥 클래스(res-page · blog-list)가 필요하다. */}
-      {(others.length + posts.length) > 0 && (
-        <section class="wp-related res-page blog-list">
-          <div class="wp-related-head">
-            <h2>{T.related}</h2>
-            <a href={blogBase(lang)}>{T.all}<span aria-hidden="true"> →</span></a>
-          </div>
-          <div class="wp-related-grid">
-            {others.map((item) => <ResourceCard item={item} />)}
-            {posts.map((post) => <BlogCard post={post} />)}
-          </div>
-        </section>
-      )}
     </div>
 
     {/* 히어로와 같은 파랑 그라데이션으로 문서를 닫는다.
