@@ -128,11 +128,6 @@
 .blog-list .bi-cat .blog-meta { font-size: 16px; margin-top: 4px; gap: 12px; }
 .blog-list .bi-cat .blog-meta-bar { height: 13px; }
 
-/* 아래 격자 카드는 대제목 · 날짜 | 종류만 보인다 — 소제목은 감춘다.
-   대표 카드(.bi-featured)에는 그대로 둔다. 거기 한 장만 글을 길게 보인다.
-   ⚠️ 마크업에서 빼지 않고 감춘다 — BlogCard · ResourceCard 는 글 끝 「다른 글」 ·
-      산업 페이지도 함께 쓴다. 되살릴 때 이 한 줄만 지우면 된다. */
-.blog-list .bi-cat .res-card > p { display: none; }
 
 /* ── 섹션 ── 탭 한 줄 + 격자. 아래 CTA 와는 선 하나로 갈린다. */
 .bi-cat { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
