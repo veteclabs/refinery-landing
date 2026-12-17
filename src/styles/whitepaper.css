@@ -51,7 +51,7 @@
    그 자리를 메운다.)
    바깥 180px = 섹션(.ind-section)이 제 윗변에서 내용까지 두는 거리 —
    목차 · 요약 카드가 선에서 180px 아래, 곧 솔루션의 첫 섹션과 같은 자리에서 선다. */
-.wp-header { padding: 180px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 180px; }
+.wp-header { padding: 180px 0 0; margin-bottom: 180px; }
 /* 머리말 — 왼쪽 칸에 표지 상자, 오른쪽 칸에 글 넉 줄(눈썹 · 대제목 · 부제 · 날짜).
    왼쪽 칸 폭은 본문 기둥의 왼쪽 여백과 같은 25% + 7px 이라, 대제목이 본문과
    같은 세로선에서 시작하고 표지 상자는 그 왼쪽 띠에 들어앉는다.
@@ -59,20 +59,33 @@
    ⚠️ 25% + 7px 은 기둥 폭 식((100% - 28)/2, 목록의 카드 한 장)에서 나온 값이다.
       기둥 폭을 바꾸면 여기도 같이 고친다. */
 .wp-header-row {
-  display: grid; grid-template-columns: calc(25% + 7px) minmax(0, 1fr);
-  column-gap: 0; row-gap: 0; align-items: start;
+  display: grid; grid-template-columns: calc(25% + 7px - 48px) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0; row-gap: 0;
+  /* 히어로를 1px 선으로 그린 상자로 둔다 — 표지 카드가 쓰는 언어 그대로다
+     (바깥 테두리 · 칸을 가르는 세로선 · 아래 띠). 모서리는 각지다. */
+  border: 1px solid var(--border);
 }
-.wp-header-main { grid-column: 2; min-width: 0; }
+/* 왼쪽 칸이 48px 좁은 대신 글 칸이 그만큼 안여백을 가진다 — 그래야 대제목이
+   본문 기둥과 같은 세로선(25% + 7px)에서 시작하고, 세로선은 그 48px 앞에 선다. */
+.wp-header-main { grid-column: 2; grid-row: 1; min-width: 0; padding: 48px; }
 @media (max-width: 1100px) {
-  /* 좁은 폭에서는 상자를 걷고 한 줄로 쌓는다. */
-  .wp-header-row { display: block; }
+  /* 좁은 폭에서는 선과 상자를 걷고 한 줄로 쌓는다. */
+  .wp-header-row { display: block; border: 0; }
+  .wp-header-main { padding: 0; }
+  .wp-header-row .wp-meta {
+    border-top: 0; padding: 0; margin-top: 48px;
+    border-bottom: 1px solid var(--border); padding-bottom: 14px;
+  }
 }
 /* 부제 폭 620px 은 .ind-hero-bg .ind-hero-row .ind-lede 와 같은 값이다. */
 .wp-header-row .wp-sub { margin-top: 20px; max-width: 620px; }
-/* 날짜 줄은 부제에서 한참 떨어진다 — 날짜 · 분량 · 링크 복사 · 구분선이
-   머리말의 '아랫단' 한 덩어리로 읽히게 한다. 선까지는 14px 뿐이라,
-   위가 멀수록 그 묶음이 또렷해진다. */
-.wp-header-row .wp-meta { margin-top: 48px; }
+/* 날짜 줄 — 상자의 아래 띠다. 두 칸에 걸쳐 윗선 하나로 갈린다.
+   좌우 안여백은 글 칸과 같은 48px 이라 날짜가 대제목과 같은 선에서 시작한다. */
+.wp-header-row .wp-meta {
+  grid-column: 1 / -1; grid-row: 2; margin-top: 0;
+  border-top: 1px solid var(--border); padding: 18px 48px;
+}
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
 }
@@ -133,7 +146,8 @@
 @media (min-width: 1101px) {
   .wp-side {
     display: block; grid-column: 1; grid-row: 1;
-    align-self: start; width: min(300px, calc(100% - 64px));
+    /* 칸을 꽉 채운다 — 밑색이 선까지 닿아야 '그린 상자'의 한 칸으로 읽힌다. */
+    border-right: 1px solid var(--border);
   }
   /* 바깥 상자는 테두리도 둥근 모서리도 두지 않는다(밑색만 있는 네모).
      안의 값들을 상자 폭 비율로 쓰기 위해 컨테이너로 잡는다. */
@@ -143,14 +157,13 @@
        찾아 밖으로 튀어나갔다(그림이 상자를 넘어 머리말을 덮었다). */
     position: relative;
     aspect-ratio: 1 / 1; overflow: hidden;
-    background: var(--cover-bg, #EFF2F5);
+    /* 밑색은 두지 않는다 — 히어로가 선으로만 그린 상자라, 한 칸만 면을 채우면
+       그 칸이 그림이 아니라 '카드'로 읽힌다. */
     container-type: inline-size;
   }
-  /* 안쪽 테두리 칸 — 목록 카드 표지(.res-thumb::after)와 같은 꼴 · 같은 색이다. */
-  .wp-side-frame {
-    position: absolute; inset: 4.2cqw;
-    border: 1px solid rgba(22, 32, 44, .14);
-  }
+  /* 그림과 아래 두 칸이 놓이는 자리. 바깥 테두리는 히어로의 선이 이미 그렸으므로
+     여기에는 두지 않고, 칸 안쪽 숨(4.2cqw)만 남긴다. */
+  .wp-side-frame { position: absolute; inset: 4.2cqw; }
   /* 그림의 '내용'이 테두리 칸 위쪽에서 가운데에 오도록 레이아웃이 계산한 값을 받는다
      (Whitepaper.astro 의 sideScale · sideLeft · sideTop — 모두 cqw 다).
      ⚠️ 전역 img { max-width: 100% } 가 폭을 깎으므로 none 으로 푼다. */
@@ -162,10 +175,10 @@
   .wp-side-foot {
     position: absolute; left: 0; right: 0; bottom: 0; height: 15cqw;
     display: grid; grid-template-columns: 0.7fr 1fr;
-    border-top: 1px solid rgba(22, 32, 44, .14);
+    border-top: 1px solid var(--border);
   }
   .wp-side-cell { display: flex; align-items: center; justify-content: center; min-width: 0; }
-  .wp-side-cell:first-child { border-right: 1px solid rgba(22, 32, 44, .14); }
+  .wp-side-cell:first-child { border-right: 1px solid var(--border); }
   .wp-side-logo { width: 56%; height: auto; color: #16202C; }
   .wp-side-topic {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -448,7 +461,7 @@
   /* 먹색 면은 이 상자 안에만 — 상자 바깥은 밑색(밝은 회색)이 둘러 있다.
      ⚠️ 쌓임 차례: 칸 밑색 → 이 상자(0) → 점선 · 그래픽(1) → 표지 글(2). */
   /* 밝은 면과 먹색 면을 함께 지나는 선이라 브랜드 하늘색 반투명을 쓴다. */
-  border: 1px solid rgba(22, 32, 44, .14);
+  border: 1px solid var(--border);
   /* 모서리는 둥글리지 않는다 — 직선 네 변이 세로 구분선과 같은 결로 읽힌다. */
 }
 
