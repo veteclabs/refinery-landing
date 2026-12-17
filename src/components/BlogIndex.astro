@@ -113,6 +113,22 @@ const labels = JSON.stringify({
            보여 준다(labels.cats). 눌러서 고르는 자리만 없앴다. */}
 
 
+    {/* 종류 탭 — 대표 자리 위 한 줄. 탭을 눌러도 대표 한 장은 그대로 있고
+        아래 격자만 바뀐다. */}
+    <div class="bi-bar">
+      <div class="ind-container">
+        <nav class="bi-tabs" aria-label={t.tabs}>
+          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}</a>
+          {resources.length > 0 && (
+            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}</a>
+          )}
+          {groups.map((g) => (
+            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}</a>
+          ))}
+        </nav>
+      </div>
+    </div>
+
     {/* 대표 자리 — 최신 글 한 장이 칸을 다 쓴다. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
         카드 컴포넌트는 아래 격자와 같지만 여기서만 가로로 눕는다(글 왼쪽 · 표지 오른쪽) —
         크기만 키우면 아래 카드와 역할이 갈리지 않아 이름표에 기대게 된다.
@@ -125,19 +141,10 @@ const labels = JSON.stringify({
       </section>
     )}
 
-    {/* 종류 탭 + 격자. 격자 둘을 미리 그려 두고 스크립트가 하나만 보여 준다 —
+    {/* 격자 둘을 미리 그려 두고 스크립트가 하나만 보여 준다 —
         '전체'는 대표 글을 뺀 나머지, 고른 종류는 그 종류의 전부다. */}
     <section class="bi-cat">
       <div class="ind-container">
-        <nav class="bi-tabs" aria-label={t.tabs}>
-          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}</a>
-          {resources.length > 0 && (
-            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}</a>
-          )}
-          {groups.map((g) => (
-            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}</a>
-          ))}
-        </nav>
         <div class="ind-grid ind-grid-3" id="bi-overview">
           {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
           {rest.map((post) => <BlogCard post={post} />)}
