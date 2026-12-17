@@ -9,7 +9,55 @@
       .res-page)까지 함께 사라지므로, 이 페이지(id)에서만 끈다. */
 #blog-index { background-image: none; }
 
-/* 검색 · RSS 한 덩어리만 남아 오른쪽 끝에 붙는다(전에는 왼쪽에 탭이 있었다). */
+/* ── 종류 탭 ── 히어로 바로 아래 한 줄. 검색칸 · RSS 는 두지 않는다. */
+.bi-bar { margin-top: 56px; scroll-margin-top: 70px; } /* 70px = 고정 내비 */
+.bi-bar-inner { display: flex; align-items: center; }
+/* ⚠️ 당기지 않는다. 탭이 모두 테두리 있는 알약이라 그 알약의 왼쪽이 눈에 보이는
+   기준선이다 — 첫 탭의 알약 왼쪽이 대제목 · 구분선 · 카드와 같은 선에 선다.
+   전에는 고르지 않은 탭이 맨글자였다. 그때는 눈에 보이는 왼쪽 끝이 글자라
+   선보다 18px(알약 안여백) 안쪽에서 시작해 줄 전체가 떠 보였다. */
+.bi-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.bi-tabs::-webkit-scrollbar { display: none; }
+.bi-tab {
+  /* 고른 탭에만 이름 앞에 점 하나(::before)가 선다 — 사이 간격은 gap 이 쥔다. */
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  /* 알약은 낮다 — 높이 34px(한 줄 상자 26 + 위아래 3 + 테두리 1 x 2) · 좌우 12px.
+     이름 양옆에 점 자리(6 + gap 8)가 하나씩 있어 실제 여백은 26px 이다.
+     ⚠️ 한때 오른쪽 검색칸(40px)에 맞춰 40px 이었다. 탭이 글자만 있는 가벼운
+        것이라 그 덩치로는 무거워 34px 으로 내렸다(검색칸은 지금 없다). */
+  padding: 3px 12px; border-radius: 999px;
+  /* 고르지 않은 탭도 알약이다 — 흰 면에 테두리 한 줄. 랜딩 운영체제 섹션
+     (#teams)의 고르지 않은 라벨과 같은 값이다(#fff + 1px var(--border2)). */
+  border: 1px solid var(--border2); background: #fff;
+  font-size: 16px; font-weight: 500; color: var(--text-muted);
+  transition: color .15s, background-color .15s, border-color .15s;
+}
+/* 호버 면은 토큰이다 — 전에는 rgba(22, 32, 44, .04) 를 직접 적었다.
+   --bg-soft(#F6F8FA)는 그 값과 거의 같은 밝기이고, 고른 탭의 브랜드 50
+   (#EEF4FB)보다 밝아 둘이 섞이지 않는다 — 호버는 중성 · 선택은 브랜드다.
+   ⚠️ 이 페이지가 읽는 토큰은 industry.css 의 :root 다(global.css 는 읽지
+      않는다). --bg-card2 · --accent-glow 는 거기 없어 값이 비고 면이 사라진다.
+   ⚠️ --bg-card(#EFF2F5)는 쓰지 않는다. 브랜드 50 과 밝기가 거의 같아
+      나란히 두면 어느 쪽이 고른 것인지 보이지 않는다. */
+.bi-tab:hover { color: var(--text); background: var(--bg-soft); border-color: var(--text-muted); }
+/* 이름 앞 점은 고른 탭에만 보인다 — 점 자체가 고름 표시다.
+   점 자리는 이름 양옆에 하나씩 둔다(::before · ::after). 왼쪽 하나만 두면
+   고르지 않은 탭에서 이름이 오른쪽으로 14px 밀려 알약 안에서 치우쳐 보인다.
+   ⚠️ display 가 아니라 visibility 로 숨긴다. 자리(6px + gap 8px)를 늘 비워 둬야
+      탭을 바꿀 때 알약 폭이 변하지 않는다 — display: none 이면 고른 탭만 14px
+      넓어져, 누를 때마다 뒤 탭들이 그만큼 밀렸다. */
+.bi-tab::before, .bi-tab::after {
+  content: ''; display: block; flex: none; visibility: hidden;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.bi-tab.is-active::before { visibility: visible; }
+/* 고른 탭은 면을 채운 알약이다 — 랜딩 운영체제 섹션(#teams)의 고른 라벨과 같은
+   언어다(999px 알약 · 면을 채운다). 면은 브랜드 50(#EEF4FB)이다. 밝은 면이라 글자는 흰색이 아니라 잉크로 둔다 —
+   #16202C 가 14.9:1 이다. 테두리는 면과 같은 색으로 둔다 — 고르지 않은 탭의
+   테두리가 사라지는 게 아니라 면에 묻히는 것이라 높이가 그대로다. */
+.bi-tab.is-active { color: var(--text); font-weight: 600; background: #EEF4FB; border-color: #EEF4FB; }
+.bi-tab.is-active:hover { color: var(--text); background: #EEF4FB; border-color: #EEF4FB; }
+.bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
@@ -160,12 +208,18 @@
   .bi-overview > .bi-cat:first-child { padding-top: 40px; }
   .bi-overview, .bi-results { padding-bottom: 72px; }
 }
-/* 대제목 아래 가로 구분선 — 대제목과 대표 카드를 가른다.
-   ⚠️ 선은 섹션(.ind-hero)이 아니라 h1 에 건다. 섹션에 걸면 화면 끝까지,
-      칸(.ind-container)에 걸면 좌우 안여백 48px 만큼 글보다 넓게 뻗는다.
-      h1 은 칸의 글 폭 그대로라 카드의 왼쪽 선과 맞는다. */
-.blog-list.res-page .ind-hero h1 {
-  padding-bottom: 48px; border-bottom: 1px solid var(--border);
+/* 대제목 아래로 탭 줄 · 구분선 차례다. 선은 탭 줄 '아래'에 긋는다.
+   ⚠️ 선은 섹션에도 h1 에도 걸지 않고 탭 줄 칸(.bi-bar-inner)의 글 상자 안에
+      놓는다. 섹션에 걸면 화면 끝까지, 칸에 border 를 두면 좌우 안여백 48px
+      만큼 글보다 넓게 뻗는다.
+   ⚠️ .bi-bar-inner 는 flex 라 ::after 가 블록이 아니라 '항목'이 된다. 폭을
+      100% 로 잡고 줄바꿈을 켜야 한 줄 아래로 내려가 칸의 글 폭만큼 그어진다.
+      줄 사이 간격은 row-gap: 0 으로 끊어, 선과의 거리는 margin-top 이 쥔다. */
+.blog-list.res-page .ind-hero h1 { padding-bottom: 0; border-bottom: none; }
+.blog-list.res-page .bi-bar { margin-top: 72px; }
+.blog-list.res-page .bi-bar-inner { flex-wrap: wrap; row-gap: 0; }
+.blog-list.res-page .bi-bar-inner::after {
+  content: ''; flex: 0 0 100%; height: 1px; margin-top: 20px; background: var(--border);
 }
 
 /* 좁은 화면 히어로 아래 여백. 자료실 값(72px)을 그대로 두면 소개 문장과 검색 칸 사이가 비어 보인다. */
