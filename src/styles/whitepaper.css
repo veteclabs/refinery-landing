@@ -45,12 +45,12 @@
    위 안여백 180px 은 .ind-hero-bg 와 같은 값이고, 고정 내비 자리(70px)까지
    이 한 값이 맡는다 — .wp-page 쪽에 따로 비워 두지 않는다.
    ⚠️ padding 이다. margin 으로 주면 조상을 뚫고 올라가 body 가 통째로 내려간다. */
-/* 아래쪽도 솔루션의 차례를 따른다.
-     안여백 96px  = 히어로 사진(.ind-hero-figure)이 쥔 히어로의 아래 숨
-     바깥 180px   = 섹션(.ind-section)이 제 윗변에서 내용까지 두는 거리
-   그 사이의 선은 자료에만 있는 것이다(솔루션 히어로는 선을 두지 않는다) —
+/* 안여백 아래 28px — 날짜 줄이 구분선 바로 위에 붙는다. 날짜 줄 위도 28px 이라
+   그 줄이 선에 매인 한 덩어리로 읽힌다(솔루션 히어로의 아래 숨 96px 을 쓰지 않는다 —
+   거기는 선이 없고 사진이 그 자리를 메운다).
+   바깥 180px = 섹션(.ind-section)이 제 윗변에서 내용까지 두는 거리 —
    목차 · 요약 카드가 선에서 180px 아래, 곧 솔루션의 첫 섹션과 같은 자리에서 선다. */
-.wp-header { padding: 180px 0 96px; border-bottom: 1px solid var(--border); margin-bottom: 180px; }
+.wp-header { padding: 180px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 180px; }
 /* 세 줄 격자 — 솔루션 히어로(.ind-hero-bg .ind-hero-row)와 같은 짜임이다.
      1줄  눈썹    두 칸에 걸친다
      2줄  대제목  두 칸에 걸친다
@@ -355,11 +355,12 @@
 /* ───────── 링크 복사 ─────────
    머리글이 흰 바탕으로 내려왔으므로 블로그 글(.post-copy)과 같은 흰 알약이다.
    (히어로가 어두운 면이던 때는 면을 비우고 테두리만 흰색 계열로 뒀다.)
-   ⚠️ 날짜 줄 오른쪽 끝에 밀어 붙이지 않는다(margin-left: auto 를 두지 않는다).
-      머리말이 두 단이 되면서 이 줄이 왼쪽 칸의 절반 폭이 됐다 — 끝으로 밀면
-      버튼만 화면 한가운데 떠 보인다. 분량 뒤에 한 칸(12px) 띄워 잇는다. */
+   날짜 줄 오른쪽 끝에 밀어 붙인다 — 그 줄이 칸 전체 폭이라, 버튼의 오른쪽
+   끝이 곧 구분선의 오른쪽 끝이다.
+   ⚠️ 머리말이 두 단이던 때는 이 줄이 왼쪽 칸의 절반 폭이라 끝으로 밀면 버튼만
+      화면 한가운데 떠 보였다. 지금은 넷이 한 세로선에 쌓이고 줄이 전체 폭이다. */
 .wp-copy {
-  display: inline-flex; align-items: center; gap: 5px; margin-left: 4px;
+  display: inline-flex; align-items: center; gap: 5px; margin-left: auto;
   padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff;
   font: inherit; font-size: 13px; color: var(--text-muted); cursor: pointer;
   transition: color .15s, border-color .15s;
