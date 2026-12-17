@@ -185,7 +185,13 @@
         거기는 한 절이 큰 격자 · 사진 한 벌인데 여기는 270자 안팎의 문단 몇이라,
         360px 을 그대로 두면 절 사이가 화면 한 장만큼 비어 버린다. */
   margin-top: 180px; scroll-margin-top: 88px;
-  /* 제목과 첫 문단 사이 44px — .ind-head 의 margin-bottom 과 같다. */
+  /* 제목 아래 구분선. 선은 제목 쪽에 붙여(28px) 아래 글과는 벌린다(44px) —
+     위아래를 같게 두면 선이 어느 쪽 것인지 흐려진다.
+     ⚠️ 블로그 글(.post-body h2)은 선을 제목 '위'에 긋는다(border-top).
+        여기는 번호 배지가 절의 시작을 이미 알리므로 선을 아래에 둬서
+        제목 한 벌(배지 + 제목)을 묶는 쪽으로 쓴다. */
+  padding-bottom: 28px; border-bottom: 1px solid var(--border);
+  /* 선과 첫 문단 사이 44px — .ind-head 의 margin-bottom 과 같다. */
   margin-bottom: 44px;
   /* 번호를 제목 위에 올린다. 솔루션 섹션 머리도 번호가 제목 위에 선다. */
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
@@ -279,7 +285,7 @@
   /* 절 사이 — 솔루션이 좁은 화면에서 안여백을 180 -> 84px 로 줄이는 것과 같다
      (.ind-industry .ind-section). 180px 은 넓은 화면 기준이라 세로가 짧은
      화면에서는 빈 자리가 화면의 절반 가까이를 먹는다. */
-  .wp-md h2 { margin-top: 84px; margin-bottom: 28px; }
+  .wp-md h2 { margin-top: 84px; padding-bottom: 20px; margin-bottom: 28px; }
   /* 문구가 두 줄이 되면 링크가 아래로 내려가는데, space-between이 남긴
      어중간한 자리 대신 왼쪽으로 쌓는다. */
   .wp-end { flex-direction: column; align-items: flex-start; gap: 14px; }
