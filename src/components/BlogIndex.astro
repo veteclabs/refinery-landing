@@ -51,7 +51,6 @@ const t = ko
       resources: '자료',
       latest: '최신',
       slotNew: '최신 소식',
-      tabs: '글 종류',
       all: '전체',
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
       reset: '전체 글 보기',
@@ -66,7 +65,6 @@ const t = ko
       resources: 'Papers',
       latest: 'Latest',
       slotNew: 'Latest',
-      tabs: 'Post types',
       all: 'All',
       empty: 'No posts match. Try a different word.',
       reset: 'Show all posts',
@@ -112,20 +110,10 @@ const labels = JSON.stringify({
       </div>
     </section>
 
-    {/* 종류 탭 — 대제목 아래 한 줄. 줄 아래로 구분선이 지난다(검색칸 · RSS 는 없다). */}
-    <div class="bi-bar">
-      <div class="ind-container bi-bar-inner">
-        <nav class="bi-tabs" aria-label={t.tabs}>
-          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}</a>
-          {resources.length > 0 && (
-            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}</a>
-          )}
-          {groups.map((g) => (
-            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}</a>
-          ))}
-        </nav>
-      </div>
-    </div>
+    {/* 대제목 · 소제목 아래에는 줄이 없다 — 종류 탭 · 검색칸 · RSS 를 차례로 걷었다.
+        구분선은 히어로 칸의 아랫선이 쥔다.
+        ⚠️ 거르는 스크립트는 그대로다. 주소의 #<종류> 로 들어오면 그 종류만 걸러
+           보여 준다(labels.cats). 눌러서 고르는 자리만 없앴다. */}
 
 
     <div class="bi-overview" id="bi-overview">
@@ -180,7 +168,6 @@ const labels = JSON.stringify({
     const results = document.getElementById('bi-results')!;
     const title = document.getElementById('bi-results-title')!;
     const empty = document.getElementById('bi-empty')!;
-    const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('.bi-tab'));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('#bi-results-grid .res-card'));
     let cat = 'all';
 
@@ -189,12 +176,6 @@ const labels = JSON.stringify({
       const filtering = cat !== 'all';
       overview.hidden = filtering;
       results.hidden = !filtering;
-      tabs.forEach((tab) => {
-        const on = tab.dataset.filter === cat;
-        tab.classList.toggle('is-active', on);
-        if (on) tab.setAttribute('aria-current', 'true');
-        else tab.removeAttribute('aria-current');
-      });
       if (filtering) {
         let shown = 0;
         cards.forEach((card) => {
@@ -228,9 +209,9 @@ const labels = JSON.stringify({
       e.preventDefault();
       cat = link.dataset.filter || 'all';
       render();
-      /* 탭 줄이 화면 위로 지나가 있을 때만 끌어올린다(맨 위에서 누르면 그대로 둔다). */
-      const bar = document.querySelector<HTMLElement>('.bi-bar');
-      if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
+      /* 결과 머리가 화면 위로 지나가 있을 때만 끌어올린다. */
+      const head = document.getElementById('bi-results');
+      if (head && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start' });
     });
     window.addEventListener('hashchange', fromHash);
     fromHash();
