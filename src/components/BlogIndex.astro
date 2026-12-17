@@ -161,7 +161,7 @@ const labels = JSON.stringify({
               {featuredRes && (
                 <div class="bi-slot">
                   <h2 class="bi-slot-label">{t.slotPick}</h2>
-                  <ResourceCard item={featuredRes} eager />
+                  <ResourceCard item={featuredRes} lang={lang} eager />
                 </div>
               )}
             </div>
@@ -173,7 +173,7 @@ const labels = JSON.stringify({
       <section class="bi-cat">
         <div class="ind-container">
           <div class="ind-grid ind-grid-3">
-            {restRes.map((item) => <ResourceCard item={item} />)}
+            {restRes.map((item) => <ResourceCard item={item} lang={lang} />)}
             {rest.map((post) => <BlogCard post={post} />)}
           </div>
         </div>
@@ -187,7 +187,7 @@ const labels = JSON.stringify({
           <h2 id="bi-results-title" aria-live="polite"></h2>
         </div>
         <div class="ind-grid ind-grid-3" id="bi-results-grid">
-          {resources.map((item) => <ResourceCard item={item} />)}
+          {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
           {posts.map((post) => <BlogCard post={post} />)}
         </div>
         <div class="bi-empty" id="bi-empty" hidden>
