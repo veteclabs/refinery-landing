@@ -60,28 +60,35 @@
    ⚠️ 25% 는 머리말 전체 폭을 센다. */
 .wp-header-row { display: block; }
 .wp-header-main { min-width: 0; }
-@media (max-width: 1100px) {
-  /* 좁은 폭에서는 들여쓰기를 푼다 — 넷이 한 세로선에 쌓인다. */
-  .wp-header-row .wp-sub,
-  .wp-header-row .wp-meta { margin-left: 0; }
-}
-/* 머리말의 아랫단 — 부제 · 날짜 줄을 위아래 선이 감싼다.
-   ⚠️ 두 선의 길이가 다르다. 윗선은 대제목의 세로선(칸 왼쪽 끝)에서,
-      아랫선은 본문 기둥의 세로선(25% + 7px)에서 시작한다 —
-      윗선이 위의 대제목을, 아랫선이 제 위의 날짜 줄을 받기 때문이다.
-      그래서 들여쓰기를 상자가 아니라 안의 두 줄이 각자 쥔다. */
+/* 머리말의 아랫단 — 두 단이다. 왼쪽 단에 날짜 줄, 오른쪽 단에 부제가 서고
+   둘의 윗변이 같다. 왼쪽 단의 폭이 본문 기둥의 왼쪽 여백과 같으므로
+   날짜 줄은 대제목의 세로선에서, 부제는 본문 기둥의 세로선에서 시작한다.
+   ⚠️ 두 선의 길이가 다르다. 윗선은 칸 전체(대제목의 세로선부터),
+      아랫선은 오른쪽 단만(부제 · 본문의 세로선부터) 긋는다. */
 .wp-header-foot {
+  display: grid; grid-template-columns: calc(25% + 7px) 1fr;
   margin-top: 80px;
   padding-top: 48px; border-top: 1px solid var(--border);
 }
+/* 날짜 줄 — 왼쪽 단. 버튼이 빠져 글만 남으므로 한 줄에 들어간다
+   (국문 283 · 영문 323px, 단 폭은 1440px 에서도 367px). */
+.wp-header-row .wp-meta { grid-area: 1 / 1; align-self: start; margin: 0; }
 /* 폭 620px 은 .ind-hero-bg .ind-hero-row .ind-lede 와 같은 값이다. */
-.wp-header-row .wp-sub { margin-top: 0; margin-left: calc(25% + 7px); max-width: 620px; }
-/* 날짜 줄 — 부제와 같은 세로선에서 시작하고 아래 구분선을 제가 긋는다.
-   선까지는 14px 뿐이라 날짜 · 분량 · 링크 복사 · 선이 한 덩어리로 읽힌다.
-   오른쪽은 칸 끝까지 간다 — 선이 내용 폭을 가득 채운다. */
-.wp-header-row .wp-meta {
-  margin-top: 48px; margin-left: calc(25% + 7px);
-  padding-bottom: 14px; border-bottom: 1px solid var(--border);
+.wp-header-row .wp-sub { grid-area: 1 / 2; margin: 0; max-width: 620px; }
+/* 링크 복사 — 부제와 같은 칸에 두고 오른쪽 끝으로 민다. 부제가 620px 에서
+   끊기므로 겹치지 않는다. */
+.wp-header-foot .wp-copy { grid-area: 1 / 2; justify-self: end; align-self: start; margin: 0; }
+/* 아랫선 — 오른쪽 단 아래에만 긋는다. 부제에서 14px. */
+.wp-header-foot::after {
+  content: ''; grid-area: 2 / 2; height: 1px; margin-top: 14px; background: var(--border);
+}
+/* ⚠️ 이 블록은 위의 격자 규칙보다 '뒤'에 있어야 한다 — 같은 선택자라
+      앞에 두면 격자가 이긴다(미디어 쿼리는 특정도를 올리지 않는다). */
+@media (max-width: 1100px) {
+  /* 좁은 폭에서는 두 단을 푼다 — 부제 · 날짜 줄이 한 세로선에 쌓인다. */
+  .wp-header-foot { display: block; }
+  .wp-header-foot .wp-copy { float: right; margin-top: -3px; }
+  .wp-header-row .wp-meta { margin-top: 28px; }
 }
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
@@ -118,15 +125,11 @@
    .ind-hero-bg .ind-lede 와 같은 값이다(공통 .ind-lede 의 60ch 를 덮어쓴 값). */
 .wp-sub { margin-top: 20px; font-size: clamp(16px, 1.65vw, 18px); line-height: 1.5; color: var(--text-muted); }
 /* 날짜 줄 자리. 백서에는 아직 날짜가 없어 링크 복사만 오른쪽 끝에 놓인다. */
-/* ⚠️ align-items 가 center 가 아니라 flex-end 다. 링크 복사 버튼이 테두리 · 안여백
-   때문에 글자보다 키가 크다(27 대 20px) — 가운데로 맞추면 날짜 글이 버튼 한가운데에
-   걸려 아랫변이 어긋난다. 아래를 맞춰 둘의 밑선이 같아진다. */
-.wp-meta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+/* 글만 있는 줄이라 가운데로 맞춘다 — 링크 복사 버튼은 이 줄 밖에 있다. */
+.wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
 
-/* 구분 막대 — 블로그 글(.post-bar)과 같은 값이다.
-   줄이 flex-end 라 그대로 두면 막대가 글의 아랫변에 붙는다. 글줄(20px) 한가운데에
-   서도록 (20 - 11)/2 = 4.5px 를 띄운다. */
-.wp-bar { width: 1px; height: 11px; background: currentColor; opacity: .35; display: inline-block; flex: none; margin-bottom: 4.5px; }
+/* 구분 막대 — 블로그 글(.post-bar)과 같은 값이다. 줄이 center 라 보정이 없다. */
+.wp-bar { width: 1px; height: 11px; background: currentColor; opacity: .35; display: inline-block; flex: none; }
 
 /* ───────── 목차 — 오른쪽 여백 ─────────
    본문 기둥은 가운데 그대로 두고 남는 오른쪽 여백에만 붙는다.
