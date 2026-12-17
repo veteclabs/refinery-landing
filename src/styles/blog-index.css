@@ -112,21 +112,21 @@
   #blog-index .res-card.is-link:hover .res-thumb .thumb-mark { transform: none; }
 }
 
-/* 카드 아래 대제목 · 날짜 줄은 이 페이지에서만 키운다. 소제목을 감춰 글이
-   두 줄뿐이라, 바탕값(20 / 13px)으로는 표지에 비해 가늘게 떠 있었다.
-   ⚠️ res-card.css · blog-card.css 의 바탕값은 그대로다(20 / 13px) —
-      글 끝 「다른 글」 · 산업 페이지까지 함께 커지지 않게 여기서만 덮어쓴다.
+/* 카드 아래 글 세 줄(대제목 · 소제목 · 날짜)의 크기를 이 페이지에서만 잡는다.
+   ⚠️ res-card.css · blog-card.css 의 바탕값은 그대로다(20 / 15 / 13px) —
+      글 끝 「다른 글」 · 산업 페이지까지 함께 바뀌지 않게 여기서만 덮어쓴다.
    ⚠️ 대표 카드(.bi-featured)는 건드리지 않는다 — .bi-cat 안의 격자만 잡는다.
-   굵기는 600 이다. 550 · 500 으로 내려 보았으나 24px 에서 획이 가늘어
-   소제목(15px / 400)과의 차이가 약했다. */
-.blog-list .bi-cat .res-card h3 { font-size: clamp(18px, 2.05vw, 24px); font-weight: 600; }
+   24 / 15 / 16px 이었다가 한 단씩 내렸다 — 소제목이 돌아와 글이 세 줄이 되니
+   앞의 값으로는 카드 아래가 표지보다 무거웠다. 굵기 600 은 그대로다. */
+.blog-list .bi-cat .res-card h3 { font-size: clamp(17px, 1.72vw, 21px); font-weight: 600; }
+.blog-list .bi-cat .res-card > p { font-size: 14px; }
 /* 대제목 바로 아래에 붙인다 — 소제목이 없어 둘이 한 덩어리로 읽혀야 한다.
    ⚠️ h3 의 행간(1.65)이 글자 아래로 빈칸을 남기므로, 눈에 보이는 사이는
       이 값보다 넓다. 바탕값 10px 에서 4px 으로 내렸다. */
 /* 날짜 · 구분 막대 · 종류 사이를 벌린다 — 바탕값 6px 은 글자가 커진 뒤로
    셋이 한 덩어리로 붙어 보였다. 양쪽 6px 씩이라 막대 좌우가 12px 이다. */
-.blog-list .bi-cat .blog-meta { font-size: 16px; margin-top: 4px; gap: 12px; }
-.blog-list .bi-cat .blog-meta-bar { height: 13px; }
+.blog-list .bi-cat .blog-meta { font-size: 14px; margin-top: 4px; gap: 12px; }
+.blog-list .bi-cat .blog-meta-bar { height: 12px; }
 
 
 /* ── 섹션 ── 탭 한 줄 + 격자. 아래 CTA 와는 선 하나로 갈린다. */
