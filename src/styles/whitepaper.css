@@ -125,12 +125,17 @@
    25% - 25px 이다. 1280px 화면에서 200px, 그보다 좁으면 따라 줄어든다. */
 .wp-toc-col { display: none; }
 @media (min-width: 1280px) {
-  /* 기준 상자는 머리말 아래의 .wp-body 다 — 셸에 매달면 목차가 머리말 옆으로 올라간다. */
-  .wp-body.has-toc { position: relative; }
-  .wp-toc-col {
-    display: block; position: absolute; top: 0; bottom: 0;
-    left: 0; width: min(200px, calc(25% - 25px));
+  /* 목차와 본문이 두 칸을 나눠 쓰고, 둘을 합친 폭이 칸 전체(구분선 양 끝)와 같다.
+     ⚠️ 절대배치가 아니라 격자다. 전에는 목차를 왼쪽 여백에 띄우고 본문만 가운데
+        정렬했는데, 그러면 본문 오른쪽 끝(1262)이 구분선 끝(1645)에 못 미쳐
+        오른쪽이 383px 비었다. */
+  .wp-body.has-toc {
+    display: grid; grid-template-columns: min(200px, calc(25% - 25px)) minmax(0, 1fr);
+    column-gap: 32px;
   }
+  /* DOM 차례는 본문 -> 목차라, 칸은 번호로 못 박는다. */
+  .wp-body.has-toc .wp-toc-col { display: block; grid-column: 1; grid-row: 1; }
+  .wp-body.has-toc .wp-article { grid-column: 2; grid-row: 1; max-width: none; margin: 0; }
   .wp-toc-inner { position: sticky; top: 110px; }
 }
 .wp-toc-title { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text-muted); }
