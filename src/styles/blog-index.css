@@ -3,6 +3,12 @@
    ⚠️ 전역 CSS다 — 선택자는 모두 .blog-list 안이거나 .bi-* 다. */
 
 
+/* 히어로 뒤의 빛(그라데이션)은 이 페이지에서 끈다 — 흰 바탕만 남는다.
+   ⚠️ 그 빛은 res-card.css 의 .res-page 에 걸려 있다(위에서 650px 퍼지는
+      radial, 정지점 열셋). 거기를 지우면 글 끝 「다른 글」(.post-related
+      .res-page)까지 함께 사라지므로, 이 페이지(id)에서만 끈다. */
+#blog-index { background-image: none; }
+
 /* ── 검색 ── 히어로 바로 아래 한 줄. 종류 탭은 두지 않는다. */
 .bi-bar { margin-top: 56px; scroll-margin-top: 70px; } /* 70px = 고정 내비 */
 /* 검색 · RSS 한 덩어리만 남아 오른쪽 끝에 붙는다(전에는 왼쪽에 탭이 있었다). */
