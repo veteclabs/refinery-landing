@@ -83,8 +83,10 @@ const whitepapers = defineCollection({
     seoTitle: z.string(),
     description: z.string(),
     jsonLdDescription: z.string(),
-    /** 태그라인 왼쪽 — 낱개 종류(백서 · 리포트 …). 목록 카드 표지와 같은 말을 쓴다. */
+    /** 표지 라벨. 목록 탭 이름과 같은 말을 쓴다(지금은 '자료' · en 'Paper'). */
     kind: z.string(),
+    /** 발행일. 블로그 글의 pubDate 와 같은 꼴이고 메타 줄 · JSON-LD 에 함께 쓴다. */
+    pubDate: z.coerce.date(),
     /** 표지 라벨 옆 주제. 국문 표지에도 영문으로 적는다(Data Integration · AI Agent). */
     topic: z.string(),
     /** 표지 안 대제목. 말은 title 과 같고 <br>로 줄만 더 잘게 나눈다 —

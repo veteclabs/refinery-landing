@@ -25,7 +25,8 @@ import Footer from '../components/Footer.astro';
 import BlogCard from '../components/BlogCard.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import { RESOURCES } from '../data/resources';
-import { getPosts, blogBase } from '../utils/blog';
+import { getPosts, blogBase, readingMinutes } from '../utils/blog';
+import { formatDateKo } from '../utils/date';
 import { coverTone } from '../utils/cover-tone';
 import '../styles/industry.css';
 import '../styles/res-card.css';
@@ -39,8 +40,18 @@ const lang = d.lang;
 const ko = lang === 'ko';
 
 const T = ko
-  ? { toc: '목차', copy: '링크 복사', copied: '복사했습니다', related: '다른 자료', all: '리소스 전체 보기', home: '리소스' }
-  : { toc: 'On this page', copy: 'Copy link', copied: 'Copied', related: 'More resources', all: 'View all resources', home: 'Resources' };
+  ? { toc: '목차', copy: '링크 복사', copied: '복사했습니다', related: '다른 자료', all: '리소스 전체 보기', home: '리소스',
+      locale: 'ko-KR', min: (n: number) => `${n}분 분량` }
+  : { toc: 'On this page', copy: 'Copy link', copied: 'Copied', related: 'More resources', all: 'View all resources', home: 'Resources',
+      locale: 'en-US', min: (n: number) => `${n} min read` };
+
+/* 발행일 · 분량 — 블로그 글(.post-meta)과 같은 함수 · 같은 꼴이다.
+   국문은 '2026. 07. 31', 영문은 'July 31, 2026'. 분량은 본문 글자 수에서 센다
+   (국문 500자/분 · 영문 230낱말/분, utils/blog 의 readingMinutes). */
+const fmtDate = (x: Date) =>
+  ko ? formatDateKo(x)
+     : new Intl.DateTimeFormat(T.locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(x);
+const minutes = readingMinutes(entry.body, lang);
 
 const SITE = 'https://refinery.kr';
 const path = `${ko ? '' : '/en'}/whitepapers/${entry.id.replace(/^en\//, '')}`;
@@ -49,6 +60,8 @@ const jsonLd = {
   '@type': 'Article',
   headline: d.headline,
   description: d.jsonLdDescription,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: d.pubDate.toISOString(),
   author: { '@type': 'Organization', name: 'Refinery' },
   publisher: { '@type': 'Organization', name: 'Refinery', logo: { '@type': 'ImageObject', url: `${SITE}/logo_Refinery_symbol.svg` } },
   mainEntityOfPage: `${SITE}${path}`,
@@ -142,6 +155,11 @@ const posts = (await getPosts(lang)).slice(0, Math.max(0, 3 - others.length));
             <h1 class="wp-title" set:html={d.title}></h1>
             <p class="wp-sub" set:html={d.sub}></p>
             <div class="wp-meta">
+              {/* 발행일 · 종류 · 분량 — 블로그 글(.post-meta)과 같은 차례다.
+                  문서는 읽기 전에 규모를 알려 준다는 뜻이라, 링크 복사보다 앞에 둔다. */}
+              <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+              <span class="wp-bar" aria-hidden="true"></span><span>{d.kind}</span>
+              <span class="wp-bar" aria-hidden="true"></span><span>{T.min(minutes)}</span>
               {/* 링크 복사 — 공유 대상을 고르게 하지 않고 주소만 복사한다(블로그 글과 같은 방식). */}
               <button type="button" class="wp-copy" data-copied={T.copied} data-label={T.copy}>
                 <i class="ph ph-link" aria-hidden="true"></i><span>{T.copy}</span>

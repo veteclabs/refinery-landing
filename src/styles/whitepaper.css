@@ -257,6 +257,9 @@
 .wp-sub { margin-top: 20px; font-size: 18px; font-weight: 500; line-height: 1.7; color: var(--text-muted); }
 /* 날짜 줄 자리. 백서에는 아직 날짜가 없어 링크 복사만 오른쪽 끝에 놓인다. */
 .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+
+/* 메타 줄의 구분 막대 — 블로그 글(.post-bar)과 같은 값이다. */
+.wp-bar { width: 1px; height: 11px; background: currentColor; opacity: .35; display: inline-block; flex: none; }
 @media (max-width: 900px) { .wp-sub { font-size: 16px; } }
 
 /* ───────── 목차 — 오른쪽 여백. 블로그 글(.post-toc)과 같은 자리·같은 모양 ─────────
