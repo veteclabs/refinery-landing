@@ -1,5 +1,5 @@
 ---
-title: "Scattered data into one body of knowledge"
+title: "Scattered data into<br>one body of knowledge"
 headline: "Industrial data integration: scattered data into one body of knowledge"
 seoTitle: "Paper ⁠· Industrial data integration: scattered data into one body of knowledge | Refinery"
 description: "Industrial data is not scarce. It is scattered. A whitepaper on integrating beyond connecting pipes, giving data meaning through an ontology, and on the two paths of layering onto what you have or building new."

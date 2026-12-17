@@ -1,5 +1,5 @@
 ---
-title: "AI that helps you decide, with the evidence shown"
+title: "AI that helps you decide,<br>with the evidence shown"
 headline: "Industrial AI agents: AI that helps you decide, with the evidence shown"
 seoTitle: "Paper ⁠· Industrial AI agents: AI that helps you decide, with the evidence shown | Refinery"
 description: "Numbers on a dashboard cannot make the judgment for you. A whitepaper on how an industrial AI agent reasons over an ontology, shows the sources behind its answers, and suggests the next action."
