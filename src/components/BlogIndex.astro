@@ -49,8 +49,6 @@ const t = ko
       latest: '최신',
       slotNew: '최신 소식',
       all: '전체',
-      search: '글 검색',
-      result: (q: string) => `‘${q}’ 검색 결과`,
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
       reset: '전체 글 보기',
       rss: '/rss.xml',
@@ -66,8 +64,6 @@ const t = ko
       latest: 'Latest',
       slotNew: 'Latest',
       all: 'All',
-      search: 'Search posts',
-      result: (q: string) => `Results for “${q}”`,
       empty: 'No posts match. Try a different word.',
       reset: 'Show all posts',
       rss: '/en/rss.xml',
@@ -99,7 +95,6 @@ const labels = JSON.stringify({
     ...Object.fromEntries(groups.map((g) => [g.slug, g.name])),
     ...(resources.length > 0 ? { [resSlug]: t.resources } : {}),
   },
-  result: t.result('{q}'),
 });
 ---
 <BaseLayout title={t.title} description={t.description} canonical={t.canonical}>
@@ -119,14 +114,8 @@ const labels = JSON.stringify({
            걸러 보여 준다(labels.cats). 눌러서 고르는 자리만 없앴다. */}
     <div class="bi-bar">
       <div class="ind-container bi-bar-inner">
-        {/* 검색 · RSS 는 한 덩어리로 묶어 오른쪽 끝에 붙인다. */}
+        {/* 줄의 오른쪽 끝. 검색칸은 두지 않는다 — RSS 하나뿐이다. */}
         <div class="bi-bar-right">
-          <label class="bi-search">
-            <span class="bi-sr">{t.search}</span>
-            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" placeholder={t.search} autocomplete="off" id="bi-q" />
-            <kbd class="bi-kbd" aria-hidden="true">/</kbd>
-          </label>
           <a class="bi-rss" href={t.rss}><i class="ph ph-rss" aria-hidden="true"></i>{t.rssLabel}</a>
         </div>
       </div>
@@ -179,30 +168,29 @@ const labels = JSON.stringify({
 <script>
   const root = document.getElementById('blog-index');
   if (root) {
-    const labels = JSON.parse(root.dataset.labels || '{}') as { cats: Record<string, string>; result: string };
+    const labels = JSON.parse(root.dataset.labels || '{}') as { cats: Record<string, string> };
     const overview = document.getElementById('bi-overview')!;
     const results = document.getElementById('bi-results')!;
     const title = document.getElementById('bi-results-title')!;
     const empty = document.getElementById('bi-empty')!;
-    const input = document.getElementById('bi-q') as HTMLInputElement;
     const cards = Array.from(document.querySelectorAll<HTMLElement>('#bi-results-grid .res-card'));
     let cat = 'all';
 
+    /* 거르는 길은 주소의 #<종류> 하나뿐이다 — 탭도 검색칸도 두지 않는다.
+       그 주소로 들어오면 대표 자리를 감추고 결과 격자를 보여 준다. */
     const render = (updateHash = true) => {
-      const q = input.value.trim().toLowerCase();
-      const filtering = cat !== 'all' || q !== '';
+      const filtering = cat !== 'all';
       overview.hidden = filtering;
       results.hidden = !filtering;
       if (filtering) {
         let shown = 0;
         cards.forEach((card) => {
-          const ok = (cat === 'all' || card.dataset.cat === cat) && (!q || (card.dataset.search || '').includes(q));
+          const ok = card.dataset.cat === cat;
           card.hidden = !ok;
           if (ok) shown++;
         });
-        const head = q ? labels.result.replace('{q}', input.value.trim()) : labels.cats[cat] || '';
         title.innerHTML = '';
-        title.append(head);
+        title.append(labels.cats[cat] || '');
         const count = document.createElement('span');
         count.className = 'bi-count';
         count.textContent = String(shown);
@@ -210,42 +198,25 @@ const labels = JSON.stringify({
         empty.hidden = shown > 0;
       }
       if (updateHash) {
-        const hash = q ? `#q=${encodeURIComponent(input.value.trim())}` : cat !== 'all' ? `#${cat}` : '';
-        history.replaceState(null, '', location.pathname + hash);
+        history.replaceState(null, '', location.pathname + (cat !== 'all' ? `#${cat}` : ''));
       }
     };
 
     const fromHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
-      if (h.startsWith('q=')) { cat = 'all'; input.value = h.slice(2); }
-      else if (h && labels.cats[h]) { cat = h; input.value = ''; }
-      else { cat = 'all'; input.value = ''; }
+      cat = h && labels.cats[h] ? h : 'all';
       render(false);
     };
 
+    /* 결과가 없을 때의 「전체 보기」 링크만 남은 자리다. */
     root.addEventListener('click', (e) => {
       const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-filter]');
       if (!link) return;
       e.preventDefault();
       cat = link.dataset.filter || 'all';
-      input.value = '';
       render();
-      // 검색 줄이 화면 위로 지나가 있을 때만 끌어올린다(맨 위에서 누르면 그대로 둔다).
       const bar = document.querySelector<HTMLElement>('.bi-bar');
       if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
-    });
-    // 검색은 고른 종류 안에서 찾는다.
-    input.addEventListener('input', () => render());
-    // 「/」로 검색 칸에 바로 들어가고, Esc로 검색어를 지운다(입력 중인 칸이 따로 있으면 건드리지 않는다).
-    document.addEventListener('keydown', (e) => {
-      const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
-      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        input.focus();
-      }
-    });
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && input.value) { input.value = ''; render(); }
     });
     window.addEventListener('hashchange', fromHash);
     fromHash();
