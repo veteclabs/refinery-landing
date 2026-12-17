@@ -7,7 +7,7 @@
  * data-cat · data-search는 목록의 종류 탭 · 검색이 읽는 값이다(BlogIndex.astro의 스크립트).
  */
 import BlogThumb from './BlogThumb.astro';
-import { categorySlug, formatPostDate, postHref, splitAt, type Post } from '../utils/blog';
+import { categorySlug, formatPostDate, postHref, type Post } from '../utils/blog';
 
 interface Props {
   post: Post;
@@ -24,14 +24,17 @@ const {
   eyebrow,
 } = Astro.props;
 const d = post.data;
-const [head, tail] = splitAt(d.description, d.cardBreakAfter);
 const search = [d.title, d.description, d.category ?? '', ...d.tags].join(' ').toLowerCase();
 ---
 <a class="ind-card res-card is-link" href={postHref(post)} data-cat={categorySlug(d.category)} data-search={search}>
   <BlogThumb post={post} sizes={sizes} eager={eager} />
   {eyebrow && <p class="res-card-eyebrow">{eyebrow}</p>}
   <h3>{d.title}</h3>
-  <p>{head}{tail && <><br />{' '}{tail}</>}</p>
+  {/* 소제목은 미리 나누지 않는다 — 칸 폭에 맡겨 자연스럽게 감긴다.
+      예전에는 cardBreakAfter 자리에 <br> 를 넣었는데, 카드 폭이 자리마다
+      다르니(목록 격자 · 대표 자리 · 글 끝 「다른 글」) 한 자리에서 맞춘 줄이
+      다른 자리에서는 어긋났다. 프런트매터의 cardBreakAfter 는 남겨 둔다. */}
+  <p>{d.description}</p>
   <div class="blog-meta">
     <time datetime={d.pubDate.toISOString()}>{formatPostDate(d.pubDate, d.lang)}</time>
     {d.category && (
