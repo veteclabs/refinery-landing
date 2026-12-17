@@ -52,17 +52,16 @@
    바깥 180px = 섹션(.ind-section)이 제 윗변에서 내용까지 두는 거리 —
    목차 · 요약 카드가 선에서 180px 아래, 곧 솔루션의 첫 섹션과 같은 자리에서 선다. */
 .wp-header { padding: 180px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 180px; }
-/* 머리말 — 왼쪽 칸에 표지 상자, 오른쪽 칸에 글 넉 줄(눈썹 · 대제목 · 부제 · 날짜).
-   왼쪽 칸 폭은 본문 기둥의 왼쪽 여백과 같은 25% + 7px 이라, 대제목이 본문과
-   같은 세로선에서 시작하고 표지 상자는 그 왼쪽 띠에 들어앉는다.
-   ⚠️ 칸 사이 간격은 0 이다 — 간격을 주면 글이 그만큼 밀려 선이 어긋난다.
-   ⚠️ 25% + 7px 은 기둥 폭 식((100% - 28)/2, 목록의 카드 한 장)에서 나온 값이다.
-      기둥 폭을 바꾸면 여기도 같이 고친다. */
+/* 머리말 — 왼쪽 칸에 글 넉 줄(눈썹 · 대제목 · 부제 · 날짜), 오른쪽 칸에 표지 상자.
+   글은 칸의 왼쪽 선(헤더 로고와 같은 선)에서 시작하고, 상자는 오른쪽 끝에 붙는다.
+   오른쪽 칸 폭은 본문 기둥의 한쪽 여백과 같은 25% + 7px 이다.
+   ⚠️ 칸 사이 간격은 0 이다 — 상자가 제 칸 안에서 오른쪽 끝에 붙으므로
+      간격은 상자 폭(min(300px, 100% - 64px))이 알아서 남긴다. */
 .wp-header-row {
-  display: grid; grid-template-columns: calc(25% + 7px) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) calc(25% + 7px);
   column-gap: 0; row-gap: 0; align-items: start;
 }
-.wp-header-main { grid-column: 2; min-width: 0; }
+.wp-header-main { grid-column: 1; min-width: 0; }
 @media (max-width: 1100px) {
   /* 좁은 폭에서는 상자를 걷고 한 줄로 쌓는다. */
   .wp-header-row { display: block; }
@@ -124,16 +123,16 @@
    거기서 64px 띄워 75% + 57px 에서 시작한다(32px 일 때는 본문에 붙어 보였다).
    폭은 남는 자리(100% - (75% + 57px) = 25% - 57px)를 넘지 않는다. */
 .wp-toc-col { display: none; }
-/* 표지 상자 — 히어로 왼쪽 위. 머리말 격자의 첫 칸에 들어앉아 글 넉 줄의
-   맨 윗줄(눈썹)과 같은 높이에서 시작한다.
-   폭은 왼쪽 칸 안에서 글과 64px 을 띄우고 남는 만큼, 상한 300px 이다.
+/* 표지 상자 — 히어로 오른쪽 위. 머리말 격자의 둘째 칸에서 오른쪽 끝에 붙고,
+   글 넉 줄의 맨 윗줄(눈썹)과 같은 높이에서 시작한다.
+   폭은 그 칸 안에서 글과 64px 을 띄우고 남는 만큼, 상한 300px 이다.
    ⚠️ 100% 는 셸이 아니라 '이 칸'(25% + 7px)이다 — 격자 항목의 백분율은 제가
       놓인 칸을 센다. 셸 기준으로 25% - 57px 라 적으면 1800px 에서 39px 로 쪼그라든다. */
 .wp-side { display: none; }
 @media (min-width: 1101px) {
   .wp-side {
-    display: block; grid-column: 1; grid-row: 1;
-    align-self: start; width: min(300px, calc(100% - 64px));
+    display: block; grid-column: 2; grid-row: 1;
+    align-self: start; justify-self: end; width: min(300px, calc(100% - 64px));
   }
   /* 바깥 상자는 테두리도 둥근 모서리도 두지 않는다(밑색만 있는 네모).
      안의 값들을 상자 폭 비율로 쓰기 위해 컨테이너로 잡는다. */
