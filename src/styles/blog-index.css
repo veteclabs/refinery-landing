@@ -9,10 +9,7 @@
       .res-page)까지 함께 사라지므로, 이 페이지(id)에서만 끈다. */
 #blog-index { background-image: none; }
 
-/* ── 검색 ── 히어로 바로 아래 한 줄. 종류 탭은 두지 않는다. */
-.bi-bar { margin-top: 56px; scroll-margin-top: 70px; } /* 70px = 고정 내비 */
 /* 검색 · RSS 한 덩어리만 남아 오른쪽 끝에 붙는다(전에는 왼쪽에 탭이 있었다). */
-.bi-bar-inner { display: flex; align-items: center; justify-content: flex-end; gap: 24px; }
 
 /* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
@@ -149,31 +146,16 @@
 .bi-empty a { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--accent-ink); }
 
 @media (max-width: 900px) {
-  .bi-bar { margin-top: 0; }
-  /* 좁은 화면에서는 검색을 한 줄로 펼친다. */
-  .bi-bar-inner { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
-  /* ⚠️ column-reverse 라 마지막 자식인 구분선 ::after 가 맨 위로 올라간다.
-     order 를 내려 다시 검색 줄 아래에 세운다. */
-  .blog-list.res-page .bi-bar-inner::after { order: -1; }
   .bi-cat { padding-top: 72px; }
   .bi-overview > .bi-cat:first-child { padding-top: 40px; }
   .bi-overview, .bi-results { padding-bottom: 72px; }
 }
-/* 대제목 아래로 검색 줄 · 구분선 차례다. 선은 검색 줄 '아래'에 긋는다 —
-   전에는 대제목과 검색 줄 사이였다.
-   ⚠️ 선은 섹션에도 h1 에도 걸지 않고 검색 줄 칸(.bi-bar > .ind-container)의
-      글 상자 안에 블록 ::after 로 놓는다. 섹션에 걸면 화면 끝까지, 칸에
-      border 를 두면 좌우 안여백 48px 만큼 글보다 넓게 뻗는다. */
-.blog-list.res-page .ind-hero h1 { padding-bottom: 0; border-bottom: none; }
-.blog-list.res-page .bi-bar { margin-top: 72px; }
-/* ⚠️ .bi-bar-inner 는 flex 라 ::after 가 블록이 아니라 '항목'이 된다. 폭을
-   100% 로 잡고 줄바꿈을 켜야 한 줄 아래로 내려가 칸의 글 폭만큼 그어진다.
-   (display: block 만 주면 검색칸 옆에 폭 0 으로 서서 보이지 않는다.) */
-/* row-gap 0 — 줄 사이 간격(gap 24px)이 선까지 밀어 내린다. 선과의 거리는
-   아래 margin-top 하나만 쥐게 한다. */
-.blog-list.res-page .bi-bar-inner { flex-wrap: wrap; row-gap: 0; }
-.blog-list.res-page .bi-bar-inner::after {
-  content: ''; flex: 0 0 100%; height: 1px; margin-top: 20px; background: var(--border);
+/* 대제목 아래 가로 구분선 — 대제목과 대표 카드를 가른다.
+   ⚠️ 선은 섹션(.ind-hero)이 아니라 h1 에 건다. 섹션에 걸면 화면 끝까지,
+      칸(.ind-container)에 걸면 좌우 안여백 48px 만큼 글보다 넓게 뻗는다.
+      h1 은 칸의 글 폭 그대로라 카드의 왼쪽 선과 맞는다. */
+.blog-list.res-page .ind-hero h1 {
+  padding-bottom: 48px; border-bottom: 1px solid var(--border);
 }
 
 /* 좁은 화면 히어로 아래 여백. 자료실 값(72px)을 그대로 두면 소개 문장과 검색 칸 사이가 비어 보인다. */
@@ -181,9 +163,3 @@
   .blog-list.res-page .ind-hero { padding-bottom: 32px; }
 }
 
-/* 검색 · RSS 묶음 — 줄의 오른쪽 끝. */
-.bi-bar-right { display: flex; align-items: center; gap: 16px; flex: none; }
-/* RSS 구독 — 검색칸 오른쪽 작은 글자 링크. */
-.bi-rss { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 14px; font-weight: 500; color: var(--text-muted); white-space: nowrap; transition: color .15s; }
-.bi-rss:hover { color: var(--accent-ink); }
-.bi-rss i { font-size: 15px; }

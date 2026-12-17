@@ -51,8 +51,6 @@ const t = ko
       all: '전체',
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
       reset: '전체 글 보기',
-      rss: '/rss.xml',
-      rssLabel: 'RSS 구독',
     }
   : {
       title: 'Resources | Refinery',
@@ -66,8 +64,6 @@ const t = ko
       all: 'All',
       empty: 'No posts match. Try a different word.',
       reset: 'Show all posts',
-      rss: '/en/rss.xml',
-      rssLabel: 'Subscribe via RSS',
     };
 
 const posts = await getPosts(lang);
@@ -109,17 +105,10 @@ const labels = JSON.stringify({
       </div>
     </section>
 
-    {/* 검색 · RSS. 종류 탭은 두지 않는다 — 고르는 길은 카드와 검색뿐이다.
+    {/* 대제목과 대표 카드 사이에는 줄이 없다 — 종류 탭 · 검색칸 · RSS 를 차례로
+        걷었다. 구분선은 대제목(h1)의 아랫선이 쥔다.
         ⚠️ 거르는 스크립트는 그대로다. 주소의 #<종류> 로 들어오면 여전히 그 종류만
            걸러 보여 준다(labels.cats). 눌러서 고르는 자리만 없앴다. */}
-    <div class="bi-bar">
-      <div class="ind-container bi-bar-inner">
-        {/* 줄의 오른쪽 끝. 검색칸은 두지 않는다 — RSS 하나뿐이다. */}
-        <div class="bi-bar-right">
-          <a class="bi-rss" href={t.rss}><i class="ph ph-rss" aria-hidden="true"></i>{t.rssLabel}</a>
-        </div>
-      </div>
-    </div>
 
     <div class="bi-overview" id="bi-overview">
       {/* 대표 자리 — 최신 글 한 장이 칸을 다 쓴다. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
@@ -215,8 +204,9 @@ const labels = JSON.stringify({
       e.preventDefault();
       cat = link.dataset.filter || 'all';
       render();
-      const bar = document.querySelector<HTMLElement>('.bi-bar');
-      if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
+      /* 결과 머리가 화면 위로 지나가 있을 때만 끌어올린다. */
+      const head = document.getElementById('bi-results');
+      if (head && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start' });
     });
     window.addEventListener('hashchange', fromHash);
     fromHash();
