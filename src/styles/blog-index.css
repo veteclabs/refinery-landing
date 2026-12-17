@@ -33,10 +33,13 @@
 .blog-list .bi-feature-grid .res-card > * { grid-column: 1; }
 .blog-list .bi-feature-grid .res-card .res-thumb { grid-row: 1 / -1; margin-bottom: 0; }
 .blog-list .bi-feature-grid .res-card p { display: none; }
-/* 먹색 막 — 표지 아래쪽에서 위로 사라진다. 표지 글(.res-cover, z 2)보다 위다. */
+/* 먹색 막 — 표지 아래쪽에서 위로 사라진다. 표지 글(.res-cover, z 2)보다 위다.
+   ⚠️ 아래 두 모서리는 표지와 같은 둥글기(--radius)다. inherit 로 두면 카드
+      (.res-card)의 0 을 물려받아 막만 직각으로 떨어져 표지 밖으로 비어져 나온다. */
 .blog-list .bi-feature-grid .res-card::after {
   content: ''; grid-column: 1; grid-row: 1 / -1; align-self: end; z-index: 3;
-  height: 62%; border-radius: inherit; pointer-events: none;
+  height: 62%; pointer-events: none;
+  border-radius: 0 0 var(--radius) var(--radius);
   background: linear-gradient(to top,
     rgba(12, 16, 22, .88) 0%, rgba(12, 16, 22, .74) 28%,
     rgba(12, 16, 22, .42) 58%, rgba(12, 16, 22, 0) 100%);
@@ -83,6 +86,10 @@
 }
 #blog-index .res-card.is-link:hover .res-thumb img,
 #blog-index .res-card.is-link:hover .res-thumb .thumb-mark { transform: scale(1.06); }
+/* ⚠️ 대표 카드는 뺀다. 거기는 호버 때 먹색 막과 글이 올라오는데, 그림까지
+   함께 움직이면 한 번에 두 가지가 일어나 어수선하다. */
+#blog-index .bi-feature-grid .res-card.is-link:hover .res-thumb img,
+#blog-index .bi-feature-grid .res-card.is-link:hover .res-thumb .thumb-mark { transform: none; }
 /* 움직임을 줄여 달라고 한 사용자에게는 걸지 않는다. */
 @media (prefers-reduced-motion: reduce) {
   #blog-index .res-thumb img,
