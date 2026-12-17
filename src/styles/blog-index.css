@@ -156,7 +156,7 @@
       border 를 두면 좌우 안여백 48px 만큼 글보다 넓게 뻗는다. */
 .blog-list.res-page .ind-hero h1 { padding-bottom: 0; border-bottom: none; }
 .blog-list.res-page .ind-hero > .ind-container::after {
-  content: ''; display: block; height: 1px; margin-top: 72px; background: var(--border);
+  content: ''; display: block; height: 1px; margin-top: 60px; background: var(--border);
 }
 
 /* 좁은 화면 히어로 아래 여백. 자료실 값(72px)을 그대로 두면 소개 문장과 검색 칸 사이가 비어 보인다. */
