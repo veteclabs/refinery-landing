@@ -8,10 +8,14 @@
    공통 .ind-container는 1120/24라 헤더(1280/48)보다 안쪽에서 시작했다.
    .wp-page 스코프라 .ind-container를 쓰는 다른 페이지에는 영향이 없다. */
 .wp-page .ind-container { max-width: 1600px; padding: 0 48px; }
-/* 고정 내비 아래 자리를 비운다 — 블로그 글(.blog-main 의 padding-top: var(--header-h))과
-   같은 값이다. 아래 .wp-header 의 안여백 110px 이 여기에 얹혀, 빵부스러기가
-   블로그 글의 표지와 같은 높이(70 + 110 = 180px)에서 시작한다. */
-.wp-page { padding-top: var(--header-h, 70px); }
+/* 고정 내비 아래 자리를 따로 비우지 않는다 — 솔루션 히어로(.ind-hero-bg)와 같다.
+   거기는 padding: 180px 0 0 하나로 내비 자리(70px)와 그 아래 숨(110px)을 함께
+   맡는다. 여기도 .wp-header 의 안여백 180px 이 그 둘을 다 맡아, 눈썹이
+   솔루션과 같은 180px 에서 시작한다.
+   ⚠️ 전에는 여기 padding-top: var(--header-h) 가 있어 180 위에 70 이 더 얹혔다 —
+      같은 180px 을 주고도 솔루션보다 70px 아래에서 시작했다.
+   ⚠️ .wp-header 는 margin 이 아니라 padding 으로 그 자리를 잡는다. margin 으로
+      두면 조상을 뚫고 올라가(마진 상쇄) body 가 통째로 내려간다. */
 /* 아래 여백 110px = 글 위 여백과 같다 — 글이 위아래 같은 간격 안에 놓인다. */
 .wp-page > .ind-container { padding-bottom: 110px; }
 @media (max-width: 900px) {
@@ -38,7 +42,8 @@
 /* ───────── 머리글 — 표지 아래. 블로그 글(.post-header)과 같은 차례·여백 ───────── */
 /* 머리말 — 솔루션 페이지의 히어로(.ind-hero)와 같은 틀이다.
    칸 전체 폭을 쓰고, 왼쪽에 눈썹 · 대제목 · 메타 · 오른쪽 칸에 부제를 둔다.
-   위 안여백 180px 도 .ind-hero 와 같은 값이다(자료만 110px 이던 것을 맞춘다).
+   위 안여백 180px 은 .ind-hero-bg 와 같은 값이고, 고정 내비 자리(70px)까지
+   이 한 값이 맡는다 — .wp-page 쪽에 따로 비워 두지 않는다.
    ⚠️ padding 이다. margin 으로 주면 조상을 뚫고 올라가 body 가 통째로 내려간다. */
 .wp-header { padding: 180px 0 80px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
 /* 두 단. 솔루션 히어로가 대제목과 리드를 좌우로 나누는 것과 같다.
