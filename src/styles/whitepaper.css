@@ -45,12 +45,13 @@
    위 안여백 180px 은 .ind-hero-bg 와 같은 값이고, 고정 내비 자리(70px)까지
    이 한 값이 맡는다 — .wp-page 쪽에 따로 비워 두지 않는다.
    ⚠️ padding 이다. margin 으로 주면 조상을 뚫고 올라가 body 가 통째로 내려간다. */
-/* 안여백 아래 28px — 날짜 줄이 구분선 바로 위에 붙는다. 날짜 줄 위도 28px 이라
-   그 줄이 선에 매인 한 덩어리로 읽힌다(솔루션 히어로의 아래 숨 96px 을 쓰지 않는다 —
-   거기는 선이 없고 사진이 그 자리를 메운다).
+/* 안여백 아래 14px — 날짜 줄을 구분선에 바짝 붙인다. 위 28px 의 절반이라
+   그 줄이 어느 쪽 것인지(아래 선) 간격만으로 읽힌다.
+   (솔루션 히어로의 아래 숨 96px 을 쓰지 않는다 — 거기는 선이 없고 사진이
+   그 자리를 메운다.)
    바깥 180px = 섹션(.ind-section)이 제 윗변에서 내용까지 두는 거리 —
    목차 · 요약 카드가 선에서 180px 아래, 곧 솔루션의 첫 섹션과 같은 자리에서 선다. */
-.wp-header { padding: 180px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 180px; }
+.wp-header { padding: 180px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 180px; }
 /* 세 줄 격자 — 솔루션 히어로(.ind-hero-bg .ind-hero-row)와 같은 짜임이다.
      1줄  눈썹    두 칸에 걸친다
      2줄  대제목  두 칸에 걸친다
