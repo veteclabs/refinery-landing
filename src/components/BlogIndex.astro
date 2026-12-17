@@ -42,6 +42,8 @@ const t = ko
       eyebrow: '리소스',
       h1: '현장의 판단을 바꾼 자료들',
       latest: '최신',
+      slotNew: '최신 소식',
+      slotPick: '추천',
     }
   : {
       title: 'Resources | Refinery',
@@ -50,6 +52,8 @@ const t = ko
       eyebrow: 'Resources',
       h1: 'Reading that changed how the field decides',
       latest: 'Latest',
+      slotNew: 'Latest',
+      slotPick: 'Editor’s pick',
     };
 
 const posts = await getPosts(lang);
@@ -81,16 +85,16 @@ const [featuredRes, ...restRes] = RESOURCES[lang];
       <section class="bi-featured" aria-label={t.latest}>
         <div class="ind-container">
           <div class="ind-grid bi-feature-grid">
-            {/* 두 자리에 이름은 붙이지 않는다 — 카드 크기가 이미 여기가 대표 자리임을
-                말한다. 머리글 두 줄은 걷었다. */}
+            {/* 두 자리의 이름은 카드 안으로 들어간다 — 평소에는 보이지 않고,
+                마우스를 올렸을 때 막 위로 대제목 · 날짜와 함께 떠오른다. */}
             {featured && (
               <div class="bi-slot">
-                <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
+                <BlogCard post={featured} eager eyebrow={t.slotNew} sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
               </div>
             )}
             {featuredRes && (
               <div class="bi-slot">
-                <ResourceCard item={featuredRes} lang={lang} eager />
+                <ResourceCard item={featuredRes} lang={lang} eager eyebrow={t.slotPick} />
               </div>
             )}
           </div>
