@@ -43,6 +43,7 @@ const t = ko
       h1: '현장의 판단을 바꾼 자료들',
       latest: '최신',
       slotNew: '최신 소식',
+      slotPick: '추천',
     }
   : {
       title: 'Resources | Refinery',
@@ -52,14 +53,15 @@ const t = ko
       h1: 'Reading that changed how the field decides',
       latest: 'Latest',
       slotNew: 'Latest',
+      slotPick: 'Editor’s pick',
     };
 
 const posts = await getPosts(lang);
 /* 대표 자리 — 가장 최신 글 한 편. 아래 격자에서는 그 한 편을 뺀다(같은 것이
    한 화면에 두 번 나오지 않게). */
 const [featured, ...rest] = posts;
-/* 자료는 대표 자리에 올리지 않는다 — 아래 격자가 자료 전부를 글과 함께 흘린다. */
-const resources = RESOURCES[lang];
+/* 자료 한 편은 대표 자리의 오른쪽 칸에 올린다 — 나머지는 아래 격자로 간다. */
+const [featuredRes, ...restRes] = RESOURCES[lang];
 ---
 <BaseLayout title={t.title} description={t.description} canonical={t.canonical}>
   <Nav />
@@ -77,14 +79,27 @@ const resources = RESOURCES[lang];
         구분선은 히어로 칸의 아랫선이 쥔다. 거르는 장치는 이제 없다. */}
 
 
-    {/* 대표 자리 — 최신 글 한 장이 칸을 다 쓴다. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
-        카드 컴포넌트는 아래 격자와 같지만 여기서만 가로로 눕는다(글 왼쪽 · 표지 오른쪽) —
-        크기만 키우면 아래 카드와 역할이 갈리지 않아 이름표에 기대게 된다.
-        ⚠️ 탭 바깥이다. 탭을 눌러도 이 한 장은 그대로 있고 아래 격자만 바뀐다. */}
-    {featured && (
+    {/* 대표 자리 — 최신 글 · 자료 한 장씩 나란히. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
+        카드는 아래 격자와 같은 컴포넌트다 — 크기만 두 배 가까이 크다. */}
+    {(featured || featuredRes) && (
       <section class="bi-featured" aria-label={t.latest}>
         <div class="ind-container">
-          <BlogCard post={featured} eager eyebrow={t.slotNew} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1279px) 50vw, 830px" />
+          <div class="ind-grid bi-feature-grid">
+            {/* 두 자리에 각각 이름을 붙인다 — 왼쪽은 새로 올라온 것, 오른쪽은 골라 둔 것.
+                이름이 없으면 왜 이 둘만 크게 떠 있는지 읽히지 않는다. */}
+            {featured && (
+              <div class="bi-slot">
+                <h2 class="bi-slot-label">{t.slotNew}</h2>
+                <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
+              </div>
+            )}
+            {featuredRes && (
+              <div class="bi-slot">
+                <h2 class="bi-slot-label">{t.slotPick}</h2>
+                <ResourceCard item={featuredRes} lang={lang} eager />
+              </div>
+            )}
+          </div>
         </div>
       </section>
     )}
@@ -94,7 +109,7 @@ const resources = RESOURCES[lang];
     <section class="bi-cat">
       <div class="ind-container">
         <div class="ind-grid ind-grid-3">
-          {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
+          {restRes.map((item) => <ResourceCard item={item} lang={lang} />)}
           {rest.map((post) => <BlogCard post={post} />)}
         </div>
       </div>

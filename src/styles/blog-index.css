@@ -11,123 +11,25 @@
 
 /* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
-/* 대표 카드는 위아래 구분선에 바짝 붙인다 — 위 16px · 아래 16px.
-   섹션 사이를 넓게 쓰는 다른 자리(95px)와 일부러 다르다. */
-.bi-featured { padding-top: 16px; }
-/* 대표 자리와 아래 격자 사이 구분선. 칸(.ind-container)의 글 상자 안에 블록으로
-   놓는다 — 섹션에 걸면 화면 끝까지, 칸에 border 를 두면 좌우 안여백만큼
-   글보다 넓게 뻗는다. 아래 격자의 윗여백(.bi-cat)과 같은 값으로 띄운다. */
-.bi-featured > .ind-container::after {
-  content: ''; display: block; height: 1px; margin-top: 16px; background: var(--border);
-}
-/* 대표 카드 안의 눈썹 — 대제목 바로 위에 선다. 카드 밖에 따로 서던 머리글
-   (.bi-slot-label)을 카드 안으로 들였다. 면을 채운 색 라벨이다.
-   ⚠️ 면은 브랜드 잉크(#3F76AE) · 글자는 흰색이다. 흰 글자가 4.76:1 로 AA 를
-      넘는 조합은 지금 팔레트에서 이것뿐이다 — 브랜드 50 면에 #3F76AE 글자는
-      4.30, 브랜드 100 면에는 3.83, --accent(#76A6D7) 면에 흰 글자는 2.56 이다.
-   ⚠️ 고른 탭의 알약(브랜드 50 면 · 잉크 글자)과 일부러 반대로 둔다. 둘이
-      같은 모양이면 「고른 것」과 「최신」이 같은 말로 읽힌다.
-   #3F76AE 는 자료 절 머리의 번호 배지가 쓰는 값과 같다. */
-.blog-list .res-card-eyebrow {
-  display: inline-block; margin-bottom: 14px;
-  padding: 4px 11px; border-radius: 999px;
-  background: #3F76AE; color: #fff;
-  font-size: 13px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4;
+.bi-featured { padding-top: 56px; }
+/* 대표 자리 두 칸. 각 칸이 머리글 한 줄 + 카드다 — 칸 자체가 세로 flex 라
+   카드가 남은 높이를 채우고 두 칸의 바닥선이 맞는다. */
+.bi-slot { display: flex; flex-direction: column; min-width: 0; }
+.bi-slot > :last-child { flex: 1; }
+.bi-slot-label {
+  margin: 0 0 16px; font-size: 15px; font-weight: 600; letter-spacing: -0.2px;
+  color: var(--text-muted);
 }
 
-/* 대표 카드는 가로로 눕는다 — 글 왼쪽 · 표지 오른쪽. 아래 격자 카드는 세로라
-   이 한 장만 모양이 다르고, 그래서 이름표 없이도 다른 자리로 읽힌다.
-   글이 칸의 왼쪽 선(대제목 · 구분선과 같은 선)에서 시작하고 표지가 오른쪽
-   끝에 붙는다 — 아래 격자가 오른쪽으로 몰려 있어 좌우가 서로 엇갈린다.
-   ⚠️ 카드 안쪽 차례는 BlogCard 가 쥔다 — 표지 · 눈썹 · h3 · p · .blog-meta
-      다섯이다. 마크업에서 표지가 먼저라, 자리는 grid-column 으로 바꾼다. */
-.blog-list .bi-featured .res-card {
-  display: grid;
-  /* 칸을 아래 격자와 같은 셈으로 나눈다 — 3열 · 틈 28px. 글이 한 칸, 표지가
-     두 칸이다. 크기 비율은 아래 카드에서 가져오고 자리만 좌우로 둔다.
-     ⚠️ 틈은 28px 이다. .ind-grid 의 바탕값은 18px 인데 블로그 목록 쪽에서
-        28px 으로 덮어쓴다 — 18 로 셈하면 아래 카드와 어긋난다.
-     1800px 글 483 · 표지 993 · 1440px 424 / 876 · 1100px 311 / 650px.
-     ⚠️ 표지의 16/10 비율이 높이를 따라 정한다(993 -> 621px). 글 묶음은 그보다
-        낮아 격자 높이는 표지가 쥐고, 글의 아랫변이 표지 아랫변에 맞는다. */
-  grid-template-columns: calc((100% - 56px) / 3) calc((100% - 56px) / 3 * 2 + 28px);
-  column-gap: 28px;
-  /* ⚠️ 맨 위 1fr 한 줄이 남는 높이를 먹는다. 글 넉 줄만 두면 표지(1 / -1)가
-     제 높이를 그 넉 줄에 나눠 주어 눈썹 · 제목 · 요약 · 날짜가 카드 높이만큼
-     벌어진다. align-content 로는 막지 못한다 — 걸친 항목의 높이는 늘 줄로 간다.
-     아래에는 1fr 을 두지 않는다 — 날짜 줄의 아랫변이 표지 아랫변에 맞아야 한다. */
-  grid-template-rows: 1fr auto auto auto auto;
-}
-/* ⚠️ 표지의 아래 여백(res-card.css 의 margin: 0 0 18px)을 0 으로 돌린다.
-   세로 카드에서는 표지와 그 아래 제목 사이를 벌리는 값인데, 가로로 누운 이 한
-   장에서는 표지가 격자의 높이를 정한다 — 18px 이 남아 글의 아랫변이 표지
-   아랫변보다 그만큼 내려갔다.
-   ⚠️ aspect-ratio(16/10)는 건드리지 않는다. 표지 안은 전부 절대배치라 제 높이가
-      0 이고, 비율을 끄면 칸이 글 높이(178px)까지 납작해진다. */
-.blog-list .bi-featured .res-card .res-thumb { grid-column: 2; grid-row: 1 / -1; }
-/* ⚠️ 900px 아래에는 걸지 않는다. 거기서는 카드가 세로로 쌓여 이 18px 이 표지와
-   제목 사이를 벌리는 제 일을 한다 — 0 으로 두면 제목이 표지에 붙는다. */
-@media (min-width: 901px) {
-  .blog-list .bi-featured .res-card .res-thumb { margin-bottom: 0; }
-}
-.blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 1; }
-/* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
-/* inline-block 이라 격자 칸에서 글자 폭만 차지한다 — 왼쪽에 붙인다. */
-.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 2; justify-self: start; }
-.blog-list .bi-featured .res-card h3 { grid-row: 3; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
-.blog-list .bi-featured .res-card p { grid-row: 4; font-size: 17px; }
-/* 날짜 줄은 격자 카드와 같은 16px 이다 — 대표 카드가 제일 큰데 날짜만 13px 으로
-   남으면 페이지에서 가장 작은 글이 되어 차례가 거꾸로 선다. */
-.blog-list .bi-featured .res-card .blog-meta { grid-row: 5; font-size: 16px; }
-.blog-list .bi-featured .res-card .blog-meta-bar { height: 13px; }
+.bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 28px; grid-auto-rows: 1fr; }
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */
+/* 카드 아래 글도 한 단 키운다 — 칸이 넓어진 만큼 격자 카드와 같은 크기면 작아 보인다. */
+.blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 1.9vw, 26px); }
+.blog-list .bi-feature-grid .res-card p { font-size: 16px; }
 @media (max-width: 900px) {
-  /* 좁은 화면에서는 아래 격자 카드와 같은 세로로 돌아간다. */
-  .blog-list .bi-featured .res-card { display: block; }
-}
-
-/* 카드 아래 대제목 · 날짜 줄은 이 페이지에서만 키운다. 소제목을 감춰 글이
-   두 줄뿐이라, 바탕값(20 / 13px)으로는 표지에 비해 가늘게 떠 있었다.
-   ⚠️ res-card.css · blog-card.css 의 바탕값은 그대로다(20 / 13px) —
-      글 끝 「다른 글」 · 산업 페이지까지 함께 커지지 않게 여기서만 덮어쓴다.
-   ⚠️ 대표 카드(.bi-featured)는 건드리지 않는다 — .bi-cat 안의 격자만 잡는다.
-   굵기는 한 단 내린다(600 -> 550) — 크기를 키운 만큼 굵기까지 그대로면
-   표지 대제목과 무게가 비슷해져 카드 안에서 둘이 다툰다. */
-.blog-list .bi-cat .res-card h3 { font-size: clamp(18px, 2.05vw, 24px); font-weight: 550; }
-/* 대제목 바로 아래에 붙인다 — 소제목이 없어 둘이 한 덩어리로 읽혀야 한다.
-   ⚠️ h3 의 행간(1.65)이 글자 아래로 빈칸을 남기므로, 눈에 보이는 사이는
-      이 값보다 넓다. 바탕값 10px 에서 4px 으로 내렸다. */
-.blog-list .bi-cat .blog-meta { font-size: 16px; margin-top: 4px; }
-.blog-list .bi-cat .blog-meta-bar { height: 13px; }
-
-/* 아래 격자 카드는 대제목 · 날짜 | 종류만 보인다 — 소제목은 감춘다.
-   대표 카드(.bi-featured)에는 그대로 둔다. 거기 한 장만 글을 길게 보인다.
-   ⚠️ 마크업에서 빼지 않고 감춘다 — BlogCard · ResourceCard 는 글 끝 「다른 글」 ·
-      산업 페이지도 함께 쓴다. 되살릴 때 이 한 줄만 지우면 된다. */
-.blog-list .bi-cat .res-card > p { display: none; }
-
-/* 마우스를 올리면 카드는 제자리에 있고 표지 안의 그림만 커진다 — 사진 ·
-   자료 그래픽 · 가이드 아이콘 · 가운데 로고. 표지 칸에 overflow: hidden 이
-   있어 커진 만큼 테두리 안에서 잘린다.
-   ⚠️ blog-card.css 가 이 목록의 표지 확대를 꺼 두었다(transform: none).
-      여기서 다시 켠다 — id 하나(#blog-index)면 저쪽(클래스 6개)을 이긴다.
-   ⚠️ 배율은 자료실(1.10)보다 낮은 1.06 이다. 자료 표지의 그래픽에는 작은
-      이름표(Asset · Work History …)가 있어 크게 당기면 금세 잘려 나간다.
-   ⚠️ .thumb-mark 는 인라인 SVG 라 img 선택자에 걸리지 않아 따로 적는다.
-      자리를 translate 로 잡고 있어 transform 과 겹치지 않는다.
-   움직임은 res-card.css 의 표지 확대와 같은 .4s cubic-bezier(.22, 1, .36, 1)다. */
-#blog-index .res-thumb .thumb-mark {
-  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
-}
-#blog-index .res-card.is-link:hover .res-thumb img,
-#blog-index .res-card.is-link:hover .res-thumb .thumb-mark { transform: scale(1.06); }
-/* 움직임을 줄여 달라고 한 사용자에게는 걸지 않는다. */
-@media (prefers-reduced-motion: reduce) {
-  #blog-index .res-thumb img,
-  #blog-index .res-thumb .thumb-mark { transition: none; }
-  #blog-index .res-card.is-link:hover .res-thumb img,
-  #blog-index .res-card.is-link:hover .res-thumb .thumb-mark { transform: none; }
+  .bi-featured { padding-top: 40px; }
+  .bi-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
 
 /* ── 섹션 ── 탭 한 줄 + 격자. 아래 CTA 와는 선 하나로 갈린다. */
