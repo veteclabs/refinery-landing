@@ -90,6 +90,19 @@
   .bi-overview > .bi-cat:first-child { padding-top: 40px; }
   .bi-overview, .bi-results { padding-bottom: 72px; }
 }
+/* 대제목 아래 가로 구분선 — 히어로와 탭 줄을 가른다.
+   ⚠️ 선은 섹션(.ind-hero)이 아니라 h1 에 건다. 섹션에 걸면 화면 끝까지,
+      칸(.ind-container)에 걸면 좌우 안여백 48px 만큼 글보다 넓게 뻗는다.
+      h1 은 칸의 글 폭 그대로라 카드 · 탭의 왼쪽 선과 맞는다. */
+.blog-list.res-page .ind-hero h1 {
+  /* 자료 상세(.wp-header-foot)와 같은 자리다 — 대제목 아랫변에서 80px 에 선,
+     선에서 48px 뒤에 다음 줄. 두 페이지의 눈썹 윗변(180px)과 대제목 아랫변
+     (313/314px)이 이미 같아, 이 두 값만 맞추면 선도 같은 높이에 선다. */
+  padding-bottom: 80px; border-bottom: 1px solid var(--border);
+}
+/* 선에서 탭 줄까지 48px — .wp-header-foot 의 padding-top 과 같은 값이다. */
+.blog-list.res-page .bi-bar { margin-top: 48px; }
+
 /* 좁은 화면 히어로 아래 여백. 자료실 값(72px)을 그대로 두면 소개 문장과 검색 칸 사이가 비어 보인다. */
 @media (max-width: 900px) {
   .blog-list.res-page .ind-hero { padding-bottom: 32px; }
