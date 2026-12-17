@@ -81,10 +81,14 @@
 /* 부제 폭 620px 은 .ind-hero-bg .ind-hero-row .ind-lede 와 같은 값이다. */
 .wp-header-row .wp-sub { margin-top: 20px; max-width: 620px; }
 /* 날짜 줄 — 상자의 아래 띠다. 두 칸에 걸쳐 윗선 하나로 갈린다.
-   좌우 안여백은 글 칸과 같은 48px 이라 날짜가 대제목과 같은 선에서 시작한다. */
+   왼쪽 안여백은 25% + 7px 이라 날짜가 대제목과 같은 세로선에서 시작한다
+   (띠가 두 칸에 걸치므로 백분율은 상자 전체 폭을 센다 — 글 칸의 48px 과는
+   계산이 다르다). 오른쪽 48px 은 글 칸과 같아 링크 복사가 대제목의 오른쪽
+   끝과 한 선에 선다. */
 .wp-header-row .wp-meta {
   grid-column: 1 / -1; grid-row: 2; margin-top: 0;
-  border-top: 1px solid var(--border); padding: 18px 48px;
+  border-top: 1px solid var(--border);
+  padding: 18px 48px 18px calc(25% + 7px);
 }
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
