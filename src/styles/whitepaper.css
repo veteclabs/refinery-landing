@@ -118,41 +118,61 @@
 /* ───────── 목차 — 오른쪽 여백 ─────────
    본문 기둥은 가운데 그대로 두고 남는 오른쪽 여백에만 붙는다.
    기둥 폭이 (100% - 28)/2 이고 가운데 정렬이라 기둥의 오른쪽 끝은 75% - 7px 다.
-   거기서 32px 띄워 75% + 25px 에서 시작한다.
-   폭은 남는 자리(100% - (75% + 25px) = 25% - 25px)를 넘지 않는다 —
-   1280px 화면에서 200px, 그보다 좁으면 따라 줄어든다. */
+   거기서 64px 띄워 75% + 57px 에서 시작한다(32px 일 때는 본문에 붙어 보였다).
+   폭은 남는 자리(100% - (75% + 57px) = 25% - 57px)를 넘지 않는다. */
 .wp-toc-col { display: none; }
 /* 왼쪽 띠 — 표지 상자. 목차가 오른쪽으로 가면서 비운 자리다.
-   폭 · 간격은 목차와 거울이다(오른쪽 75% + 25px ↔ 왼쪽 25% - 25px 에서 끝난다). */
+   오른쪽 끝은 목차의 거울이다(목차 75% + 25px 에서 시작 ↔ 여기 25% - 25px 에서 끝). */
 .wp-side { display: none; }
 @media (min-width: 1280px) {
   /* 기준 상자는 머리말 아래의 .wp-body 다 — 셸에 매달면 둘 다 머리말 옆으로 올라간다. */
   .wp-body { position: relative; }
   .wp-toc-col {
     display: block; position: absolute; top: 0; bottom: 0;
-    left: calc(75% + 25px); width: min(200px, calc(25% - 25px));
+    left: calc(75% + 57px); width: min(200px, calc(25% - 57px));
   }
   .wp-toc-inner { position: sticky; top: 110px; }
 
+  /* 폭은 목차(200px)보다 크다 — 그림 상자라 글 목록만큼 좁을 까닭이 없다.
+     상한 300px, 본문과 64px 을 띄우고 남는 자리(25% - 57px)를 넘지 않는다. */
   .wp-side {
     display: block; position: absolute; top: 0; bottom: 0;
-    left: 0; width: min(200px, calc(25% - 25px));
+    left: 0; width: min(300px, calc(25% - 57px));
   }
-  /* 글을 내리는 동안 따라온다 — 목차와 같은 110px 에 붙는다. */
+  /* 글을 내리는 동안 따라온다 — 목차와 같은 110px 에 붙는다.
+     바깥 상자는 테두리도 둥근 모서리도 두지 않는다(밑색만 있는 네모).
+     안의 값들을 상자 폭 비율로 쓰기 위해 컨테이너로 잡는다. */
   .wp-side-card {
     position: sticky; top: 110px;
     aspect-ratio: 1 / 1; overflow: hidden;
     background: var(--cover-bg, #EFF2F5);
-    border: 1px solid rgba(22, 32, 44, .10);
-    border-radius: var(--radius, 12px);
+    container-type: inline-size;
   }
-  /* 그림의 '내용'이 상자 한가운데에 오도록 레이아웃이 계산한 값을 받는다
-     (Whitepaper.astro 의 sideScale · sideLeft · sideTop).
-     ⚠️ 전역 img { max-width: 100% } 가 폭을 깎으므로 none 으로 푼다 — 상자보다
-        크게 잡아야 내용이 상자를 채운다. */
+  /* 안쪽 테두리 칸 — 목록 카드 표지(.res-thumb::after)와 같은 꼴 · 같은 색이다. */
+  .wp-side-frame {
+    position: absolute; inset: 4.2cqw;
+    border: 1px solid rgba(22, 32, 44, .14);
+  }
+  /* 그림의 '내용'이 테두리 칸 위쪽에서 가운데에 오도록 레이아웃이 계산한 값을 받는다
+     (Whitepaper.astro 의 sideScale · sideLeft · sideTop — 모두 cqw 다).
+     ⚠️ 전역 img { max-width: 100% } 가 폭을 깎으므로 none 으로 푼다 — 칸보다
+        크게 잡아야 내용이 칸을 채운다. */
   .wp-side-graphic {
-    position: absolute; width: var(--s-w, 100%); max-width: none; height: auto;
+    position: absolute; width: var(--s-w, 100cqw); max-width: none; height: auto;
     left: var(--s-x, 0); top: var(--s-y, 0);
+  }
+  /* 아래 두 칸 — 목록 카드의 .res-cover-foot-box 와 같은 짜임이다. */
+  .wp-side-foot {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 15cqw;
+    display: grid; grid-template-columns: 0.7fr 1fr;
+    border-top: 1px solid rgba(22, 32, 44, .14);
+  }
+  .wp-side-cell { display: flex; align-items: center; justify-content: center; min-width: 0; }
+  .wp-side-cell:first-child { border-right: 1px solid rgba(22, 32, 44, .14); }
+  .wp-side-logo { width: 56%; height: auto; color: #16202C; }
+  .wp-side-topic {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: max(9px, 3.8cqw); letter-spacing: -.2px; color: rgba(22, 32, 44, .62);
   }
 }
 .wp-toc-title { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text-muted); }
