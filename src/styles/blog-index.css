@@ -15,14 +15,21 @@
 .bi-tab {
   /* 개수를 뺀 뒤로 글자 하나뿐이라 baseline 맞춤 · gap 이 할 일이 없다. */
   display: inline-flex; align-items: center; flex: none;
-  /* 높이 40px — 오른쪽 검색칸(.bi-search)과 같은 값이다. 한 줄 상자(26px)에
-     위아래 7px 씩. 고른 탭이 면을 채운 알약이라 두 알약의 높이가 어긋나면
-     한 줄에서 바로 보인다. */
-  padding: 7px 14px; border-radius: 999px;
+  /* 알약은 낮고 넓다 — 높이 34px(한 줄 상자 26px + 위아래 4px) · 좌우 22px.
+     ⚠️ 오른쪽 검색칸(40px)과 일부러 다르게 둔다. 전에는 같은 40px 이었는데
+        탭이 글자만 있는 가벼운 것이라 검색칸과 같은 덩치로는 무거웠다. */
+  padding: 4px 22px; border-radius: 999px;
   font-size: 16px; font-weight: 500; color: var(--text-muted);
   transition: color .15s, background-color .15s;
 }
-.bi-tab:hover { color: var(--text); background: rgba(22, 32, 44, .04); }
+/* 호버 면은 토큰이다 — 전에는 rgba(22, 32, 44, .04) 를 직접 적었다.
+   --bg-soft(#F6F8FA)는 그 값과 거의 같은 밝기이고, 고른 탭의 브랜드 50
+   (#EEF4FB)보다 밝아 둘이 섞이지 않는다 — 호버는 중성 · 선택은 브랜드다.
+   ⚠️ 이 페이지가 읽는 토큰은 industry.css 의 :root 다(global.css 는 읽지
+      않는다). --bg-card2 · --accent-glow 는 거기 없어 값이 비고 면이 사라진다.
+   ⚠️ --bg-card(#EFF2F5)는 쓰지 않는다. 브랜드 50 과 밝기가 거의 같아
+      나란히 두면 어느 쪽이 고른 것인지 보이지 않는다. */
+.bi-tab:hover { color: var(--text); background: var(--bg-soft); }
 /* 고른 탭은 면을 채운 알약이다 — 랜딩 운영체제 섹션(#teams)의 고른 라벨과 같은
    언어다(999px 알약 · 면을 채운다). 높이는 오른쪽 검색칸과 같은 40px 이다.
    면은 브랜드 50(#EEF4FB)이다. 밝은 면이라 글자는 흰색이 아니라 잉크로 둔다 —
