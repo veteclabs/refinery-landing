@@ -13,8 +13,8 @@
 .bi-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .bi-tabs::-webkit-scrollbar { display: none; }
 .bi-tab {
-  /* 개수를 뺀 뒤로 글자 하나뿐이라 baseline 맞춤 · gap 이 할 일이 없다. */
-  display: inline-flex; align-items: center; flex: none;
+  /* 이름 앞에 점 하나(::before)가 선다 — 사이 간격은 gap 이 쥔다. */
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
   /* 알약은 낮고 넓다 — 높이 34px(한 줄 상자 26px + 위아래 4px) · 좌우 22px.
      ⚠️ 오른쪽 검색칸(40px)과 일부러 다르게 둔다. 전에는 같은 40px 이었는데
         탭이 글자만 있는 가벼운 것이라 검색칸과 같은 덩치로는 무거웠다. */
@@ -30,6 +30,17 @@
    ⚠️ --bg-card(#EFF2F5)는 쓰지 않는다. 브랜드 50 과 밝기가 거의 같아
       나란히 두면 어느 쪽이 고른 것인지 보이지 않는다. */
 .bi-tab:hover { color: var(--text); background: var(--bg-soft); }
+/* 이름 앞 점. 고르지 않은 탭은 글자색을 옅게 깐 것이라 글자 농도를 따라가고,
+   고른 탭에서만 브랜드색으로 선다 — 면(브랜드 50) 위에서 한 점만 진하다. */
+.bi-tab::before {
+  content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; opacity: .4;
+  /* ⚠️ --t-quick 은 global.css 토큰이라 이 페이지에는 없다. 이 파일의
+     다른 전환과 같은 .15s 를 그대로 적는다. */
+  transition: background-color .15s, opacity .15s;
+}
+.bi-tab:hover::before { opacity: .55; }
+.bi-tab.is-active::before { background: var(--accent); opacity: 1; }
 /* 고른 탭은 면을 채운 알약이다 — 랜딩 운영체제 섹션(#teams)의 고른 라벨과 같은
    언어다(999px 알약 · 면을 채운다). 높이는 오른쪽 검색칸과 같은 40px 이다.
    면은 브랜드 50(#EEF4FB)이다. 밝은 면이라 글자는 흰색이 아니라 잉크로 둔다 —
