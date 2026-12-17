@@ -42,33 +42,50 @@
    ⚠️ padding 이다. margin 으로 주면 조상을 뚫고 올라가 body 가 통째로 내려간다. */
 .wp-header { padding: 180px 0 80px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
 /* 두 단. 솔루션 히어로가 대제목과 리드를 좌우로 나누는 것과 같다.
-   오른쪽 칸의 부제는 .ind-lede 와 같은 620px 를 넘지 않는다. */
+   오른쪽 칸의 부제는 솔루션 리드와 같은 600px 를 넘지 않는다. */
 .wp-header-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: end; }
 .wp-header-main { min-width: 0; }
-.wp-header-row .wp-sub { max-width: 620px; margin-top: 0; }
+.wp-header-row .wp-sub { max-width: 600px; margin-top: 0; }
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
   .wp-header-row { grid-template-columns: 1fr; gap: 20px; }
 }
-/* 위치 표시 — 리소스 / 종류. 대제목 위 한 줄. */
-.wp-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; color: var(--text-muted); }
+/* 위치 표시 — 리소스 / 종류. 솔루션 히어로의 태그라인(.ind-hero-bg .ind-eyebrow)과
+   같은 글자값이다. 거기는 라벨 하나고 여기는 링크 둘이지만, 대제목 위 한 줄이라는
+   자리가 같다.
+   ⚠️ 공통 .ind-eyebrow(12px 대문자 브랜드색)가 아니다. 과제별 · 산업별 페이지는
+      .ind-hero-bg 로 한 번 더 덮어써서 20px / 600 회색 문장체를 쓴다 —
+      화면에 그려지는 값은 이쪽이다.
+   ⚠️ 행간 1 로 눌러 상자를 글자에 맞춘다. 그래야 margin-bottom 43px 이 실제
+      글줄 사이(44px)를 말한다. */
+.wp-crumb {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 43px;
+  font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: -0.2px;
+  line-height: 1; text-transform: none; color: var(--text-muted);
+}
 .wp-crumb a { transition: color .15s; }
 .wp-crumb a:hover { color: var(--text); }
 .wp-crumb span[aria-hidden] { opacity: .5; }
-/* 대제목 · 부제는 블로그 글과 같은 값이다. 짙은 면 위 흰 글자였을 때는 600 / 400으로
-   또렷했지만, 흰 바탕 검은 글자인 지금은 한 단계씩 굵어야 같은 무게로 읽힌다. */
+/* 대제목 — 솔루션 히어로(.ind-hero-bg h1)와 같은 값이다.
+   45 -> 54px 로 한 단 커지고 굵기는 700 -> 600 으로 내린다.
+   ⚠️ 자간은 px 가 아니라 em 이다(-0.8px -> -0.03em). px 로 박으면 좁은 폭에서
+      글자가 작아져도 조임이 그대로라 과하게 붙는다.
+   ⚠️ 4.2vw 는 1286px 에서 54 에 닿는다 — 그보다 넓으면 54px 로 고정된다. */
 .wp-title {
-  font-size: clamp(28px, 4vw, 45px); font-weight: 700;
-  letter-spacing: -0.8px; line-height: 1.3; margin: 0; color: var(--text);
+  font-size: clamp(30px, 4.2vw, 54px); font-weight: 600;
+  letter-spacing: -0.03em; line-height: 1.3; margin: 0; color: var(--text);
+  word-break: keep-all;
 }
-/* 폭 제한(짙은 면 시절 710px)은 두지 않는다 — 기둥(738px)을 그대로 쓴다. */
-.wp-sub { margin-top: 20px; font-size: 18px; font-weight: 500; line-height: 1.7; color: var(--text-muted); }
+/* 부제 — 솔루션 히어로의 리드(.ind-lede)와 같은 값이다.
+   굵기 500 -> 400 · 행간 1.7 -> 1.5 · 크기도 화면을 따라 움직인다.
+   폭 상한 600px 은 머리말 두 단 규칙(.wp-header-row .wp-sub)이 쥔다 —
+   .ind-hero-bg .ind-lede 와 같은 값이다(공통 .ind-lede 의 60ch 를 덮어쓴 값). */
+.wp-sub { margin-top: 20px; font-size: clamp(16px, 1.65vw, 18px); line-height: 1.5; color: var(--text-muted); }
 /* 날짜 줄 자리. 백서에는 아직 날짜가 없어 링크 복사만 오른쪽 끝에 놓인다. */
 .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
 
 /* 메타 줄의 구분 막대 — 블로그 글(.post-bar)과 같은 값이다. */
 .wp-bar { width: 1px; height: 11px; background: currentColor; opacity: .35; display: inline-block; flex: none; }
-@media (max-width: 900px) { .wp-sub { font-size: 16px; } }
 
 /* ───────── 목차 — 왼쪽 여백 ─────────
    블로그 글(.post-toc)은 오른쪽에 둔다. 자료는 왼쪽이다 — 문서를 펼친 꼴이고,
