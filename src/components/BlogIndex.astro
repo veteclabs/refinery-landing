@@ -48,7 +48,6 @@ const t = ko
       resources: '자료',
       latest: '최신',
       slotNew: '최신 소식',
-      all: '전체',
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
       reset: '전체 글 보기',
     }
@@ -61,7 +60,6 @@ const t = ko
       resources: 'Papers',
       latest: 'Latest',
       slotNew: 'Latest',
-      all: 'All',
       empty: 'No posts match. Try a different word.',
       reset: 'Show all posts',
     };
@@ -123,10 +121,9 @@ const labels = JSON.stringify({
         </section>
       )}
 
-      {/* 나머지 — 자료 · 글을 한 격자에 흘린다. 머리글 한 줄이 구분선 아래에 선다. */}
+      {/* 나머지 — 자료 · 글을 한 격자에 흘린다. 머리글은 두지 않는다. */}
       <section class="bi-cat">
         <div class="ind-container">
-          <h2 class="bi-cat-label">{t.all}</h2>
           <div class="ind-grid ind-grid-3">
             {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
             {rest.map((post) => <BlogCard post={post} />)}
