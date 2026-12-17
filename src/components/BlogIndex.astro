@@ -24,7 +24,7 @@ import Footer from './Footer.astro';
 import BlogCard from './BlogCard.astro';
 import ResourceCard from './ResourceCard.astro';
 import { RESOURCES } from '../data/resources';
-import { CATEGORIES, categorySlug, getPosts, type Lang } from '../utils/blog';
+import { getPosts, type Lang } from '../utils/blog';
 import '../styles/industry.css';
 import '../styles/res-card.css';
 import '../styles/blog-card.css';
@@ -41,17 +41,8 @@ const t = ko
       canonical: '/blog',
       eyebrow: '리소스',
       h1: '현장의 판단을 바꾼 자료들',
-      /* 종류 이름이다. 카드 표지에 적히는 이름(resources.ts 의 kind)과 같은 말을 쓴다 —
-         인사이트 · 가이드 · 소식이 탭 이름과 표지 라벨이 같듯, 자료도 같다.
-         ⚠️ 리포트가 목록에 들어오면 백서와 한 이름으로 묶인다. 가를 일이 생기면
-            그때 낱개 종류를 되살리고 이 탭을 한 단 위로 올린다. */
-      tabs: '글 종류',
-      all: '전체',
-      resources: '자료',
       latest: '최신',
       slotNew: '최신 소식',
-      empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
-      reset: '전체 글 보기',
     }
   : {
       title: 'Resources | Refinery',
@@ -59,45 +50,20 @@ const t = ko
       canonical: '/en/blog',
       eyebrow: 'Resources',
       h1: 'Reading that changed how the field decides',
-      tabs: 'Post types',
-      all: 'All',
-      resources: 'Papers',
       latest: 'Latest',
       slotNew: 'Latest',
-      empty: 'No posts match. Try a different word.',
-      reset: 'Show all posts',
     };
 
 const posts = await getPosts(lang);
-/* 대표 자리 — 가장 최신 글 1편과 자료 1편을 나란히 반반으로 둔다.
-   둘은 종류가 달라 서로 겹치지 않는다(인사이트 · 자료). 아래 격자에서는 둘 다 뺀다 —
-   같은 것이 한 화면에 두 번 나오지 않게. */
+/* 대표 자리 — 가장 최신 글 한 편. 아래 격자에서는 그 한 편을 뺀다(같은 것이
+   한 화면에 두 번 나오지 않게). */
 const [featured, ...rest] = posts;
-/* 종류는 탭(과 그 숫자) · 결과 머리글에 쓴다. 목록 자체는 종류로 나누지 않는다. */
-const groups = CATEGORIES.map((c) => ({
-  ...c,
-  name: c[lang],
-  total: posts.filter((p) => categorySlug(p.data.category) === c.slug).length,
-})).filter((g) => g.total > 0);
-
-/* 자료. 글과 같은 판에 놓고 종류 탭 한 칸을 더 쓴다 — 탭 · 검색은 카드의
-   data-cat · data-search 를 읽으므로 글이 아니어도 같은 스크립트가 함께 거른다. */
-/* 자료는 대표 자리에 올리지 않는다 — 대표는 최신 글 한 장이다.
-   아래 격자가 자료 전부를 글과 함께 흘린다. */
+/* 자료는 대표 자리에 올리지 않는다 — 아래 격자가 자료 전부를 글과 함께 흘린다. */
 const resources = RESOURCES[lang];
-const resSlug = 'resource';
-
-// 결과 머리 문구는 스크립트가 만든다 — 종류 이름 · 문구를 data 속성으로 넘긴다.
-const labels = JSON.stringify({
-  cats: {
-    ...Object.fromEntries(groups.map((g) => [g.slug, g.name])),
-    ...(resources.length > 0 ? { [resSlug]: t.resources } : {}),
-  },
-});
 ---
 <BaseLayout title={t.title} description={t.description} canonical={t.canonical}>
   <Nav />
-  <main class="ind res-page blog-list" id="blog-index" data-labels={labels}>
+  <main class="ind res-page blog-list" id="blog-index">
     <section class="ind-hero">
       <div class="ind-container">
         {/* 페이지 이름은 태그라인으로 내리고, 대제목은 이 페이지가 무엇을 모아 두었는지
@@ -107,27 +73,9 @@ const labels = JSON.stringify({
       </div>
     </section>
 
-    {/* 대제목 · 소제목 아래에는 줄이 없다 — 종류 탭 · 검색칸 · RSS 를 차례로 걷었다.
-        구분선은 히어로 칸의 아랫선이 쥔다.
-        ⚠️ 거르는 스크립트는 그대로다. 주소의 #<종류> 로 들어오면 그 종류만 걸러
-           보여 준다(labels.cats). 눌러서 고르는 자리만 없앴다. */}
+    {/* 대제목 아래에는 줄이 없다 — 종류 탭 · 검색칸 · RSS 를 차례로 걷었다.
+        구분선은 히어로 칸의 아랫선이 쥔다. 거르는 장치는 이제 없다. */}
 
-
-    {/* 종류 탭 — 대표 자리 위 한 줄. 탭을 눌러도 대표 한 장은 그대로 있고
-        아래 격자만 바뀐다. */}
-    <div class="bi-bar">
-      <div class="ind-container">
-        <nav class="bi-tabs" aria-label={t.tabs}>
-          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}</a>
-          {resources.length > 0 && (
-            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}</a>
-          )}
-          {groups.map((g) => (
-            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}</a>
-          ))}
-        </nav>
-      </div>
-    </div>
 
     {/* 대표 자리 — 최신 글 한 장이 칸을 다 쓴다. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
         카드 컴포넌트는 아래 격자와 같지만 여기서만 가로로 눕는다(글 왼쪽 · 표지 오른쪽) —
@@ -141,21 +89,13 @@ const labels = JSON.stringify({
       </section>
     )}
 
-    {/* 격자 둘을 미리 그려 두고 스크립트가 하나만 보여 준다 —
-        '전체'는 대표 글을 뺀 나머지, 고른 종류는 그 종류의 전부다. */}
+    {/* 나머지 — 자료 · 글을 한 격자에 흘린다. 거르는 장치는 두지 않는다.
+        일곱 편뿐이라 다 보여 주고 끝낸다(글이 늘면 그때 종류 탭을 들인다). */}
     <section class="bi-cat">
       <div class="ind-container">
-        <div class="ind-grid ind-grid-3" id="bi-overview">
+        <div class="ind-grid ind-grid-3">
           {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
           {rest.map((post) => <BlogCard post={post} />)}
-        </div>
-        <div class="ind-grid ind-grid-3" id="bi-results-grid" hidden>
-          {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
-          {posts.map((post) => <BlogCard post={post} />)}
-        </div>
-        <div class="bi-empty" id="bi-empty" hidden>
-          <p>{t.empty}</p>
-          <a href={t.canonical} data-filter="all">{t.reset}</a>
         </div>
       </div>
     </section>
@@ -163,63 +103,4 @@ const labels = JSON.stringify({
   <Footer />
 </BaseLayout>
 
-<script>
-  const root = document.getElementById('blog-index');
-  if (root) {
-    const labels = JSON.parse(root.dataset.labels || '{}') as { cats: Record<string, string> };
-    /* 격자 둘 — 전체(대표 글을 뺀 나머지)와 고른 종류용. 하나만 보인다. */
-    const overview = document.getElementById('bi-overview')!;
-    const results = document.getElementById('bi-results-grid')!;
-    const empty = document.getElementById('bi-empty')!;
-    const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('.bi-tab'));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('#bi-results-grid .res-card'));
-    let cat = 'all';
 
-    /* 종류 탭 하나로 거른다(검색칸은 없다). 주소의 #<종류> 로 들어와도 같다. */
-    const render = (updateHash = true) => {
-      const filtering = cat !== 'all';
-      overview.hidden = filtering;
-      results.hidden = !filtering;
-      tabs.forEach((tab) => {
-        const on = tab.dataset.filter === cat;
-        tab.classList.toggle('is-active', on);
-        if (on) tab.setAttribute('aria-current', 'true');
-        else tab.removeAttribute('aria-current');
-      });
-      if (filtering) {
-        let shown = 0;
-        cards.forEach((card) => {
-          const ok = card.dataset.cat === cat;
-          card.hidden = !ok;
-          if (ok) shown++;
-        });
-        empty.hidden = shown > 0;
-      } else {
-        empty.hidden = true;
-      }
-      if (updateHash) {
-        history.replaceState(null, '', location.pathname + (cat !== 'all' ? `#${cat}` : ''));
-      }
-    };
-
-    const fromHash = () => {
-      const h = decodeURIComponent(location.hash.slice(1));
-      cat = h && labels.cats[h] ? h : 'all';
-      render(false);
-    };
-
-    /* 결과가 없을 때의 「전체 보기」 링크만 남은 자리다. */
-    root.addEventListener('click', (e) => {
-      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-filter]');
-      if (!link) return;
-      e.preventDefault();
-      cat = link.dataset.filter || 'all';
-      render();
-      /* 탭 줄이 화면 위로 지나가 있을 때만 끌어올린다(맨 위에서 누르면 그대로 둔다). */
-      const bar = document.querySelector<HTMLElement>('.bi-tabs');
-      if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
-    });
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
-  }
-</script>
