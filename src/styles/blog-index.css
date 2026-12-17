@@ -37,21 +37,23 @@
   font-size: 13px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4;
 }
 
-/* 대표 카드는 가로로 눕는다 — 표지 왼쪽 · 글 오른쪽. 아래 격자 카드는 세로라
+/* 대표 카드는 가로로 눕는다 — 글 왼쪽 · 표지 오른쪽. 아래 격자 카드는 세로라
    이 한 장만 모양이 다르고, 그래서 이름표 없이도 다른 자리로 읽힌다.
-   ⚠️ 카드 안쪽 차례는 BlogCard 가 쥔다 — 표지 · h3 · p · .blog-meta 넷이다.
-      표지를 1열에 세 줄 전부 걸치게 두고 나머지 셋을 2열에 쌓는다. */
+   글이 칸의 왼쪽 선(대제목 · 구분선과 같은 선)에서 시작하고 표지가 오른쪽
+   끝에 붙는다 — 아래 격자가 오른쪽으로 몰려 있어 좌우가 서로 엇갈린다.
+   ⚠️ 카드 안쪽 차례는 BlogCard 가 쥔다 — 표지 · 눈썹 · h3 · p · .blog-meta
+      다섯이다. 마크업에서 표지가 먼저라, 자리는 grid-column 으로 바꾼다. */
 .blog-list .bi-featured .res-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   /* ⚠️ 위아래의 1fr 두 줄이 남는 높이를 먹는다. 글 세 줄만 두면 표지(1 / -1)가
      제 높이를 그 세 줄에 나눠 주어 제목 · 요약 · 날짜가 카드 높이만큼 벌어진다.
      align-content 로는 막지 못한다 — 걸친 항목의 높이는 늘 줄로 간다. */
   grid-template-rows: 1fr auto auto auto auto 1fr;
   column-gap: 44px;
 }
-.blog-list .bi-featured .res-card .res-thumb { grid-column: 1; grid-row: 1 / -1; }
-.blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 2; }
+.blog-list .bi-featured .res-card .res-thumb { grid-column: 2; grid-row: 1 / -1; }
+.blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 1; }
 /* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
 /* inline-block 이라 격자 칸에서 글자 폭만 차지한다 — 왼쪽에 붙인다. */
 .blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 2; justify-self: start; }
