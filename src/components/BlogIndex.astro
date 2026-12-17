@@ -42,8 +42,6 @@ const t = ko
       eyebrow: '리소스',
       h1: '현장의 판단을 바꾼 자료들',
       latest: '최신',
-      slotNew: '최신 소식',
-      slotPick: '추천',
     }
   : {
       title: 'Resources | Refinery',
@@ -52,8 +50,6 @@ const t = ko
       eyebrow: 'Resources',
       h1: 'Reading that changed how the field decides',
       latest: 'Latest',
-      slotNew: 'Latest',
-      slotPick: 'Editor’s pick',
     };
 
 const posts = await getPosts(lang);
@@ -85,17 +81,15 @@ const [featuredRes, ...restRes] = RESOURCES[lang];
       <section class="bi-featured" aria-label={t.latest}>
         <div class="ind-container">
           <div class="ind-grid bi-feature-grid">
-            {/* 두 자리에 각각 이름을 붙인다 — 왼쪽은 새로 올라온 것, 오른쪽은 골라 둔 것.
-                이름이 없으면 왜 이 둘만 크게 떠 있는지 읽히지 않는다. */}
+            {/* 두 자리에 이름은 붙이지 않는다 — 카드 크기가 이미 여기가 대표 자리임을
+                말한다. 머리글 두 줄은 걷었다. */}
             {featured && (
               <div class="bi-slot">
-                <h2 class="bi-slot-label">{t.slotNew}</h2>
                 <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
               </div>
             )}
             {featuredRes && (
               <div class="bi-slot">
-                <h2 class="bi-slot-label">{t.slotPick}</h2>
                 <ResourceCard item={featuredRes} lang={lang} eager />
               </div>
             )}
