@@ -20,12 +20,18 @@
 /* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
 .bi-featured { padding-top: 56px; }
-/* 대표 자리 한 칸 — 머리글 한 줄 + 카드다. */
-.bi-slot { display: flex; flex-direction: column; min-width: 0; }
-.bi-slot > :last-child { flex: 1; }
-.bi-slot-label {
-  margin: 0 0 16px; font-size: 15px; font-weight: 600; letter-spacing: -0.2px;
-  color: var(--text-muted);
+/* 대표 자리와 아래 격자 사이 구분선. 칸(.ind-container)의 글 상자 안에 블록으로
+   놓는다 — 섹션에 걸면 화면 끝까지, 칸에 border 를 두면 좌우 안여백만큼
+   글보다 넓게 뻗는다. 아래 격자의 윗여백(.bi-cat 95px)과 같은 값으로 띄운다. */
+.bi-featured > .ind-container::after {
+  content: ''; display: block; height: 1px; margin-top: 95px; background: var(--border);
+}
+/* 대표 카드 안의 눈썹 — 대제목 바로 위에 선다. 카드 밖에 따로 서던 머리글
+   (.bi-slot-label)을 카드 안으로 들였다. 규격은 히어로 태그라인(.ind-eyebrow)
+   계열의 작은 글이다. */
+.blog-list .res-card-eyebrow {
+  display: block; margin-bottom: 10px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.2px; color: var(--text-muted);
 }
 
 /* 대표 카드는 가로로 눕는다 — 표지 왼쪽 · 글 오른쪽. 아래 격자 카드는 세로라
@@ -38,17 +44,18 @@
   /* ⚠️ 위아래의 1fr 두 줄이 남는 높이를 먹는다. 글 세 줄만 두면 표지(1 / -1)가
      제 높이를 그 세 줄에 나눠 주어 제목 · 요약 · 날짜가 카드 높이만큼 벌어진다.
      align-content 로는 막지 못한다 — 걸친 항목의 높이는 늘 줄로 간다. */
-  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-rows: 1fr auto auto auto auto 1fr;
   column-gap: 44px;
 }
 .blog-list .bi-featured .res-card .res-thumb { grid-column: 1; grid-row: 1 / -1; }
 .blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 2; }
 /* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
-.blog-list .bi-featured .res-card h3 { grid-row: 2; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
-.blog-list .bi-featured .res-card p { grid-row: 3; font-size: 17px; }
+.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 2; }
+.blog-list .bi-featured .res-card h3 { grid-row: 3; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
+.blog-list .bi-featured .res-card p { grid-row: 4; font-size: 17px; }
 /* 날짜 줄은 격자 카드와 같은 16px 이다 — 대표 카드가 제일 큰데 날짜만 13px 으로
    남으면 페이지에서 가장 작은 글이 되어 차례가 거꾸로 선다. */
-.blog-list .bi-featured .res-card .blog-meta { grid-row: 4; font-size: 16px; }
+.blog-list .bi-featured .res-card .blog-meta { grid-row: 5; font-size: 16px; }
 .blog-list .bi-featured .res-card .blog-meta-bar { height: 13px; }
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */

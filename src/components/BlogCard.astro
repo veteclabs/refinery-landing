@@ -1,6 +1,6 @@
 ---
 /**
- * 블로그 카드 한 장 — 표지 · 대제목 · 소제목 · 날짜 | 종류.
+ * 블로그 카드 한 장 — 표지 · (눈썹) · 대제목 · 소제목 · 날짜 | 종류.
  * 블로그 목록과 글 끝 「다른 글」이 함께 쓴다. 감싸는 쪽이 `.res-page.blog-list` 안이어야
  * res-card.css · blog-card.css가 먹는다.
  *
@@ -9,9 +9,17 @@
 import BlogThumb from './BlogThumb.astro';
 import { categorySlug, formatPostDate, postHref, splitAt, type Post } from '../utils/blog';
 
-interface Props { post: Post; sizes?: string; /** 접힘선 위(대표 자리)면 표지에 lazy 를 걸지 않는다. */ eager?: boolean }
+interface Props {
+  post: Post;
+  sizes?: string;
+  /** 접힘선 위(대표 자리)면 표지에 lazy 를 걸지 않는다. */
+  eager?: boolean;
+  /** 대제목 위에 서는 작은 글(대표 자리의 「최신 소식」). 주면 나오고 없으면 안 나온다. */
+  eyebrow?: string;
+}
 const {
   post,
+  eyebrow,
   sizes = '(max-width: 860px) calc(100vw - 48px), (max-width: 1279px) calc((100vw - 132px) / 3), 383px',
   eager = false,
 } = Astro.props;
@@ -21,6 +29,7 @@ const search = [d.title, d.description, d.category ?? '', ...d.tags].join(' ').t
 ---
 <a class="ind-card res-card is-link" href={postHref(post)} data-cat={categorySlug(d.category)} data-search={search}>
   <BlogThumb post={post} sizes={sizes} eager={eager} />
+  {eyebrow && <span class="res-card-eyebrow">{eyebrow}</span>}
   <h3>{d.title}</h3>
   <p>{head}{tail && <><br />{' '}{tail}</>}</p>
   <div class="blog-meta">

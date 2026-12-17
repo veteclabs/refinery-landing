@@ -137,10 +137,7 @@ const labels = JSON.stringify({
       {featured && (
         <section class="bi-featured" aria-label={t.latest}>
           <div class="ind-container">
-            <div class="bi-slot">
-              <h2 class="bi-slot-label">{t.slotNew}</h2>
-              <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1279px) 50vw, 830px" />
-            </div>
+            <BlogCard post={featured} eager eyebrow={t.slotNew} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1279px) 50vw, 830px" />
           </div>
         </section>
       )}
