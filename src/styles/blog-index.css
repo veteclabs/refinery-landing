@@ -27,11 +27,18 @@
   content: ''; display: block; height: 1px; margin-top: 95px; background: var(--border);
 }
 /* 대표 카드 안의 눈썹 — 대제목 바로 위에 선다. 카드 밖에 따로 서던 머리글
-   (.bi-slot-label)을 카드 안으로 들였다. 규격은 히어로 태그라인(.ind-eyebrow)
-   계열의 작은 글이다. */
+   (.bi-slot-label)을 카드 안으로 들였다. 면을 채운 색 라벨이다.
+   ⚠️ 면은 브랜드 잉크(#3F76AE) · 글자는 흰색이다. 흰 글자가 4.76:1 로 AA 를
+      넘는 조합은 지금 팔레트에서 이것뿐이다 — 브랜드 50 면에 #3F76AE 글자는
+      4.30, 브랜드 100 면에는 3.83, --accent(#76A6D7) 면에 흰 글자는 2.56 이다.
+   ⚠️ 고른 탭의 알약(브랜드 50 면 · 잉크 글자)과 일부러 반대로 둔다. 둘이
+      같은 모양이면 「고른 것」과 「최신」이 같은 말로 읽힌다.
+   #3F76AE 는 자료 절 머리의 번호 배지가 쓰는 값과 같다. */
 .blog-list .res-card-eyebrow {
-  display: block; margin-bottom: 10px;
-  font-size: 15px; font-weight: 600; letter-spacing: -0.2px; color: var(--text-muted);
+  display: inline-block; margin-bottom: 14px;
+  padding: 4px 11px; border-radius: 999px;
+  background: #3F76AE; color: #fff;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4;
 }
 
 /* 대표 카드는 가로로 눕는다 — 표지 왼쪽 · 글 오른쪽. 아래 격자 카드는 세로라
@@ -50,7 +57,8 @@
 .blog-list .bi-featured .res-card .res-thumb { grid-column: 1; grid-row: 1 / -1; }
 .blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 2; }
 /* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
-.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 2; }
+/* inline-block 이라 격자 칸에서 글자 폭만 차지한다 — 왼쪽에 붙인다. */
+.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 2; justify-self: start; }
 .blog-list .bi-featured .res-card h3 { grid-row: 3; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
 .blog-list .bi-featured .res-card p { grid-row: 4; font-size: 17px; }
 /* 날짜 줄은 격자 카드와 같은 16px 이다 — 대표 카드가 제일 큰데 날짜만 13px 으로
@@ -112,6 +120,14 @@
   #blog-index .res-thumb .thumb-mark { transition: none; }
   #blog-index .res-card.is-link:hover .res-thumb img,
   #blog-index .res-card.is-link:hover .res-thumb .thumb-mark { transform: none; }
+}
+
+/* 아래 격자의 머리글 — 구분선 바로 아래 한 줄. 대표 자리의 색 라벨과 달리
+   면을 채우지 않는다. 저쪽은 한 장을 집어 드는 라벨이고 이쪽은 묶음 이름이라,
+   둘이 같은 모양이면 무게가 같아져 어느 쪽이 강조인지 사라진다. */
+.blog-list .bi-cat-label {
+  margin: 0 0 32px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.2px; color: var(--text-muted);
 }
 
 /* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
