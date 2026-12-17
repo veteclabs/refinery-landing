@@ -398,15 +398,17 @@ img { max-width: 100%; height: auto; }
 .post-tags a:hover { background: #E6EBF0; }
 
 /* 목차 — 본문 기둥은 가운데 그대로 두고 오른쪽 여백에만 붙인다.
-   기둥이 (100% - 28)/2 이므로 한쪽 여백은 25% + 7px 이고, 사이 간격 32 를 빼면
-   25% - 25px 이다 — 헤더 오른쪽 선 밖으로 나가지 않는다.
+   기둥의 오른쪽 끝이 75% - 7px 이라 32px 띄운 75% + 25px 에서 시작하고,
+   폭은 남는 자리(25% - 25px)를 넘지 않는다 — 헤더 오른쪽 선 밖으로 나가지 않는다.
+   ⚠️ 전에 left 를 75% + 7px 로 두어 간격이 14px 이었다(기둥 폭을 820px 고정에서
+      식으로 바꿀 때 어긋난 값이다). 본래 값은 32px 이다.
    1280px 화면에서 200px, 그보다 좁으면 따라 줄어든다. */
 .post-toc { display: none; }
 @media (min-width: 1280px) {
   .post-shell.has-toc { position: relative; }
   .post-toc {
     display: block; position: absolute; top: 110px; bottom: 0;   /* 110px = 표지 위 여백 */
-    left: calc(75% + 7px); width: min(200px, calc(25% - 25px));
+    left: calc(75% + 25px); width: min(200px, calc(25% - 25px));
   }
   .post-toc-inner { position: sticky; top: 110px; }
 }

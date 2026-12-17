@@ -115,23 +115,45 @@
    서도록 (20 - 11)/2 = 4.5px 를 띄운다. */
 .wp-bar { width: 1px; height: 11px; background: currentColor; opacity: .35; display: inline-block; flex: none; margin-bottom: 4.5px; }
 
-/* ───────── 목차 — 왼쪽 여백 ─────────
-   블로그 글(.post-toc)은 오른쪽에 둔다. 자료는 왼쪽이다 — 문서를 펼친 꼴이고,
-   첫 화면에서 블로그 글과 바로 갈린다.
-   왼쪽 끝(left: 0)은 셸의 왼쪽 선, 곧 .ind-container 의 안쪽 선이다.
-   헤더 로고도 같은 1600/48 컨테이너를 쓰므로 로고의 왼쪽 선과 한 줄로 선다.
-   본문 기둥은 가운데 그대로 두고, 폭은 왼쪽에 남는 여백을 넘지 않는다.
-   기둥이 (100% - 28)/2 이므로 한쪽 여백은 25% + 7px 이고, 사이 간격 32 를 빼면
-   25% - 25px 이다. 1280px 화면에서 200px, 그보다 좁으면 따라 줄어든다. */
+/* ───────── 목차 — 오른쪽 여백 ─────────
+   본문 기둥은 가운데 그대로 두고 남는 오른쪽 여백에만 붙는다.
+   기둥 폭이 (100% - 28)/2 이고 가운데 정렬이라 기둥의 오른쪽 끝은 75% - 7px 다.
+   거기서 32px 띄워 75% + 25px 에서 시작한다.
+   폭은 남는 자리(100% - (75% + 25px) = 25% - 25px)를 넘지 않는다 —
+   1280px 화면에서 200px, 그보다 좁으면 따라 줄어든다. */
 .wp-toc-col { display: none; }
+/* 왼쪽 띠 — 표지 상자. 목차가 오른쪽으로 가면서 비운 자리다.
+   폭 · 간격은 목차와 거울이다(오른쪽 75% + 25px ↔ 왼쪽 25% - 25px 에서 끝난다). */
+.wp-side { display: none; }
 @media (min-width: 1280px) {
-  /* 기준 상자는 머리말 아래의 .wp-body 다 — 셸에 매달면 목차가 머리말 옆으로 올라간다. */
-  .wp-body.has-toc { position: relative; }
+  /* 기준 상자는 머리말 아래의 .wp-body 다 — 셸에 매달면 둘 다 머리말 옆으로 올라간다. */
+  .wp-body { position: relative; }
   .wp-toc-col {
+    display: block; position: absolute; top: 0; bottom: 0;
+    left: calc(75% + 25px); width: min(200px, calc(25% - 25px));
+  }
+  .wp-toc-inner { position: sticky; top: 110px; }
+
+  .wp-side {
     display: block; position: absolute; top: 0; bottom: 0;
     left: 0; width: min(200px, calc(25% - 25px));
   }
-  .wp-toc-inner { position: sticky; top: 110px; }
+  /* 글을 내리는 동안 따라온다 — 목차와 같은 110px 에 붙는다. */
+  .wp-side-card {
+    position: sticky; top: 110px;
+    aspect-ratio: 1 / 1; overflow: hidden;
+    background: var(--cover-bg, #EFF2F5);
+    border: 1px solid rgba(22, 32, 44, .10);
+    border-radius: var(--radius, 12px);
+  }
+  /* 그림의 '내용'이 상자 한가운데에 오도록 레이아웃이 계산한 값을 받는다
+     (Whitepaper.astro 의 sideScale · sideLeft · sideTop).
+     ⚠️ 전역 img { max-width: 100% } 가 폭을 깎으므로 none 으로 푼다 — 상자보다
+        크게 잡아야 내용이 상자를 채운다. */
+  .wp-side-graphic {
+    position: absolute; width: var(--s-w, 100%); max-width: none; height: auto;
+    left: var(--s-x, 0); top: var(--s-y, 0);
+  }
 }
 .wp-toc-title { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text-muted); }
 
