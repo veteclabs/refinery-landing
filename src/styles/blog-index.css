@@ -44,22 +44,23 @@
 .blog-list .bi-featured .res-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  /* ⚠️ 위아래의 1fr 두 줄이 남는 높이를 먹는다. 글 세 줄만 두면 표지(1 / -1)가
-     제 높이를 그 세 줄에 나눠 주어 제목 · 요약 · 날짜가 카드 높이만큼 벌어진다.
-     align-content 로는 막지 못한다 — 걸친 항목의 높이는 늘 줄로 간다. */
-  grid-template-rows: 1fr auto auto auto auto 1fr;
+  /* ⚠️ 맨 아래 1fr 한 줄이 남는 높이를 먹는다. 글 넉 줄만 두면 표지(1 / -1)가
+     제 높이를 그 넉 줄에 나눠 주어 눈썹 · 제목 · 요약 · 날짜가 카드 높이만큼
+     벌어진다. align-content 로는 막지 못한다 — 걸친 항목의 높이는 늘 줄로 간다.
+     위에는 1fr 을 두지 않는다 — 글 묶음이 표지 윗변에서 시작해야 한다. */
+  grid-template-rows: auto auto auto auto 1fr;
   column-gap: 44px;
 }
 .blog-list .bi-featured .res-card .res-thumb { grid-column: 2; grid-row: 1 / -1; }
 .blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 1; }
 /* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
 /* inline-block 이라 격자 칸에서 글자 폭만 차지한다 — 왼쪽에 붙인다. */
-.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 2; justify-self: start; }
-.blog-list .bi-featured .res-card h3 { grid-row: 3; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
-.blog-list .bi-featured .res-card p { grid-row: 4; font-size: 17px; }
+.blog-list .bi-featured .res-card .res-card-eyebrow { grid-row: 1; justify-self: start; }
+.blog-list .bi-featured .res-card h3 { grid-row: 2; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
+.blog-list .bi-featured .res-card p { grid-row: 3; font-size: 17px; }
 /* 날짜 줄은 격자 카드와 같은 16px 이다 — 대표 카드가 제일 큰데 날짜만 13px 으로
    남으면 페이지에서 가장 작은 글이 되어 차례가 거꾸로 선다. */
-.blog-list .bi-featured .res-card .blog-meta { grid-row: 5; font-size: 16px; }
+.blog-list .bi-featured .res-card .blog-meta { grid-row: 4; font-size: 16px; }
 .blog-list .bi-featured .res-card .blog-meta-bar { height: 13px; }
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */
