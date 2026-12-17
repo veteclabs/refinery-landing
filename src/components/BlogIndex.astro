@@ -45,6 +45,8 @@ const t = ko
          인사이트 · 가이드 · 소식이 탭 이름과 표지 라벨이 같듯, 자료도 같다.
          ⚠️ 리포트가 목록에 들어오면 백서와 한 이름으로 묶인다. 가를 일이 생기면
             그때 낱개 종류를 되살리고 이 탭을 한 단 위로 올린다. */
+      tabs: '글 종류',
+      all: '전체',
       resources: '자료',
       latest: '최신',
       slotNew: '최신 소식',
@@ -57,6 +59,8 @@ const t = ko
       canonical: '/en/blog',
       eyebrow: 'Resources',
       h1: 'Reading that changed how the field decides',
+      tabs: 'Post types',
+      all: 'All',
       resources: 'Papers',
       latest: 'Latest',
       slotNew: 'Latest',
@@ -109,36 +113,36 @@ const labels = JSON.stringify({
            보여 준다(labels.cats). 눌러서 고르는 자리만 없앴다. */}
 
 
-    <div class="bi-overview" id="bi-overview">
-      {/* 대표 자리 — 최신 글 한 장이 칸을 다 쓴다. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
-          카드 컴포넌트는 아래 격자와 같지만 여기서만 가로로 눕는다(표지 왼쪽 · 글 오른쪽) —
-          크기만 키우면 아래 카드와 역할이 갈리지 않아 이름표에 기대게 된다. */}
-      {featured && (
-        <section class="bi-featured" aria-label={t.latest}>
-          <div class="ind-container">
-            <BlogCard post={featured} eager eyebrow={t.slotNew} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1279px) 50vw, 830px" />
-          </div>
-        </section>
-      )}
-
-      {/* 나머지 — 자료 · 글을 한 격자에 흘린다. 머리글은 두지 않는다. */}
-      <section class="bi-cat">
+    {/* 대표 자리 — 최신 글 한 장이 칸을 다 쓴다. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
+        카드 컴포넌트는 아래 격자와 같지만 여기서만 가로로 눕는다(글 왼쪽 · 표지 오른쪽) —
+        크기만 키우면 아래 카드와 역할이 갈리지 않아 이름표에 기대게 된다.
+        ⚠️ 탭 바깥이다. 탭을 눌러도 이 한 장은 그대로 있고 아래 격자만 바뀐다. */}
+    {featured && (
+      <section class="bi-featured" aria-label={t.latest}>
         <div class="ind-container">
-          <div class="ind-grid ind-grid-3">
-            {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
-            {rest.map((post) => <BlogCard post={post} />)}
-          </div>
+          <BlogCard post={featured} eager eyebrow={t.slotNew} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1279px) 50vw, 830px" />
         </div>
       </section>
-    </div>
+    )}
 
-    {/* 탭 · 검색 결과. 모든 글을 미리 그려 두고 스크립트가 조건에 맞지 않는 카드를 감춘다. */}
-    <section class="bi-results" id="bi-results" hidden>
+    {/* 종류 탭 + 격자. 격자 둘을 미리 그려 두고 스크립트가 하나만 보여 준다 —
+        '전체'는 대표 글을 뺀 나머지, 고른 종류는 그 종류의 전부다. */}
+    <section class="bi-cat">
       <div class="ind-container">
-        <div class="bi-cat-head">
-          <h2 id="bi-results-title" aria-live="polite"></h2>
+        <nav class="bi-tabs" aria-label={t.tabs}>
+          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}</a>
+          {resources.length > 0 && (
+            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}</a>
+          )}
+          {groups.map((g) => (
+            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}</a>
+          ))}
+        </nav>
+        <div class="ind-grid ind-grid-3" id="bi-overview">
+          {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
+          {rest.map((post) => <BlogCard post={post} />)}
         </div>
-        <div class="ind-grid ind-grid-3" id="bi-results-grid">
+        <div class="ind-grid ind-grid-3" id="bi-results-grid" hidden>
           {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
           {posts.map((post) => <BlogCard post={post} />)}
         </div>
@@ -156,10 +160,11 @@ const labels = JSON.stringify({
   const root = document.getElementById('blog-index');
   if (root) {
     const labels = JSON.parse(root.dataset.labels || '{}') as { cats: Record<string, string> };
+    /* 격자 둘 — 전체(대표 글을 뺀 나머지)와 고른 종류용. 하나만 보인다. */
     const overview = document.getElementById('bi-overview')!;
-    const results = document.getElementById('bi-results')!;
-    const title = document.getElementById('bi-results-title')!;
+    const results = document.getElementById('bi-results-grid')!;
     const empty = document.getElementById('bi-empty')!;
+    const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('.bi-tab'));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('#bi-results-grid .res-card'));
     let cat = 'all';
 
@@ -168,6 +173,12 @@ const labels = JSON.stringify({
       const filtering = cat !== 'all';
       overview.hidden = filtering;
       results.hidden = !filtering;
+      tabs.forEach((tab) => {
+        const on = tab.dataset.filter === cat;
+        tab.classList.toggle('is-active', on);
+        if (on) tab.setAttribute('aria-current', 'true');
+        else tab.removeAttribute('aria-current');
+      });
       if (filtering) {
         let shown = 0;
         cards.forEach((card) => {
@@ -175,13 +186,9 @@ const labels = JSON.stringify({
           card.hidden = !ok;
           if (ok) shown++;
         });
-        title.innerHTML = '';
-        title.append(labels.cats[cat] || '');
-        const count = document.createElement('span');
-        count.className = 'bi-count';
-        count.textContent = String(shown);
-        title.append(count);
         empty.hidden = shown > 0;
+      } else {
+        empty.hidden = true;
       }
       if (updateHash) {
         history.replaceState(null, '', location.pathname + (cat !== 'all' ? `#${cat}` : ''));
@@ -201,9 +208,9 @@ const labels = JSON.stringify({
       e.preventDefault();
       cat = link.dataset.filter || 'all';
       render();
-      /* 결과 머리가 화면 위로 지나가 있을 때만 끌어올린다. */
-      const head = document.getElementById('bi-results');
-      if (head && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start' });
+      /* 탭 줄이 화면 위로 지나가 있을 때만 끌어올린다(맨 위에서 누르면 그대로 둔다). */
+      const bar = document.querySelector<HTMLElement>('.bi-tabs');
+      if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
     });
     window.addEventListener('hashchange', fromHash);
     fromHash();
