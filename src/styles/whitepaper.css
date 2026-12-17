@@ -66,8 +66,10 @@
 .wp-header-row { display: block; }
 /* 부제 폭 620px 은 .ind-hero-bg .ind-hero-row .ind-lede 와 같은 값이다. */
 .wp-header-row .wp-sub { margin-top: 20px; max-width: 620px; }
-/* 날짜 줄은 부제 아래다. */
-.wp-header-row .wp-meta { margin-top: 28px; }
+/* 날짜 줄은 부제에서 한참 떨어진다 — 날짜 · 분량 · 링크 복사 · 구분선이
+   머리말의 '아랫단' 한 덩어리로 읽히게 한다. 선까지는 14px 뿐이라,
+   위가 멀수록 그 묶음이 또렷해진다. */
+.wp-header-row .wp-meta { margin-top: 72px; }
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
 }
