@@ -121,12 +121,12 @@ const labels = JSON.stringify({
     <div class="bi-bar">
       <div class="ind-container bi-bar-inner">
         <nav class="bi-tabs" aria-label={t.tabs}>
-          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}<span class="bi-tab-count">{posts.length + resources.length}</span></a>
+          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}</a>
           {resources.length > 0 && (
-            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}<span class="bi-tab-count">{resources.length}</span></a>
+            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}</a>
           )}
           {groups.map((g) => (
-            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}<span class="bi-tab-count">{g.total}</span></a>
+            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}</a>
           ))}
         </nav>
         {/* 검색 · RSS 는 한 덩어리로 묶어 오른쪽 끝에 붙인다 — 탭과 이 둘 사이만
