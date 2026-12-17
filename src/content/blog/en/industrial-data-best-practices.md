@@ -1,6 +1,5 @@
 ---
-title: "Five principles for turning scattered field data into evidence you can trust"
-coverTitle: "Five principles for industrial data"
+title: "Five principles for turning industrial data into an asset"
 description: "Practical principles for turning scattered field data into something you can trust and decide on."
 pubDate: 2026-07-29
 updatedDate: 2026-07-31
@@ -11,7 +10,7 @@ coverColor: "#4A5059"
 # 표지 아이콘은 비워 둔다 — 자리 표시만 뜬다(.res-cover-slot).
 coverIconSlot: true
 coverFoot: "Guide"
-titleBreakAfter: ["Five principles", "for"]
+titleBreakAfter: ["for turning", "industrial data"]
 cardBreakAfter: "Practical principles for turning scattered field data"
 lang: "en"
 ---

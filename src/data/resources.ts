@@ -52,7 +52,7 @@ export type ResItem = {
 export const RESOURCES: Record<Lang, ResItem[]> = {
   ko: [
     {
-      label: '흩어진 현장 데이터를 하나의 지식으로 엮는 두 가지 길',
+      label: '흩어진 데이터를 하나의 지식으로',
       desc: '파이프 연결과 온톨로지의 차이, 두 가지 도입 경로',
       kind: '자료',
       date: '2026-07-31',
@@ -66,7 +66,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       coverTopic: 'Data Integration',
     },
     {
-      label: '근거를 들어 판단을 돕는 산업 AI 에이전트는 무엇이 다른가',
+      label: '근거를 들어 판단을 돕는 AI',
       desc: '출처 있는 답변과 온프레미스 배포, 도입 준비 순서',
       kind: '자료',
       date: '2026-07-31',
@@ -82,7 +82,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
   ],
   en: [
     {
-      label: 'Two ways to weave scattered field data into one body of knowledge',
+      label: 'Scattered data into one body of knowledge',
       desc: 'Pipes versus ontology, and the two paths to adoption',
       kind: 'Paper',
       date: '2026-07-31',
@@ -96,7 +96,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
       coverTopic: 'Data Integration',
     },
     {
-      label: 'What sets an industrial AI agent apart from a chatbot',
+      label: 'AI that helps decide, with the evidence shown',
       desc: 'Sourced answers, on-premises deployment, adoption steps',
       kind: 'Paper',
       date: '2026-07-31',

@@ -40,8 +40,6 @@ export interface Props {
   tags?: string[];
   /** 표지 안 대제목의 줄바꿈 지점. 값이 있을 때만 표지에 제목이 들어간다. */
   titleBreakAfter?: string | string[];
-  /** 표지 안 큰 글씨. 주면 title 대신 이 말이 올라간다. */
-  coverTitle?: string;
   slug: string;
   lang?: 'ko' | 'en';
   /** 본문 제목들(render()가 준다). 목차에 h2만 쓴다. */
@@ -54,7 +52,7 @@ export interface Props {
 
 const {
   title, description, pubDate, updatedDate, author = 'Refinery', category, ogImage, image, coverIcon, coverTexture, coverIconAt = 'corner', coverIconSlot = false, coverColor, coverTextColor, coverFoot,
-  hideCoverKind = false, tags = [], titleBreakAfter, slug, coverTitle,
+  hideCoverKind = false, tags = [], titleBreakAfter, slug,
   lang = 'ko', headings = [], related = [], minutes,
 } = Astro.props;
 
@@ -77,7 +75,7 @@ const fmt = (d: Date) =>
 // canonical/sitemap 정합: 클린 URL 사용(Vercel이 .html도 동일 경로로 서빙)
 // 표지 안 대제목을 끊는다. 끊을 지점은 글 원본의 titleBreakAfter 에 있다.
 // 목록 카드(BlogThumb)와 같은 헬퍼를 쓴다 — 두 자리가 같은 줄로 나뉘어야 한다.
-const coverLines = splitLines(coverTitle ?? title, titleBreakAfter);
+const coverTitle = splitLines(title, titleBreakAfter);
 
 const canonical = `${T.base}/${slug}`;
 const jsonLd = {
@@ -145,7 +143,7 @@ const jsonLd = {
           {coverIcon && <img class:list={['thumb-icon', coverIconAt === 'center' && 'is-center', coverIconAt === 'full' && 'is-full']} src={coverIcon} alt="" loading="eager" fetchpriority="high" decoding="async" />}
           {/* 표지 안 구성은 목록 카드(.res-cover)와 같다 — 왼쪽 위 태그라인, 대제목,
               왼쪽 아래 글. 칸이 커진 만큼 글자와 안여백을 1.5배로 키웠다. */}
-          {(coverLines || coverFoot || (category && !hideCoverKind)) && (
+          {(coverTitle || coverFoot || (category && !hideCoverKind)) && (
             <div class="post-cover">
               {/* 표지 라벨 — 글의 종류다(목록 카드 · 자료 카드와 같은 값).
                   전에는 첫 태그(#에너지)라 글마다 다른 말이 올라왔다. */}
@@ -160,9 +158,9 @@ const jsonLd = {
               {coverIcon && coverIconAt === 'full' && <BrandMark class="post-cover-mark" />}
               {/* 아이콘이 아직 없는 표지 — 들어갈 자리만 점선으로 띄운다(임시). */}
               {coverIconSlot && <span class="res-cover-slot" aria-hidden="true">아이콘</span>}
-              {coverLines && (
+              {coverTitle && (
                 <strong class="post-cover-line">
-                  {coverLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}
+                  {coverTitle.map((l, i) => <>{i > 0 && <br />}{l}</>)}
                 </strong>
               )}
               {coverFoot && <span class="post-cover-foot">{coverFoot}</span>}
