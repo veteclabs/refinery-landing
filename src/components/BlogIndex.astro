@@ -50,7 +50,6 @@ const t = ko
       tabs: '글 종류',
       latest: '최신',
       slotNew: '최신 소식',
-      slotPick: '추천',
       search: '글 검색',
       result: (q: string) => `‘${q}’ 검색 결과`,
       empty: '찾는 글이 없습니다. 다른 낱말로 검색해 보세요.',
@@ -69,7 +68,6 @@ const t = ko
       tabs: 'Post types',
       latest: 'Latest',
       slotNew: 'Latest',
-      slotPick: 'Editor\u2019s pick',
       search: 'Search posts',
       result: (q: string) => `Results for “${q}”`,
       empty: 'No posts match. Try a different word.',
@@ -92,7 +90,8 @@ const groups = CATEGORIES.map((c) => ({
 
 /* 자료. 글과 같은 판에 놓고 종류 탭 한 칸을 더 쓴다 — 탭 · 검색은 카드의
    data-cat · data-search 를 읽으므로 글이 아니어도 같은 스크립트가 함께 거른다. */
-const [featuredRes, ...restRes] = RESOURCES[lang];
+/* 자료는 대표 자리에 올리지 않는다 — 대표는 최신 글 한 장이다.
+   아래 격자가 자료 전부를 글과 함께 흘린다. */
 const resources = RESOURCES[lang];
 const resSlug = 'resource';
 
@@ -144,26 +143,15 @@ const labels = JSON.stringify({
     </div>
 
     <div class="bi-overview" id="bi-overview">
-      {/* 대표 자리 — 최신 글 · 자료 한 장씩 나란히. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
-          카드는 아래 격자와 같은 컴포넌트다 — 크기만 두 배 가까이 크다. */}
-      {(featured || featuredRes) && (
+      {/* 대표 자리 — 최신 글 한 장이 칸을 다 쓴다. 접힘선 위라 표지에 lazy 를 걸지 않는다(LCP).
+          카드 컴포넌트는 아래 격자와 같지만 여기서만 가로로 눕는다(표지 왼쪽 · 글 오른쪽) —
+          크기만 키우면 아래 카드와 역할이 갈리지 않아 이름표에 기대게 된다. */}
+      {featured && (
         <section class="bi-featured" aria-label={t.latest}>
           <div class="ind-container">
-            <div class="ind-grid bi-feature-grid">
-              {/* 두 자리에 각각 이름을 붙인다 — 왼쪽은 새로 올라온 것, 오른쪽은 골라 둔 것.
-                  이름이 없으면 왜 이 둘만 크게 떠 있는지 읽히지 않는다. */}
-              {featured && (
-                <div class="bi-slot">
-                  <h2 class="bi-slot-label">{t.slotNew}</h2>
-                  <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
-                </div>
-              )}
-              {featuredRes && (
-                <div class="bi-slot">
-                  <h2 class="bi-slot-label">{t.slotPick}</h2>
-                  <ResourceCard item={featuredRes} lang={lang} eager />
-                </div>
-              )}
+            <div class="bi-slot">
+              <h2 class="bi-slot-label">{t.slotNew}</h2>
+              <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1279px) 50vw, 830px" />
             </div>
           </div>
         </section>
@@ -173,7 +161,7 @@ const labels = JSON.stringify({
       <section class="bi-cat">
         <div class="ind-container">
           <div class="ind-grid ind-grid-3">
-            {restRes.map((item) => <ResourceCard item={item} lang={lang} />)}
+            {resources.map((item) => <ResourceCard item={item} lang={lang} />)}
             {rest.map((post) => <BlogCard post={post} />)}
           </div>
         </div>

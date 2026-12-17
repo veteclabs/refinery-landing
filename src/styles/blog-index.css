@@ -68,8 +68,7 @@
 /* ── 대표 자리 ── 최신 글 1편 · 자료 1편을 2열 1줄로 둔다.
    카드는 아래 격자와 같은 컴포넌트이고 칸만 두 배 가까이 넓다(1440px 에서 672px). */
 .bi-featured { padding-top: 56px; }
-/* 대표 자리 두 칸. 각 칸이 머리글 한 줄 + 카드다 — 칸 자체가 세로 flex 라
-   카드가 남은 높이를 채우고 두 칸의 바닥선이 맞는다. */
+/* 대표 자리 한 칸 — 머리글 한 줄 + 카드다. */
 .bi-slot { display: flex; flex-direction: column; min-width: 0; }
 .bi-slot > :last-child { flex: 1; }
 .bi-slot-label {
@@ -77,21 +76,31 @@
   color: var(--text-muted);
 }
 
-.bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 28px; grid-auto-rows: 1fr; }
-/* 표지 안 글자는 칸 폭 비율(cqw)로 잡는다 — 칸이 넓어진 만큼 글자도 같이 커진다.
-   ⚠️ 비율은 격자 카드(칸 431px)에서 그대로 뽑은 값이다. 글 상세 표지 값
-      (3.655 · 6.266 …)을 쓰면 대표 카드만 한 단 더 커진다.
-        안여백 28/22/30 → 6.497 / 5.104 / 6.961 · 사이 8 → 1.856
-        라벨 14 → 3.248(안여백 4/11 → 0.928 / 2.552) · 대제목 24 → 5.568
-        아래 글 13 → 3.016 */
-/* 표지 안 글자 · 여백은 res-card.css 가 이미 cqw 로 잡는다 — 칸이 커지면
-   비율대로 함께 커지므로 대표 자리 전용 값은 두지 않는다. */
-/* 카드 아래 글도 한 단 키운다 — 칸이 넓어진 만큼 격자 카드와 같은 크기면 작아 보인다. */
-.blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 1.9vw, 26px); }
-.blog-list .bi-feature-grid .res-card p { font-size: 16px; }
+/* 대표 카드는 가로로 눕는다 — 표지 왼쪽 · 글 오른쪽. 아래 격자 카드는 세로라
+   이 한 장만 모양이 다르고, 그래서 이름표 없이도 다른 자리로 읽힌다.
+   ⚠️ 카드 안쪽 차례는 BlogCard 가 쥔다 — 표지 · h3 · p · .blog-meta 넷이다.
+      표지를 1열에 세 줄 전부 걸치게 두고 나머지 셋을 2열에 쌓는다. */
+.blog-list .bi-featured .res-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  /* ⚠️ 위아래의 1fr 두 줄이 남는 높이를 먹는다. 글 세 줄만 두면 표지(1 / -1)가
+     제 높이를 그 세 줄에 나눠 주어 제목 · 요약 · 날짜가 카드 높이만큼 벌어진다.
+     align-content 로는 막지 못한다 — 걸친 항목의 높이는 늘 줄로 간다. */
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: 44px;
+}
+.blog-list .bi-featured .res-card .res-thumb { grid-column: 1; grid-row: 1 / -1; }
+.blog-list .bi-featured .res-card > :not(.res-thumb) { grid-column: 2; }
+/* 표지와 글 사이 여백은 column-gap 이 쥔다 — 세로 카드 때의 margin-top 을 지운다. */
+.blog-list .bi-featured .res-card h3 { grid-row: 2; margin-top: 0; font-size: clamp(22px, 2.2vw, 30px); }
+.blog-list .bi-featured .res-card p { grid-row: 3; font-size: 17px; }
+.blog-list .bi-featured .res-card .blog-meta { grid-row: 4; }
+/* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
+   함께 커지므로 대표 자리 전용 값은 두지 않는다. */
 @media (max-width: 900px) {
   .bi-featured { padding-top: 40px; }
-  .bi-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  /* 좁은 화면에서는 아래 격자 카드와 같은 세로로 돌아간다. */
+  .blog-list .bi-featured .res-card { display: block; }
 }
 
 /* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
