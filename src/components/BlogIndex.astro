@@ -46,8 +46,6 @@ const t = ko
          ⚠️ 리포트가 목록에 들어오면 백서와 한 이름으로 묶인다. 가를 일이 생기면
             그때 낱개 종류를 되살리고 이 탭을 한 단 위로 올린다. */
       resources: '자료',
-      all: '전체',
-      tabs: '글 종류',
       latest: '최신',
       slotNew: '최신 소식',
       search: '글 검색',
@@ -64,8 +62,6 @@ const t = ko
       eyebrow: 'Resources',
       h1: 'Reading that changed how the field decides',
       resources: 'Papers',
-      all: 'All',
-      tabs: 'Post types',
       latest: 'Latest',
       slotNew: 'Latest',
       search: 'Search posts',
@@ -116,20 +112,12 @@ const labels = JSON.stringify({
       </div>
     </section>
 
-    {/* 종류 탭 + 검색 · RSS */}
+    {/* 검색 · RSS. 종류 탭은 두지 않는다 — 고르는 길은 카드와 검색뿐이다.
+        ⚠️ 거르는 스크립트는 그대로다. 주소의 #<종류> 로 들어오면 여전히 그 종류만
+           걸러 보여 준다(labels.cats). 눌러서 고르는 자리만 없앴다. */}
     <div class="bi-bar">
       <div class="ind-container bi-bar-inner">
-        <nav class="bi-tabs" aria-label={t.tabs}>
-          <a href={t.canonical} class="bi-tab is-active" data-filter="all" aria-current="true">{t.all}</a>
-          {resources.length > 0 && (
-            <a href={`#${resSlug}`} class="bi-tab" data-filter={resSlug}>{t.resources}</a>
-          )}
-          {groups.map((g) => (
-            <a href={`#${g.slug}`} class="bi-tab" data-filter={g.slug}>{g.name}</a>
-          ))}
-        </nav>
-        {/* 검색 · RSS 는 한 덩어리로 묶어 오른쪽 끝에 붙인다 — 탭과 이 둘 사이만
-            벌어지고, 검색과 RSS 는 붙어 선다. */}
+        {/* 검색 · RSS 는 한 덩어리로 묶어 오른쪽 끝에 붙인다. */}
         <div class="bi-bar-right">
           <label class="bi-search">
             <span class="bi-sr">{t.search}</span>
@@ -197,7 +185,6 @@ const labels = JSON.stringify({
     const title = document.getElementById('bi-results-title')!;
     const empty = document.getElementById('bi-empty')!;
     const input = document.getElementById('bi-q') as HTMLInputElement;
-    const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('.bi-tab'));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('#bi-results-grid .res-card'));
     let cat = 'all';
 
@@ -206,12 +193,6 @@ const labels = JSON.stringify({
       const filtering = cat !== 'all' || q !== '';
       overview.hidden = filtering;
       results.hidden = !filtering;
-      tabs.forEach((tab) => {
-        const on = tab.dataset.filter === cat;
-        tab.classList.toggle('is-active', on);
-        if (on) tab.setAttribute('aria-current', 'true');
-        else tab.removeAttribute('aria-current');
-      });
       if (filtering) {
         let shown = 0;
         cards.forEach((card) => {
@@ -249,7 +230,7 @@ const labels = JSON.stringify({
       cat = link.dataset.filter || 'all';
       input.value = '';
       render();
-      // 탭 줄이 화면 위로 지나가 있을 때만 끌어올린다(맨 위에서 누르면 그대로 둔다).
+      // 검색 줄이 화면 위로 지나가 있을 때만 끌어올린다(맨 위에서 누르면 그대로 둔다).
       const bar = document.querySelector<HTMLElement>('.bi-bar');
       if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
     });

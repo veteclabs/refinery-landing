@@ -3,58 +3,10 @@
    ⚠️ 전역 CSS다 — 선택자는 모두 .blog-list 안이거나 .bi-* 다. */
 
 
-/* ── 종류 탭 + 검색 ── 히어로 바로 아래 한 줄.
-   줄 아래 구분선도, 고른 탭의 밑줄도 두지 않는다 — 글자색과 굵기로만 가린다. */
+/* ── 검색 ── 히어로 바로 아래 한 줄. 종류 탭은 두지 않는다. */
 .bi-bar { margin-top: 56px; scroll-margin-top: 70px; } /* 70px = 고정 내비 */
-.bi-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-/* ⚠️ 당기지 않는다. 탭이 모두 테두리 있는 알약이라 그 알약의 왼쪽이 눈에 보이는
-   기준선이다 — 첫 탭의 알약 왼쪽이 대제목 · 구분선 · 카드와 같은 선에 선다.
-   전에는 고르지 않은 탭이 맨글자였다. 그때는 눈에 보이는 왼쪽 끝이 글자라
-   선보다 18px(알약 안여백) 안쪽에서 시작해 줄 전체가 떠 보였다. */
-.bi-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.bi-tabs::-webkit-scrollbar { display: none; }
-.bi-tab {
-  /* 고른 탭에만 이름 앞에 점 하나(::before)가 선다 — 사이 간격은 gap 이 쥔다. */
-  display: inline-flex; align-items: center; gap: 8px; flex: none;
-  /* 알약은 낮다 — 높이 34px(한 줄 상자 26 + 위아래 3 + 테두리 1 x 2) · 좌우 12px.
-     이름 양옆에 점 자리(6 + gap 8)가 하나씩 있어 실제 여백은 26px 이다.
-     ⚠️ 오른쪽 검색칸(40px)과 일부러 다르게 둔다. 전에는 같은 40px 이었는데
-        탭이 글자만 있는 가벼운 것이라 검색칸과 같은 덩치로는 무거웠다. */
-  padding: 3px 12px; border-radius: 999px;
-  /* 고르지 않은 탭도 알약이다 — 흰 면에 테두리 한 줄. 랜딩 운영체제 섹션
-     (#teams)의 고르지 않은 라벨과 같은 값이다(#fff + 1px var(--border2)). */
-  border: 1px solid var(--border2); background: #fff;
-  font-size: 16px; font-weight: 500; color: var(--text-muted);
-  transition: color .15s, background-color .15s, border-color .15s;
-}
-/* 호버 면은 토큰이다 — 전에는 rgba(22, 32, 44, .04) 를 직접 적었다.
-   --bg-soft(#F6F8FA)는 그 값과 거의 같은 밝기이고, 고른 탭의 브랜드 50
-   (#EEF4FB)보다 밝아 둘이 섞이지 않는다 — 호버는 중성 · 선택은 브랜드다.
-   ⚠️ 이 페이지가 읽는 토큰은 industry.css 의 :root 다(global.css 는 읽지
-      않는다). --bg-card2 · --accent-glow 는 거기 없어 값이 비고 면이 사라진다.
-   ⚠️ --bg-card(#EFF2F5)는 쓰지 않는다. 브랜드 50 과 밝기가 거의 같아
-      나란히 두면 어느 쪽이 고른 것인지 보이지 않는다. */
-.bi-tab:hover { color: var(--text); background: var(--bg-soft); border-color: var(--text-muted); }
-/* 이름 앞 점은 고른 탭에만 보인다 — 점 자체가 고름 표시다.
-   점 자리는 이름 양옆에 하나씩 둔다(::before · ::after). 왼쪽 하나만 두면
-   고르지 않은 탭에서 이름이 오른쪽으로 14px 밀려 알약 안에서 치우쳐 보인다.
-   ⚠️ display 가 아니라 visibility 로 숨긴다. 자리(6px + gap 8px)를 늘 비워 둬야
-      탭을 바꿀 때 알약 폭이 변하지 않는다 — display: none 이면 고른 탭만 14px
-      넓어져, 누를 때마다 뒤 탭들이 그만큼 밀렸다. */
-.bi-tab::before, .bi-tab::after {
-  content: ''; display: block; flex: none; visibility: hidden;
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-}
-.bi-tab.is-active::before { visibility: visible; }
-/* 고른 탭은 면을 채운 알약이다 — 랜딩 운영체제 섹션(#teams)의 고른 라벨과 같은
-   언어다(999px 알약 · 면을 채운다). 높이는 오른쪽 검색칸과 같은 40px 이다.
-   면은 브랜드 50(#EEF4FB)이다. 밝은 면이라 글자는 흰색이 아니라 잉크로 둔다 —
-   #16202C 가 14.9:1 이다. 테두리는 면과 같은 색으로 둔다 — 고르지 않은 탭의
-   테두리가 사라지는 게 아니라 면에 묻히는 것이라 높이가 그대로다. */
-.bi-tab.is-active { color: var(--text); font-weight: 600; background: #EEF4FB; border-color: #EEF4FB; }
-.bi-tab.is-active:hover { color: var(--text); background: #EEF4FB; border-color: #EEF4FB; }
-.bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
+/* 검색 · RSS 한 덩어리만 남아 오른쪽 끝에 붙는다(전에는 왼쪽에 탭이 있었다). */
+.bi-bar-inner { display: flex; align-items: center; justify-content: flex-end; gap: 24px; }
 .bi-search {
   display: flex; align-items: center; gap: 8px; flex: none; width: 240px; height: 40px;
   padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: #fff;
@@ -103,6 +55,22 @@
   .blog-list .bi-featured .res-card { display: block; }
 }
 
+/* 날짜 | 종류 줄은 이 페이지에서만 한 단 키운다(13 -> 15px). 아래 카드는
+   소제목을 감춰 대제목 다음에 바로 오는 줄이라, 13px 으로는 가늘게 떠 있었다.
+   ⚠️ blog-card.css 의 바탕값은 그대로 13px 이다 — 글 끝 「다른 글」 등
+      다른 자리까지 함께 커지지 않게 여기서만 덮어쓴다. */
+.blog-list #bi-overview .blog-meta,
+.blog-list #bi-results .blog-meta { font-size: 15px; }
+.blog-list #bi-overview .blog-meta-bar,
+.blog-list #bi-results .blog-meta-bar { height: 12px; }
+
+/* 아래 격자 카드는 대제목 · 날짜 | 종류만 보인다 — 소제목은 감춘다.
+   대표 카드(.bi-featured)에는 그대로 둔다. 거기 한 장만 글을 길게 보인다.
+   ⚠️ 마크업에서 빼지 않고 감춘다 — BlogCard · ResourceCard 는 글 끝 「다른 글」 ·
+      산업 페이지도 함께 쓴다. 되살릴 때 이 한 줄만 지우면 된다. */
+.blog-list .bi-cat .res-card > p,
+.blog-list .bi-results .res-card > p { display: none; }
+
 /* ── 섹션 ── 머리글 없는 격자 하나다. 머리글(.bi-cat-head)은 탭 · 검색 결과에만 쓴다. */
 .bi-overview, .bi-results { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
 .bi-cat { padding-top: 95px; scroll-margin-top: 70px; }
@@ -140,7 +108,7 @@
      (313/314px)이 이미 같아, 이 두 값만 맞추면 선도 같은 높이에 선다. */
   padding-bottom: 80px; border-bottom: 1px solid var(--border);
 }
-/* 선에서 탭 줄까지 48px — .wp-header-foot 의 padding-top 과 같은 값이다. */
+/* 선에서 검색 줄까지 48px — .wp-header-foot 의 padding-top 과 같은 값이다. */
 .blog-list.res-page .bi-bar { margin-top: 48px; }
 
 /* 좁은 화면 히어로 아래 여백. 자료실 값(72px)을 그대로 두면 소개 문장과 검색 칸 사이가 비어 보인다. */
@@ -148,7 +116,7 @@
   .blog-list.res-page .ind-hero { padding-bottom: 32px; }
 }
 
-/* 검색 · RSS 묶음 — 탭 줄의 오른쪽 끝. */
+/* 검색 · RSS 묶음 — 줄의 오른쪽 끝. */
 .bi-bar-right { display: flex; align-items: center; gap: 16px; flex: none; }
 /* RSS 구독 — 검색칸 오른쪽 작은 글자 링크. */
 .bi-rss { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 14px; font-weight: 500; color: var(--text-muted); white-space: nowrap; transition: color .15s; }
