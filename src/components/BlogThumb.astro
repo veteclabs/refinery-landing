@@ -36,6 +36,7 @@ const d = post.data;
       alt=""
       widths={[383, 560, 766, 1104, 1440]}
       sizes={sizes}
+      draggable={false}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
     />
@@ -44,10 +45,10 @@ const d = post.data;
   {d.image && <BrandLogo class="thumb-mark" />}
   {/* 밑색 위에 깔리는 무늬. 표지 사진(image)과 달리 덮지 않고 섞인다. */}
   {d.coverTexture && (
-    <img class="thumb-texture" src={d.coverTexture} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class="thumb-texture" src={d.coverTexture} alt="" aria-hidden="true" draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}
   {d.coverIcon && (
-    <img class:list={['thumb-icon', d.coverIconAt === 'center' && 'is-center', d.coverIconAt === 'full' && 'is-full']} src={d.coverIcon} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class:list={['thumb-icon', d.coverIconAt === 'center' && 'is-center', d.coverIconAt === 'full' && 'is-full']} src={d.coverIcon} alt="" draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}
   {d.category && !d.hideCoverKind && (
     <div class="res-cover">
