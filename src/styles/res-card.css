@@ -319,14 +319,14 @@
   /* 자료 표지의 종류 라벨. 모서리만 테두리 상자 · 구분선 · 하단 상자처럼 직선이다.
      크기 · 면 · 글자색은 공통 규칙과 아래 data-tone 규칙이 쥔다 — 면의 밝기로
      갈리지 그래픽 유무로 갈리지 않는다. */
-  .res-thumb:has(.res-cover-graphic) .res-cover-kind {
+  .res-thumb:has(.res-cover-graphic) .res-cover-kind,
+  .res-thumb:has(.res-cover-graphic) .res-cover-topic {
     padding: 0.9cqw 2.2cqw; border-radius: 0;
   }
 
   /* 자료 표지의 종류 · 주제 줄도 왼쪽 글 칸 아래에 선다 — 인사이트 표지와 같다. */
   .res-thumb:has(.res-cover-graphic) .res-cover-meta { order: 1; margin-top: auto; }
   /* 밝은 면(자료 표지)에서는 주제를 잉크색 쪽으로 */
-  .blog-list .res-thumb[data-tone="ink"] .res-cover-topic { color: #16202C; }
   /* 글이 놓이는 왼쪽에 브랜드색 면을 깐다 — 구분선 하나를 긋던 자리를 대신한다.
      브랜드 기본 하늘색(#76A6D7) 하나를 왼쪽에 깔고 오른쪽으로 갈수록 투명해진다.
      색은 바뀌지 않고 알파만 흐른다(.50 → 0) — 표지 밑색이 무엇이든 같은 세기로 얹힌다.
@@ -421,7 +421,12 @@
      색만 면을 따른다 — 라벨은 흰 면 위 먹색이고 이쪽은 표지 면 위다. */
   .res-cover-topic {
     font-size: max(9px, 2cqw); font-weight: 600; letter-spacing: -.2px;
-    color: #fff; white-space: nowrap;
+    white-space: nowrap; align-self: flex-start;
+    /* 종류와 같은 라벨 박스인데 면이 정반대다 — 종류가 흰 면이면 이쪽은 먹색,
+       종류가 먹색이면 이쪽이 흰 면이다. 한 줄에 선 둘이 음양으로 갈려
+       같은 모양이어도 서로 다른 것으로 읽힌다. */
+    color: #fff; background: #16202C;
+    padding: 0.8cqw 2.1cqw; border-radius: 6px;
   }
   /* 자료 표지의 주제는 영문이라 글꼴을 JetBrains Mono 로 바꾼다 — 푸터 태그라인 ·
      유즈케이스 번호와 같은 한 벌이다. 자간은 모노 쪽이 이미 넉넉해 0 으로 돌린다.
@@ -430,7 +435,6 @@
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     letter-spacing: 0;
   }
-  .blog-list .res-thumb.is-empty[data-tone="ink"] .res-cover-topic { color: #16202C; }
 
   .res-cover-kind {
     /* 굵기는 각 페이지 히어로 태그라인(.wr-tag / .wp-eyebrow)과 같은 600이다.

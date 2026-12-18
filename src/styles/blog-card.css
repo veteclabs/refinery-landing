@@ -52,6 +52,10 @@
 .blog-list .res-thumb[data-tone="ink"] .res-cover-kind {
   color: #fff; background: #151B23; border: none;
 }
+/* 주제는 종류의 반대다 — 밝은 표지에서는 흰 면에 먹색 글자다. */
+.blog-list .res-thumb[data-tone="ink"] .res-cover-topic {
+  color: #16202C; background: #fff;
+}
 /* 어두운 표지(인사이트 · 가이드)의 라벨은 공통 규칙 그대로 흰 면 · 먹색 글자다.
    표지 대제목만 흰색으로 둔다. */
 .blog-list .res-thumb[data-tone="white"] .res-cover-line { color: #fff; }
