@@ -6,6 +6,7 @@ pubDate: 2026-07-29
 updatedDate: 2026-07-31
 author: "Refinery팀"
 tags: ["모범사례", "데이터", "온톨로지"]
+hideCoverMeta: true
 category: "가이드"
 coverColor: "#4A5059"
 coverFoot: "가이드"

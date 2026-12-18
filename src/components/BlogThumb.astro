@@ -56,10 +56,12 @@ const d = post.data;
           카드마다 다른 말이 올라왔다. */}
       {/* 종류 라벨 옆에 주제를 둔다 — 「인사이트  에너지」. 한때 대제목 앞에
           붙였는데(「에너지, 낭비는…」) 제목이 길어지고 주제가 제목처럼 읽혔다. */}
-      <span class="res-cover-meta">
-        <span class="res-cover-kind">{d.category}</span>
-        {d.tags[0] && <span class="res-cover-topic">{d.tags[0].charAt(0).toUpperCase() + d.tags[0].slice(1)}</span>}
-      </span>
+      {!d.hideCoverMeta && (
+        <span class="res-cover-meta">
+          <span class="res-cover-kind">{d.category}</span>
+          {d.tags[0] && <span class="res-cover-topic">{d.tags[0].charAt(0).toUpperCase() + d.tags[0].slice(1)}</span>}
+        </span>
+      )}
       {/* 대제목 위 리파이너리 심볼. 전면 그래픽이 있는 표지(인사이트)에만 둔다 —
           사진 표지에는 이미 가운데 심볼(.thumb-mark)이 있고, 자료 표지는 제품 캡처라
           심볼이 겹칠 자리가 없다. */}
