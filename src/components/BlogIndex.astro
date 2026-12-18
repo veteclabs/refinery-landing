@@ -89,12 +89,14 @@ const [featuredRes, ...restRes] = RESOURCES[lang];
                 마우스를 올렸을 때 막 위로 대제목 · 날짜와 함께 떠오른다. */}
             {featured && (
               <div class="bi-slot">
-                <BlogCard post={featured} eager eyebrow={t.slotNew} sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
+                <p class="bi-slot-label">{t.slotNew}</p>
+                <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
               </div>
             )}
             {featuredRes && (
               <div class="bi-slot">
-                <ResourceCard item={featuredRes} lang={lang} eager eyebrow={t.slotPick} />
+                <p class="bi-slot-label">{t.slotPick}</p>
+                <ResourceCard item={featuredRes} lang={lang} eager />
               </div>
             )}
           </div>
