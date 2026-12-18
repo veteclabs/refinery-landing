@@ -8,7 +8,6 @@ import { formatDateKo } from '../utils/date';
 import { coverTone } from '../utils/cover-tone';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import BlogCard from '../components/BlogCard.astro';
 import { blogBase, categorySlug, splitLines, type Post } from '../utils/blog';
 import type { MarkdownHeading } from 'astro';
 import '../styles/res-card.css';
@@ -225,18 +224,10 @@ const jsonLd = {
       )}
     </div>
 
-    {/* 다른 글 — 같은 종류 먼저, 나머지는 최신순. 카드는 목록과 같은 컴포넌트다. */}
-    {related.length > 0 && (
-      <section class="post-related res-page blog-list">
-        <div class="post-related-head">
-          <h2>{T.related}</h2>
-          <a href={T.base}>{T.all}<span aria-hidden="true"> →</span></a>
-        </div>
-        <div class="post-related-grid">
-          {related.map((p) => <BlogCard post={p} />)}
-        </div>
-      </section>
-    )}
+    {/* 글 끝 「다른 글」 격자는 두지 않는다. 글을 다 읽은 자리에서 카드 셋이
+        다시 펼쳐지면 목록으로 돌아간 것처럼 보여, 맺음이 흐려졌다.
+        related prop · relatedPosts() · .post-related 규칙은 그대로 둔다 — 되살릴
+        여지를 남긴다. */}
   </main>
 
   <Footer />
