@@ -208,10 +208,11 @@
 .wp-article { counter-reset: wp-sec; }
 .wp-md h2 {
   counter-increment: wp-sec;
-  /* 절 사이 간격 — 솔루션의 .ind-section 안여백과 같은 180px 이다(전에는 96px).
-     ⚠️ 솔루션은 안여백 180 두 장이 겹쳐 절 사이가 360px 이지만 여기는 180px 하나다.
-        거기는 한 절이 큰 격자 · 사진 한 벌인데 여기는 270자 안팎의 문단 몇이라,
-        360px 을 그대로 두면 절 사이가 화면 한 장만큼 비어 버린다. */
+  /* 절 사이 간격 — 솔루션 페이지에서 실제로 재서 맞춘 값이다.
+     거기는 .ind-section 이 안여백 90 + 90 으로 맞물려, 앞 절 내용의 끝에서
+     다음 절 제목까지가 180px 이다(좁은 폭 84 + 84 = 168px).
+     ⚠️ 솔루션의 첫 절만 안여백이 180 이라 246px 이다 — 그 한 자리는 따라가지
+        않는다. 여기 첫 절 위에는 요약이 있고 성격이 다르다. */
   margin-top: 180px; scroll-margin-top: 88px;
   /* 제목 아래 구분선. 선은 제목 쪽에 붙여(28px) 아래 글과는 벌린다(44px) —
      위아래를 같게 두면 선이 어느 쪽 것인지 흐려진다.
@@ -312,11 +313,17 @@
 
 /* 목차는 1280px 아래에서 아예 달지 않는다(.wp-toc-col) — 블로그 글과 같다.
    예전에는 두 단이 안 되는 폭에서 목차를 본문 위로 올려 쌓았다. */
+/* 절 사이도 솔루션을 따라간다 — 거기도 900px 아래에서 안여백이 90 -> 84 로
+   줄어 절 사이가 180 -> 168px 이 된다.
+   ⚠️ 이 블록은 위의 .wp-md h2 보다 '뒤'에 있어야 한다. 미디어쿼리는 우선순위를
+      올리지 않아, 앞에 두면 같은 선택자인 기준 규칙에 덮인다. */
+@media (max-width: 900px) { .wp-md h2 { margin-top: 168px; } }
+
 @media (max-width: 640px) {
   /* 절 사이 — 솔루션이 좁은 화면에서 안여백을 180 -> 84px 로 줄이는 것과 같다
      (.ind-industry .ind-section). 180px 은 넓은 화면 기준이라 세로가 짧은
      화면에서는 빈 자리가 화면의 절반 가까이를 먹는다. */
-  .wp-md h2 { margin-top: 84px; padding-bottom: 20px; margin-bottom: 28px; }
+  .wp-md h2 { padding-bottom: 20px; margin-bottom: 28px; }
   /* 문구가 두 줄이 되면 링크가 아래로 내려가는데, space-between이 남긴
      어중간한 자리 대신 왼쪽으로 쌓는다. */
   .wp-end { flex-direction: column; align-items: flex-start; gap: 14px; }
