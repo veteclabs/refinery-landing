@@ -62,9 +62,10 @@ img { max-width: 100%; height: auto; }
    그 차이만큼만 표지를 내린다 — 두 페이지에서 내용이 같은 높이에서 시작한다.
    좁은 화면은 백서가 120px으로 줄이므로(@900px) 여기도 50px로 맞춘다. */
 .post-thumb {
-  /* 16:9. 표지로 쓰는 사진이 16:9라 잘리는 곳 없이 통째로 들어온다
-     (2.34:1이던 때는 세로 111px이 잘려 나갔다). 738px 기둥에서 높이 415px이다. */
-  margin-top: 110px; aspect-ratio: 16 / 9;
+  /* 16:10 — 목록 카드(.res-thumb)와 같은 비다. 글을 연 표지가 카드를 그대로
+     키운 모습이 되도록 맞췄다(738px 기둥에서 461px, 격자 카드 483x302 의 1.528배).
+     ⚠️ 사진 표지는 16:9 라 위아래가 조금 잘린다 — 카드에서 이미 그렇게 보인다. */
+  margin-top: 110px; aspect-ratio: 16 / 10;
   /* 표지 안 글자를 칸 폭에 대한 비율로 잡기 위한 기준. 아래 cqw 값들이 이 칸을 센다. */
   container-type: inline-size;
   background: var(--bg-soft); border-radius: var(--radius); overflow: hidden;
@@ -142,20 +143,23 @@ img { max-width: 100%; height: auto; }
    칸이 커지거나 좁아지면 같은 비율로 따라간다(모바일 표지도 자동으로 맞는다).
      태그라인 14/383 = 3.655cqw · 대제목 24 → 6.266 · 아래 글 13 → 3.394
      사이 8 → 2.089 · 안여백 28/22/30 → 7.311 / 5.744 / 7.833 */
+/* 표지 안의 값은 전부 목록 카드(.res-cover)와 같은 cqw 다 — 칸 폭에 대한
+   비율이라, 738px 기둥에서 격자 카드(483px)의 1.528배로 통째로 커진다.
+   한때 여기만 1.125배로 키워 두어 카드와 다른 모습이었다. */
 .post-cover {
   position: absolute; inset: 0; z-index: 2;
-  padding: 7.311cqw 5.744cqw 7.311cqw 7.833cqw;
-  display: flex; flex-direction: column; gap: 2.089cqw;
+  padding: 6.497cqw 5.104cqw 6.497cqw 6.961cqw;
+  display: flex; flex-direction: column; gap: 1.856cqw;
   pointer-events: none;
 }
 /* 전면 그래픽이 있는 표지는 왼쪽 절반이 글 자리다 — 목록 카드와 같은 규칙이다. */
-.post-thumb:has(.thumb-icon.is-full) .post-cover { padding-right: 58cqw; }
+.post-thumb:has(.thumb-icon.is-full) .post-cover { padding-right: 63cqw; }
 /* 라벨은 표지 맨 아래로 — 목록 카드와 같은 규칙이다. */
 /* 라벨 줄은 표지 맨 아래로. ⚠️ 라벨이 아니라 감싼 줄에 건다 — res-card.css 와 같다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover-meta { order: 1; margin-top: auto; }
 .post-cover-meta { display: flex; align-items: center; gap: 2.32cqw; align-self: flex-start; flex: none; }
-.post-cover-topic { font-size: 2.7cqw; font-weight: 500; letter-spacing: -.2px; color: rgba(255,255,255,.70); white-space: nowrap; }
-.post-thumb[data-tone="ink"] .post-cover-topic { color: rgba(22,32,44,.62); }
+.post-cover-topic { font-size: max(9px, 2cqw); font-weight: 600; letter-spacing: -.2px; color: #fff; white-space: nowrap; }
+.post-thumb[data-tone="ink"] .post-cover-topic { color: #16202C; }
 /* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
   content: ''; position: absolute; z-index: -1;
@@ -178,31 +182,30 @@ img { max-width: 100%; height: auto; }
    버튼(.btn-primary)과 같은 값이고, 안여백만 칸 폭 비율(cqw)로 잡아 칸이 커져도
    글자와 면의 관계가 유지된다(383px 카드의 4px · 11px 과 같은 비율이다). */
 .post-cover-kind {
-  font-size: 3.655cqw; font-weight: 600; line-height: 1.25; letter-spacing: -0.014em; color: #16202C;
-  align-self: flex-start;
-  padding: 1.044cqw 2.872cqw; border-radius: 6px;
-  background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
-  -webkit-backdrop-filter: blur(8px) saturate(1.1);
-  backdrop-filter: blur(8px) saturate(1.1);
+  font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -0.2px;
+  align-self: flex-start; white-space: nowrap;
+  padding: 0.8cqw 2.1cqw; border-radius: 6px;
+  /* 면은 목록 카드와 같은 규칙이다 — 어두운 표지에서는 흰 면에 먹색 글자다.
+     반투명 유리는 뒤의 표지가 비쳐 글자와 섞였다. */
+  color: #16202C; background: #fff; border: none;
 }
 /* 표지 오른쪽 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 자리다. */
 .post-cover-mark {
-  position: absolute; top: 6.497cqw; right: 5.104cqw;
-  width: 3.9cqw; height: auto; color: #fff;
+  position: absolute; top: 6.497cqw; right: 6.497cqw;
+  width: max(14px, 3.944cqw); height: auto; color: #fff;
 }
-.post-cover-line { font-size: 6.266cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
+.post-cover-line { font-size: max(19px, 5.568cqw); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
 /* 카드와 같이 아래로 밀어 붙인다. */
-.post-cover-foot { margin-top: auto; font-size: 3.394cqw; font-weight: 400; letter-spacing: -0.015em; color: #16202C; }
+.post-cover-foot { margin-top: auto; font-size: max(11px, 3.016cqw); font-weight: 400; letter-spacing: -0.2px; color: #16202C; }
 /* ⚠️ :has(img)만으로는 안 된다 — 표지 오른쪽 아래 아이콘(.thumb-icon)도 img라
    사진이 없는 표지까지 '사진 있음'으로 잡혀 흰 글자가 밝은 면에 얹혔다.
    배경으로 깔리는 표지 사진만 세어야 한다. */
 /* 밑색 위에서 잘 읽히는 쪽을 빌드 때 골라 data-tone으로 넘겨 준다. */
 .post-thumb[data-tone="white"] .post-cover-line,
-.post-thumb[data-tone="white"] .post-cover-kind,
 .post-thumb[data-tone="white"] .post-cover-foot { color: #fff; }
-/* 밝은 표지에서는 라벨 박스의 면 · 테두리를 뒤집는다 — 흰 반투명은 밝은 면에서 사라진다. */
+/* 밝은 표지에서는 라벨을 뒤집는다 — 먹색 면에 흰 글자다(목록 카드와 같다). */
 .post-thumb:not([data-tone="white"]) .post-cover-kind {
-  background: rgba(22,32,44,.07); border-color: rgba(22,32,44,.16);
+  color: #fff; background: #151B23; border: none;
 }
 /* 글에서 색을 직접 정했으면 자동 판정보다 우선한다. */
 .post-thumb[style*="--cover-fg"] .post-cover-line,
