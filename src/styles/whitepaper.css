@@ -208,12 +208,10 @@
 .wp-article { counter-reset: wp-sec; }
 .wp-md h2 {
   counter-increment: wp-sec;
-  /* 절 사이 간격 — 솔루션 페이지에서 실제로 재서 맞춘 값이다.
-     거기는 .ind-section 이 안여백 90 + 90 으로 맞물려, 앞 절 내용의 끝에서
-     다음 절 제목까지가 180px 이다(좁은 폭 84 + 84 = 168px).
-     ⚠️ 솔루션의 첫 절만 안여백이 180 이라 246px 이다 — 그 한 자리는 따라가지
-        않는다. 여기 첫 절 위에는 요약이 있고 성격이 다르다. */
-  margin-top: 180px; scroll-margin-top: 88px;
+  /* 절 사이 간격. 한때 솔루션 페이지(.ind-section 안여백 90 + 90 = 180px)에
+     맞췄는데, 솔루션은 절마다 그림 · 카드가 들어차 그 공백이 쉼으로 읽히지만
+     자료는 글만 이어져 끊긴 것처럼 보였다. 글 문서의 간격으로 되돌린다. */
+  margin-top: 120px; scroll-margin-top: 88px;
   /* 제목 아래 구분선. 선은 제목 쪽에 붙여(28px) 아래 글과는 벌린다(44px) —
      위아래를 같게 두면 선이 어느 쪽 것인지 흐려진다.
      ⚠️ 블로그 글(.post-body h2)은 선을 제목 '위'에 긋는다(border-top).
@@ -317,7 +315,7 @@
    줄어 절 사이가 180 -> 168px 이 된다.
    ⚠️ 이 블록은 위의 .wp-md h2 보다 '뒤'에 있어야 한다. 미디어쿼리는 우선순위를
       올리지 않아, 앞에 두면 같은 선택자인 기준 규칙에 덮인다. */
-@media (max-width: 900px) { .wp-md h2 { margin-top: 168px; } }
+@media (max-width: 900px) { .wp-md h2 { margin-top: 96px; } }
 
 @media (max-width: 640px) {
   /* 절 사이 — 솔루션이 좁은 화면에서 안여백을 180 -> 84px 로 줄이는 것과 같다
@@ -339,46 +337,60 @@
 /* ───────── 맺음 CTA ─────────
    히어로와 같은 방사형 그라데이션으로 문서를 닫는다. 흰 바탕에 글자만 있으면
    페이지가 끝났다는 신호가 없어 흐지부지 끝나 보였다.
-   가운데 정렬이던 것을 왼쪽으로 옮겨, 히어로 · 목차 · 본문과 같은 세로선에서
-   시작한다. 제목은 왼쪽 · 버튼은 오른쪽으로 벌린다(/why-refinery CTA와 같은 구성). */
+   지금은 회사 소개 페이지의 맺음 띠(.cmp-glow-band + .cmp-outro)와 같다 —
+   흰 면에 바닥에서 올라오는 빛, 문구와 버튼을 가운데에 세로로 쌓는다.
+   (한때 파란 그라데이션 면에 제목 왼쪽 · 버튼 오른쪽이었다.) */
 .wp-cta {
-  position: relative; overflow: hidden;
-  padding: 95px 0; text-align: left;
-  background: radial-gradient(125% 190% at 100% 100%,
-    #D5E4F7 0%, #9CC2E7 12%, #4E86CA 30%, #2B62A8 48%, #1B4374 70%, #16365C 100%);
-  background: radial-gradient(125% 190% at 100% 100% in oklab,
-    #D5E4F7 0%, #9CC2E7 12%, #4E86CA 30%, #2B62A8 48%, #1B4374 70%, #16365C 100%);
+  /* 위아래 110px · 560px 이하 60px — 회사 소개와 같다(저쪽은 솔루션 CTA 에서
+     가져온 값이라고 적혀 있다). */
+  display: flex; align-items: center;
+  padding: 110px 0; text-align: center;
+  /* 바닥에서 올라오는 빛. 정지점 열셋은 회사 소개에서 그대로 가져왔다 —
+     smootherstep 으로 뽑은 값이라 두 점짜리 그라데이션의 테가 없다.
+     아래 구분선은 두지 않는다 — 빛이 띠 아랫변에서 가장 진한데 그 위에 선을
+     그으면 빛이 잘린 것처럼 보인다. */
+  background: #FFFFFF radial-gradient(62% 100% at 50% 100%,
+    rgba(238, 244, 251, 1) 0%,
+    rgba(238, 244, 251, 0.995) 8.33%,
+    rgba(238, 244, 251, 0.965) 16.67%,
+    rgba(238, 244, 251, 0.896) 25%,
+    rgba(238, 244, 251, 0.79) 33.33%,
+    rgba(238, 244, 251, 0.653) 41.67%,
+    rgba(238, 244, 251, 0.5) 50%,
+    rgba(238, 244, 251, 0.347) 58.33%,
+    rgba(238, 244, 251, 0.21) 66.67%,
+    rgba(238, 244, 251, 0.104) 75%,
+    rgba(238, 244, 251, 0.035) 83.33%,
+    rgba(238, 244, 251, 0.005) 91.67%,
+    rgba(238, 244, 251, 0) 100%);
 }
+/* 문구 → 버튼 40px. 회사 소개에 적힌 대로 솔루션 CTA 에서 실측한 간격이다. */
 .wp-cta .ind-container {
-  position: relative; z-index: 1;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 48px; flex-wrap: wrap;
+  display: flex; flex-direction: column; align-items: center; gap: 40px;
+  text-align: center;
 }
-.wp-cta .ind-container > * { flex: none; }
-/* 글자·버튼 값은 /why-refinery의 CTA(.wr-cta-bg)와 같다. */
+/* 글자값은 회사 소개 맺음 문구(.cmp-outro-title)와 같다 —
+   clamp(26~40px) / 600 / -0.8px / 행간 1.35, 흰 면이라 먹색이다. */
 .wp-cta h2 {
-  font-size: clamp(26px, 3.6vw, 40px); font-weight: 500;
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 40px); font-weight: 600;
   letter-spacing: -0.8px; line-height: 1.35;
-  color: #fff; margin-bottom: 0; text-wrap: initial;
+  color: var(--text); word-break: keep-all; text-wrap: initial;
 }
-.wp-cta .ind-btn-primary {
-  margin-top: 0; padding: 9px 22px;
-  font-size: 15px; font-weight: 400;
-  /* 예지보전 히어로의 '플랫폼 개요' 버튼(.ind-btn-ghost)과 같은 값이다 —
-     빈 면에 흰 테두리·흰 글자. 면을 채우면 파란 배경 위에서 색이 두 번 겹친다. */
-  background: transparent; color: #fff;
-  border: 1px solid rgba(255,255,255,.6); border-radius: 6px; transition: all .2s;
+/* 버튼 — 면 · 테두리 · 모서리는 헤더 CTA(.btn-primary) 그대로, 크기만 사이트
+   CTA 규격이다. 안여백 10/25px 은 테두리 1px 을 뺀 값이라 전체 높이가 48px 로
+   솔루션 CTA 버튼과 같아진다.
+   ⚠️ 호버는 따로 준다 — nav-footer.css 의 .btn-primary:hover 가 면을 #EFF2F5 로
+      바꾸는데 흰 글자가 그 위에서 사라진다. 헤더 안에서 쓰는 값과 같게 맞춘다. */
+.wp-cta .wp-cta-btn {
+  padding: 10px 25px; font-size: 16px; border-radius: 6px; line-height: 26px;
 }
-/* hover도 그 버튼과 같다 — 흰 면에 하늘색 글자. */
-.wp-cta .ind-btn-primary:hover {
-  background: #fff; border-color: #fff; color: #76a6d7; transform: none;
+.wp-cta .wp-cta-btn:hover,
+.wp-cta .wp-cta-btn:active {
+  background: #5A8FC5; color: #ffffff; border-color: #5A8FC5;
 }
-@media (max-width: 900px) {
-  .wp-cta { padding: 64px 0; }
-  .wp-cta .ind-container { gap: 28px; }
-  /* 좁아지면 버튼이 아래로 내려온다 — 제목과 붙지 않게 여백을 되살린다. */
-  .wp-cta .ind-btn-primary { margin-top: 32px; }
-}
+@media (max-width: 900px) { .wp-cta .ind-container { gap: 28px; } }
+@media (max-width: 560px) { .wp-cta { padding: 60px 0; } }
 
 /* ───────── 링크 복사 ─────────
    머리글이 흰 바탕으로 내려왔으므로 블로그 글(.post-copy)과 같은 흰 알약이다.
