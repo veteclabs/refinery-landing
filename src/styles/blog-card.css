@@ -26,7 +26,6 @@
    안 나와 읽히지 않는다 — 자료실이 빈 표지에 글자를 두지 않기로 한 이유다.
    여기서는 태그가 카드의 유일한 분류라 비울 수 없어, 비어 있는 동안만
    본문 보조색(7.39:1)으로 둔다. 하늘색의 톤을 새로 만들지는 않는다. */
-.blog-list .res-thumb.is-empty .res-cover-kind { color: #16202C; }
 /* 표지 안 대제목도 같은 사정이다 — 자료실은 어두운 사진 위라 흰색이지만
    여기서는 밝은 밑판(#F6F8FA) 위라 잉크색이어야 읽힌다.
    크기·굵기·행간·자간은 자료실(.res-cover-line)과 같은 값을 그대로 쓴다. */
@@ -46,22 +45,13 @@
 /* 글자색은 밑색 위에서 잘 읽히는 쪽을 빌드 때 골라 data-tone으로 넘겨 준다.
    밝은 밑색(앰버·틸)에는 잉크색, 짙은 밑색에는 흰색이 붙는다. */
 .blog-list .res-thumb[data-tone="ink"] .res-cover-line { color: #16202C; }
-/* 밝은 표지(자료)에서는 라벨을 뒤집는다 — 먹색 면에 흰 글자다.
-   반투명 먹색(.07)으로 두었더니 밝은 면 위에서 옅은 회색으로 풀려 라벨로
-   읽히지 않았다. 이 규칙이 공통 규칙의 흰 면보다 선택자가 하나 더 길어 이긴다. */
-.blog-list .res-thumb[data-tone="ink"] .res-cover-kind {
-  color: #fff; background: #151B23; border: none;
-}
-/* 주제는 종류의 반대다 — 밝은 표지에서는 흰 면에 먹색 글자다. */
-.blog-list .res-thumb[data-tone="ink"] .res-cover-topic {
-  color: #16202C; background: #fff;
-}
+/* 라벨 두 개는 면 밝기를 따지지 않는다 — 종류는 늘 먹색 면, 주제는 늘 흰 면이다.
+   (한때 표지가 밝으면 뒤집었는데, 같은 글이 표지마다 다른 색으로 보였다.) */
 /* 어두운 표지(인사이트 · 가이드)의 라벨은 공통 규칙 그대로 흰 면 · 먹색 글자다.
    표지 대제목만 흰색으로 둔다. */
 .blog-list .res-thumb[data-tone="white"] .res-cover-line { color: #fff; }
 /* 글에서 색을 직접 정했으면 자동 판정보다 우선한다(선택자를 하나 더 얹어 이긴다). */
 .blog-list .res-thumb[style*="--cover-fg"] .res-cover-line,
-.blog-list .res-thumb[style*="--cover-fg"] .res-cover-kind,
 .blog-list .res-thumb[style*="--cover-fg"] .res-cover-foot { color: var(--cover-fg); }
 /* 표지 왼쪽 아래 글. 위 태그라인(14px·600)보다 한 단계 작고 가볍다 —
    표지에서 먼저 읽히는 자리는 위쪽이고, 이쪽은 덧붙이는 정보다.

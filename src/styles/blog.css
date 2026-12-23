@@ -162,10 +162,9 @@ img { max-width: 100%; height: auto; }
 .post-cover-topic {
   font-size: max(9px, 2cqw); font-weight: 600; letter-spacing: -.2px;
   white-space: nowrap; align-self: flex-start;
-  color: #fff; background: #16202C;
+  color: #16202C; background: #fff;
   padding: 0.8cqw 2.1cqw; border-radius: 6px;
 }
-.post-thumb:not([data-tone="white"]) .post-cover-topic { color: #16202C; background: #fff; }
 /* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
   content: ''; position: absolute; z-index: -1;
@@ -191,9 +190,9 @@ img { max-width: 100%; height: auto; }
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -0.2px;
   align-self: flex-start; white-space: nowrap;
   padding: 0.8cqw 2.1cqw; border-radius: 6px;
-  /* 면은 목록 카드와 같은 규칙이다 — 어두운 표지에서는 흰 면에 먹색 글자다.
+  /* 면은 목록 카드와 같은 규칙이다 — 종류는 늘 먹색 면에 흰 글자다.
      반투명 유리는 뒤의 표지가 비쳐 글자와 섞였다. */
-  color: #16202C; background: #fff; border: none;
+  color: #fff; background: #151B23; border: none;
 }
 /* 표지 오른쪽 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 자리다. */
 .post-cover-mark {
@@ -209,13 +208,8 @@ img { max-width: 100%; height: auto; }
 /* 밑색 위에서 잘 읽히는 쪽을 빌드 때 골라 data-tone으로 넘겨 준다. */
 .post-thumb[data-tone="white"] .post-cover-line,
 .post-thumb[data-tone="white"] .post-cover-foot { color: #fff; }
-/* 밝은 표지에서는 라벨을 뒤집는다 — 먹색 면에 흰 글자다(목록 카드와 같다). */
-.post-thumb:not([data-tone="white"]) .post-cover-kind {
-  color: #fff; background: #151B23; border: none;
-}
 /* 글에서 색을 직접 정했으면 자동 판정보다 우선한다. */
 .post-thumb[style*="--cover-fg"] .post-cover-line,
-.post-thumb[style*="--cover-fg"] .post-cover-kind,
 .post-thumb[style*="--cover-fg"] .post-cover-foot { color: var(--cover-fg); }
 .post-thumb:has(img:not(.thumb-icon):not(.thumb-texture)) .post-cover-line { color: #fff; }
 /* 표지 한가운데 브랜드 심볼. 도형만 그대로 얹는다 — 뒷판도, 그림자도 없다.
