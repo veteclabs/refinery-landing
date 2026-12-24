@@ -247,9 +247,6 @@
   transition: color .15s;
 }
 .bi-tab:hover { color: var(--text); }
-/* 개수는 이름보다 작고 흐리다 — 이름을 읽는 데 끼어들지 않는다.
-   고른 탭에서도 이름만 굵어지고 개수는 그대로다. */
-.bi-tab-n { font-size: 13px; font-weight: 400; color: var(--text-muted); }
 .bi-tab.is-active { color: var(--text); }
 .bi-tab.is-active .bi-tab-name { font-weight: 600; }
 .bi-tab.is-active::after {
