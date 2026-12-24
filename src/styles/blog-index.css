@@ -46,7 +46,11 @@
 }
 /* 글은 격자 카드보다 한 단 크다 — 칸이 738px 로 넓어 같은 크기면 작아 보인다. */
 .blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 2vw, 25px); font-weight: 600; }
-.blog-list .bi-feature-grid .res-card > p { font-size: 16px; max-width: 93%; }
+/* 대표 자리에는 소제목을 두지 않는다 — 표지가 크고 제목도 한 단 커서, 그 아래
+   한 줄이 더 붙으면 글 묶음이 무거워진다. 아래 격자와도 층이 갈린다.
+   ⚠️ 마크업에서 빼지 않고 감춘다 — 같은 BlogCard · ResourceCard 를 격자가
+      함께 쓰고, 거기서는 소제목이 남아야 한다. */
+.blog-list .bi-feature-grid .res-card > p { display: none; }
 .blog-list .bi-feature-grid .blog-meta { font-size: 17px; font-weight: 300; margin-top: 22px; gap: 12px; }
 .blog-list .bi-feature-grid .blog-meta-bar { height: 13px; }
 @media (max-width: 900px) {
