@@ -146,7 +146,12 @@ const jsonLd = {
             <div class="post-cover">
               {/* 표지 라벨 — 글의 종류다(목록 카드 · 자료 카드와 같은 값).
                   전에는 첫 태그(#에너지)라 글마다 다른 말이 올라왔다. */}
-              {/* 종류 한 마디만 둔다 — 목록 카드와 같다(주제 라벨은 함께 걷었다). */}
+              {/* 종류와 주제를 둘 다 낸다 — 어느 것을 어디에 세울지는 표지 종류마다
+                  CSS 가 가른다(blog.css 의 「표지별 이름표 자리」, 목록 카드와 같은 규칙).
+                  ⚠️ 마크업 차례는 주제 → 종류 → 대제목이고, 화면의 차례는 order 가 쥔다. */}
+              {!hideCoverKind && tags[0] && (
+                <span class="post-cover-topic">{tags[0].charAt(0).toUpperCase() + tags[0].slice(1)}</span>
+              )}
               {category && !hideCoverKind && (
                 <span class="post-cover-meta">
                   <span class="post-cover-kind">{category}</span>

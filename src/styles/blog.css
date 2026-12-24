@@ -170,7 +170,37 @@ img { max-width: 100%; height: auto; }
 .post-thumb:has(.thumb-icon.is-full) .post-cover { padding-right: 63cqw; }
 /* 라벨은 표지 맨 아래로 — 목록 카드와 같은 규칙이다. */
 /* 라벨 줄은 표지 맨 아래로. ⚠️ 라벨이 아니라 감싼 줄에 건다 — res-card.css 와 같다. */
-.post-thumb:has(.thumb-icon) .post-cover-meta { order: 1; margin-top: auto; }
+/* ───────── 표지별 이름표 자리 ─────────
+   목록 카드(res-card.css 의 같은 이름 블록)와 같은 규칙이다 — 까닭은 그쪽에 적었다.
+     전면 그래픽(인사이트) : 주제를 오른쪽 아래에 글자로. 종류는 내지 않는다.
+     모서리 아이콘(가이드) : 주제를 대제목 위에 알약으로, 종류는 왼쪽 아래 글자로. */
+.post-cover-topic { display: none; }
+
+.post-thumb:has(.thumb-icon.is-full) .post-cover-meta { display: none; }
+.post-thumb:has(.thumb-icon.is-full) .post-cover-topic {
+  display: block; position: absolute; right: 6.497cqw; bottom: 6.497cqw;
+  font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
+  white-space: nowrap; color: #fff;
+}
+.post-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .post-cover-topic {
+  display: inline-block; order: -1; align-self: flex-start;
+  margin: 0 0 2.2cqw;
+  font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
+  white-space: nowrap;
+  color: #fff; background: #151B23;
+  border: 1px solid transparent; border-radius: .4286em;
+  padding: calc(0.5em - 1px) calc(1.0em - 1px);
+}
+.post-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .post-cover-meta {
+  position: absolute; left: 6.961cqw; bottom: 6.497cqw;
+  order: 1; margin-top: 0;
+}
+.post-thumb:has(.thumb-icon) .post-cover-kind {
+  background: none; border: none; padding: 0; border-radius: 0;
+}
+/* 글자로 세운 이름표만 표지 밝기를 따른다 — 알약은 제 먹색 면을 깔고 있다. */
+.post-thumb[data-tone="ink"]:has(.thumb-icon) .post-cover-kind,
+.post-thumb[data-tone="ink"]:has(.thumb-icon.is-full) .post-cover-topic { color: #16202C; }
 .post-cover-meta { display: flex; align-items: center; gap: 0; align-self: flex-start; flex: none; }
 /* ⚠️ 여기 있던 주제 라벨(.post-cover-topic)과 종류에 붙여 한 덩이로 만들던
    :has() 규칙을 2026-12-24 에 걷었다 — 목록 카드와 함께 뺐다.
