@@ -399,9 +399,9 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
    ⚠️ 원본(468x132)은 오브젝트가 한가운데 있고 좌우가 비어 있다. 그래서 오브젝트를
       오른쪽에 세우려면 상자를 왼쪽으로 밀어야 한다 — 상자의 왼쪽 끝이 아니라
       가운데가 기준이라는 뜻이다.
-   ⚠️ 높이 85% · left 5% · top 9% — 보내 주신 화면에 맞춘 75% 에서 한 단 키웠다.
-      오브젝트가 카드 높이의 55% 에서 62% 를 차지하고, 오른쪽 끝은 여전히
-      카드 안(98% 쯤)에서 끝난다. 아래 값들이 그 기준이다.
+   ⚠️ 높이 100% · left -12% · top 5% — 75%(보내 주신 화면) -> 85% -> 여기까지
+      두 단 키웠다. 오브젝트가 카드 높이의 55% -> 62% -> 73% 를 차지한다.
+      오른쪽 끝은 97% 쯤으로 여전히 카드 안에서 끝난다. 아래 값들이 그 기준이다.
       · 보낸 화면: 오브젝트가 카드(243x116)의 높이 55.2%(64px)를 차지하고, 위에서
         23.3%(27px) 내려와 서며, 오른쪽 끝이 카드 안쪽 98.8% 에서 끝난다.
       · SVG: 캔버스(468x132) 안에서 잉크가 가로 35.7~64.3% · 세로 13.3~86.8% 를 쓴다.
@@ -415,8 +415,8 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
       지금은 상자를 24% 올리고 55% 에서 흐려지기 시작해, 오브젝트가 또렷한
       쪽에 서고 흐림은 카드 아래쪽을 길게 덮는다. */
 .mm-topic-art {
-  position: absolute; left: 5%; top: 9%;
-  width: auto; height: 85%;
+  position: absolute; left: -12%; top: 5%;
+  width: auto; height: 100%;
   /* ⚠️ max-width 를 풀어 둔다. 기둥 쪽(/industrial-ai · /energy-management 등)에는
      img { max-width: 100% } 가 걸려 있어, 그림이 카드 폭(245px)으로 눌려 가로만
      반으로 찌그러졌다(499 -> 243px). 높이만 주고 폭은 비율에 맡기는 그림이라
