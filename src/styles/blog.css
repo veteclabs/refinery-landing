@@ -262,6 +262,8 @@ img { max-width: 100%; height: auto; }
 }
 /* 행간은 목록 카드(.res-cover-line)와 같은 1.4 다. */
 .post-cover-line { font-size: max(19px, 5.568cqw); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
+/* ⚠️ 모서리 아이콘 표지(가이드)의 대제목만 한 단 낮춘다 — 목록 카드와 같다. */
+.post-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .post-cover-line { font-weight: 600; }
 /* 영문은 한 단 작다 — 목록 카드(res-card.css)와 같은 값이고 까닭도 그쪽에 적었다. */
 html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 /* 카드와 같이 아래로 밀어 붙인다. */
