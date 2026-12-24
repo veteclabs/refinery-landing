@@ -94,7 +94,9 @@
    ⚠️ 세 속성이 한 벌이다 — nowrap 이 없으면 감겨서 ... 이 안 붙고,
       overflow: hidden 이 없으면 넘친 글이 그대로 삐져나온다. */
 .blog-list .bi-cat .res-card > p {
-  font-size: 15px; max-width: 85%;
+  /* 16px — 대표 자리 소제목 · 날짜 줄과 같은 값이다. 15px 로 두었더니 날짜를
+     16px 으로 올린 뒤 소제목이 날짜보다 작아져 차례가 뒤집혔다. */
+  font-size: 16px; max-width: 85%;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 /* 대제목 바로 아래에 붙인다 — 소제목이 없어 둘이 한 덩어리로 읽혀야 한다.
