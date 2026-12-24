@@ -106,8 +106,9 @@ img { max-width: 100%; height: auto; }
    보정하던 것을 파일 쪽으로 옮긴 것이다 — 새 아이콘을 넣어도 자리가 흔들리지 않는다.
    높이는 auto다. 그림마다 가로세로 비가 다르므로 폭만 정한다. */
 .post-thumb .thumb-icon {
-  position: absolute; right: 5.744cqw; bottom: 7.311cqw; z-index: 2;
-  /* 목록 카드(res-card.css)와 같은 값이다. */
+  /* 자리 · 크기 모두 목록 카드(res-card.css)와 같은 값이다 — 까닭은 그쪽 주석에
+     적어 두었다(보이는 그림의 변을 표지 안여백에 맞춘다). */
+  position: absolute; right: 4.482cqw; bottom: 4.319cqw; z-index: 2;
   width: 28cqw; height: auto;
 }
 /* 전면 — 칸을 통째로 채우는 표지 그래픽. 목록 카드(.thumb-icon.is-full)와 같다.
