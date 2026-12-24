@@ -470,7 +470,8 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
   font: inherit; font-size: 13px; color: var(--text-muted); cursor: pointer; transition: color .15s, border-color .15s;
 }
 .post-copy:hover { color: var(--text); border-color: #C9D1DA; }
-.post-copy.is-done { color: #3F8F5F; border-color: rgba(63,143,95,.4); }
+/* 복사하고 나면 브랜드색으로 — 자료 쪽(.wp-copy.is-done)과 같은 값이다. */
+.post-copy.is-done { color: #76A6D7; border-color: rgba(118, 166, 215, .4); }
 .post-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* 좁은 화면용 목차. 넓은 화면(오른쪽 여백 목차가 뜨는 1280px 이상)에서는 감춘다. */
