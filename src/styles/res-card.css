@@ -413,7 +413,9 @@
      라벨보다 크면서 흐려, 한 줄에 선 둘이 서로 다른 글로 읽혔다.
      색만 면을 따른다 — 라벨은 흰 면 위 먹색이고 이쪽은 표지 면 위다. */
   .res-cover-topic {
-    font-size: max(9px, 2cqw); font-weight: 600; letter-spacing: -.2px;
+    /* 줄높이도 종류와 같은 1.25 다 — 물려받던 본문 1.65 로 두면 글자 크기가 같아도
+       박스만 4~6px 두꺼워져, 한 줄에 선 라벨 둘의 높이가 어긋났다. */
+    font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -.2px;
     white-space: nowrap; align-self: flex-start;
     /* 종류와 같은 라벨 박스인데 면이 정반대다 — 종류가 먹색이면 이쪽은 흰 면이다.
        한 줄에 선 둘이 음양으로 갈려, 같은 모양이어도 서로 다른 것으로 읽힌다. */
@@ -432,8 +434,10 @@
     /* 굵기는 각 페이지 히어로 태그라인(.wr-tag / .wp-eyebrow)과 같은 600이다.
        크기는 2cqw 하나로 종류를 가리지 않는다 — 전에는 그래픽이 있는 표지만
        2.2cqw 를 따로 써서 한 격자 안에서 라벨 크기가 달랐다.
-       자간도 히어로와 같은 -0.2px으로 둔다(전에는 +0.6px으로 방향이 반대였다). */
-    font-size: max(9px, 2cqw); font-weight: 600; letter-spacing: -0.2px;
+       자간도 히어로와 같은 -0.2px으로 둔다(전에는 +0.6px으로 방향이 반대였다).
+       줄높이 1.25 는 두 줄이 되는 글(영어 #predictive maintenance)을 위한 값이다 —
+       본문 기본 1.65 로 두면 두 줄 사이가 벌어진다. 주제도 같은 값을 쓴다. */
+    font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -0.2px;
     align-self: flex-start; white-space: nowrap;
     padding: 0.8cqw 2.1cqw; border-radius: 6px;
     /* 종류는 늘 먹색 면에 흰 글자다 — 표지 면의 밝기를 따지지 않는다.

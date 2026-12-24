@@ -160,7 +160,7 @@ img { max-width: 100%; height: auto; }
 .post-cover-meta { display: flex; align-items: center; gap: 2.32cqw; align-self: flex-start; flex: none; }
 /* 주제도 종류와 같은 라벨 박스인데 면이 정반대다(목록 카드와 같은 규칙). */
 .post-cover-topic {
-  font-size: max(9px, 2cqw); font-weight: 600; letter-spacing: -.2px;
+  font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -.2px;
   white-space: nowrap; align-self: flex-start;
   color: #16202C; background: #fff;
   padding: 0.8cqw 2.1cqw; border-radius: 6px;
