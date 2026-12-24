@@ -13,7 +13,8 @@ export type ResItem = {
   label: string;
   /** 대제목 아래 한 줄. */
   desc: string;
-  /** 종류 — 표지에 얹는 라벨. 목록 탭 이름과 같은 말을 쓴다(지금은 '자료'). */
+  /** 종류 — 목록 탭 이름과 같은 말을 쓴다(지금은 '백서'). 2026-12-24 에
+   *  '자료'에서 바꿨다. 영문은 'Paper' 그대로다. */
   kind: string;
   /** 발행일(YYYY-MM-DD). 카드 아래 날짜 줄에 쓴다 — 글 카드와 같은 자리다.
       ⚠️ 상세의 pubDate(content/whitepapers/*.md)와 같은 값을 쓴다. */
@@ -54,7 +55,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     {
       label: '흩어진 데이터를 하나의 지식으로',
       desc: '파이프 연결과 온톨로지의 차이, 두 가지 도입 경로',
-      kind: '자료',
+      kind: '백서',
       date: '2026-07-31',
       href: '/whitepapers/data-integration',
       coverColor: '#EFF2F5',
@@ -68,7 +69,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     {
       label: '근거를 들어 판단을 돕는 AI',
       desc: '출처 있는 답변과 온프레미스 배포, 도입 준비 순서',
-      kind: '자료',
+      kind: '백서',
       date: '2026-07-31',
       href: '/whitepapers/ai-agent',
       coverColor: '#EFF2F5',
