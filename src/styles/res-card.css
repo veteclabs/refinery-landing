@@ -483,12 +483,12 @@
           그 변수가 없는 표지에서도 깨지지 않게 기본값을 함께 적는다.
        ⚠️ size · position · repeat 도 두 겹 몫을 쉼표로 나눠 적어야 한다.
           하나만 적으면 두 겹이 같은 값을 쓰고, 원이 2.1cqw 로 쪼개져 타일이 된다.
-       ⚠️ 원의 끝(62 -> 88 -> 108%)은 칸의 '짧은 변'이 아니라 모서리까지의 거리를
-          센다(farthest-corner 가 기본값이다). 100% 가 곧 모서리이므로 108% 는
-          모서리 너머까지 간다 — 네 귀퉁이에서도 점이 완전히 드러나지 않고
-          옅게만 남는다. */
+       ⚠️ 원의 끝(62 -> 88 -> 108 -> 128%)은 칸의 '짧은 변'이 아니라 모서리까지의
+          거리를 센다(farthest-corner 가 기본값이다). 100% 가 곧 모서리이므로
+          128% 는 모서리를 한참 지나서야 투명해진다 — 점은 네 귀퉁이에만
+          아주 옅게 남는다. */
     background-image:
-      radial-gradient(circle at center, var(--cover-bg, #EFF2F5) 0%, transparent 108%),
+      radial-gradient(circle at center, var(--cover-bg, #EFF2F5) 0%, transparent 128%),
       radial-gradient(circle, rgba(22, 32, 44, .14) 0 .14cqw, transparent .14cqw);
     background-size: 100% 100%, 2.1cqw 2.1cqw;
     background-position: center, center;

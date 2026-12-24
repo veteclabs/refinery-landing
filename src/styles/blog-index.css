@@ -273,22 +273,27 @@
   position: relative; flex: none;
   display: inline-flex; align-items: baseline; gap: 6px;
   padding: 0 0 14px; border: none; background: none; cursor: pointer;
-  /* 굵기 500 -> 400. 사용자 문서 사이트(/docs/*)의 머리 탭과 같은 값이다 —
-     거기는 안 고른 탭 400 · 고른 탭 600 이고, 우리만 안 고른 쪽이 한 단
-     굵었다. 고른 탭의 600 은 아래 .bi-tab-name 이 쥔다. */
-  font: inherit; font-size: 16px; font-weight: 400; line-height: 1.4;
-  color: var(--text-muted);
+  /* 사용자 문서 사이트(/docs/*)의 머리 탭과 같은 한 벌이다 —
+     15px · 400(고른 탭만 600) · #3A4856. 고른 탭도 색은 같고 굵기만 바뀐다.
+     ⚠️ 우리는 16px 에 안 고른 쪽 --text-muted(#7E8A98) · 고른 쪽 --text
+        (#16202C)로, 크기도 색 체계도 달랐다. 거기는 색을 바꾸지 않는다.
+     ⚠️ #3A4856 은 우리 토큰에 없는 색이다(문서 쪽 ink-700). 목차 항목의
+        #494F57 과 같은 사정으로, 문서와 한 벌로 맞추려고 그대로 적는다. */
+  font: inherit; font-size: 15px; font-weight: 400; line-height: 1.4;
+  color: #3A4856;
   transition: color .15s;
 }
 .bi-tab:hover { color: var(--text); }
-.bi-tab.is-active { color: var(--text); }
+/* 고른 탭도 색은 그대로다 — 굵기와 아래 막대만 바뀐다(문서와 같다). */
+.bi-tab.is-active { color: #3A4856; }
 .bi-tab.is-active .bi-tab-name { font-weight: 600; }
 /* ⚠️ bottom 은 -1px 이 아니라 -1.5px 이다. 탭 줄 아래끝이 곧 구분선(1px)의
    윗변이라, -1px 이면 2px 막대의 가운데가 구분선 가운데보다 0.5px 위에 선다.
    반 픽셀을 더 내려야 막대와 선의 가운데가 같은 자리에 온다. */
 .bi-tab.is-active::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -1.5px;
-  height: 2px; background: var(--text);
+  /* 막대 색은 브랜드 하늘색이다 — 문서 사이트의 머리 탭과 같다(먹색이었다). */
+  height: 2px; background: var(--accent);
 }
 .bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* RSS — 줄 오른쪽 끝으로 민다. 탭과 같은 크기 · 같은 색이되 굵기만 400 이다
