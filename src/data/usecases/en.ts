@@ -4,137 +4,6 @@ import type { UseCase } from './types';
 // ⚠️ 초안(원어민 검수 전).
 export const useCasesEn: UseCase[] = [
   {
-    slug: 'predictive-maintenance',
-    name: 'Predictive maintenance',
-    tagline: 'Early signs of motor failure are read with wireless vibration sensors, cutting stoppages and losses.',
-    redesigned: true,
-    heroImage: {
-      src: '/use-cases/predictive-hero.webp',
-      alt: 'A plant machine room lined with pumps and piping — the equipment predictive maintenance watches.',
-      width: 1672,
-      height: 941,
-    },
-    heroImageAsBackground: true,
-    heroTitle: 'Early signs of motor failure,<br> read wirelessly before the stoppage',
-    heroTaglineAsTitle: true,
-    heroAlignsWithNav: true,
-    showBreadcrumb: false,
-    showEyebrow: false,
-    signalsAsCards: true,
-    showRelatedUseCases: true,
-    cardImage: {
-      src: '/use-cases/cards/predictive-maintenance.webp',
-      alt: '',
-      width: 1280,
-      height: 720,
-    },
-    cardDesc: 'Early signs of motor failure are read with wireless vibration sensors, cutting stoppages and losses.',
-    ctaBackgroundImage: '/use-cases/cta-bg.webp',
-    ctaTitle: 'See how predictive maintenance fits your site,<br> together with <span translate="no">Refinery</span>.',
-    heroLede:
-      'Calendar-based maintenance discards parts that still have life left and misses the failures in between — time is a poor proxy for condition. Hand readings and wiring every machine carry their own cost.',
-    problemHtml: 'Calendar-based maintenance either discards parts that still have life left, or misses sudden failures between service intervals. Time is a poor proxy for the actual condition of a machine.<br> But walking the floor to take readings by hand, or wiring a sensor to every machine, is its own cost.',
-    problem:
-      'Calendar-based maintenance either discards parts that still have life left, or misses the sudden failure that happens between service intervals. Time simply has nothing to do with the actual condition of the equipment. Yet sending someone around the plant to take readings by hand, or wiring a sensor to every machine, carries a real cost of its own.',
-    how: [
-      { icon: 'ph-broadcast', title: 'Wireless vibration sensor mounting', desc: 'The sensor mounts on the motor, with no conduit and no wiring work. It sends 3-axis vibration and temperature over LoRaWAN in real time.' },
-      { icon: 'ph-gauge', title: 'Assessment against ISO 20816', desc: '3-axis vibration is evaluated against the international standard (ISO 20816), so you can see at a glance whether a machine is normal or needs attention.' },
-      { icon: 'ph-trend-up', title: 'Trend-based early detection', desc: 'Anomalies are read from the trend rather than a single reading, which cuts false alarms and alarm fatigue while catching early signs sooner.' },
-      { icon: 'ph-lightbulb', title: 'Evidence-backed action proposals', desc: 'AI proposes a likely cause and the next action, together with the data and history behind it.' },
-    ],
-    signals: [
-      { label: '3-axis vibration', icon: 'vibration' },
-      { label: 'Temperature', icon: 'temperature' },
-      { label: 'Current', icon: 'current' },
-      { label: 'Runtime history', icon: 'operating-history' },
-    ],
-    template: {
-      badge: 'Wireless vibration ⁠· LoRaWAN',
-      decoImage: '/use-cases/template-deco-predictive-maintenance.webp',
-      decoVideo: '/use-cases/template-deco-predictive-maintenance',
-      title: 'Start without wiring, using the WISE-2410 wireless sensor',
-      desc: 'Mounting is all it takes. The Advantech WISE-2410 wireless vibration sensor measures 3-axis vibration and temperature, and the WISE-6610 gateway collects it over LoRaWAN. With no wiring work, installation stays simple, the battery lasts a long time, and the hardware holds up in harsh industrial conditions.',
-      includes: ['No wiring ⁠· mount-on install', 'LoRaWAN wireless ⁠· up to 5 km', 'Low power ⁠· up to 2-year battery life', 'Built-in 3-axis accelerometer + temperature', 'ISO 20816 vibration assessment', 'IP66 ⁠· operating range −20 to 85°C'],
-    },
-    faq: [
-      {
-        q: 'What is predictive maintenance?',
-        a:
-          'Predictive maintenance (PdM) analyzes vibration, temperature and current data in real time to predict failure before it happens, so servicing happens only when it is needed. Unlike preventive maintenance on a fixed calendar, it acts on actual condition, which cuts needless stoppages and cost.',
-      },
-      {
-        q: 'Can I start predictive maintenance with a wireless vibration sensor?',
-        a:
-          'Yes. A wireless vibration sensor such as the WISE-2410 mounts on the machine with no wiring work, collects 3-axis vibration and temperature, and sends it to a gateway over LoRaWAN. That makes it quick to cover rotating equipment where running cable is difficult.',
-      },
-      {
-        q: 'How do you do predictive maintenance on a motor?',
-        a:
-          'Motors show the first signs of failure in vibration, current and temperature. A vibration spectrum reveals bearing wear, shaft misalignment and unbalance, and reading the current alongside it catches load anomalies and insulation degradation early.',
-      },
-      {
-        q: 'Can predictive maintenance be applied to existing equipment?',
-        a:
-          'Yes. You can collect new data with wireless sensors, or start from signals already present in SCADA or PLC. <span translate="no">Refinery</span> weaves the scattered data into an ontology and explains the cause with the equipment history behind it.',
-      },
-    ],
-    seo: {
-      title: 'Predictive maintenance ⁠· wireless vibration monitoring (WISE-2410) | Refinery',
-      description: '3-axis vibration is measured without wiring using WISE-2410 wireless sensors (LoRaWAN), and motor condition is assessed against ISO 20816. Early signs are caught sooner, and downtime is reduced.',
-    },
-  },
-  {
-    slug: 'sensor-monitoring',
-    name: 'Sensor monitoring',
-    tagline: 'Vibration, temperature, power, environment — bring scattered sensors into one structure and watch them together.',
-    redesigned: true,
-    heroImage: {
-      src: '/use-cases/heroes/sensor-monitoring.webp',
-      alt: '',
-      width: 2560,
-      height: 1440,
-    },
-    heroImageAsBackground: true,
-    heroTitle: 'Scattered sensors in one structure,<br> anomalies read together',
-    heroTaglineAsTitle: true,
-    heroAlignsWithNav: true,
-    showBreadcrumb: false,
-    showEyebrow: false,
-    signalsAsCards: true,
-    showRelatedUseCases: true,
-    cardImage: {
-      src: '/use-cases/cards/sensor-monitoring.webp',
-      alt: '',
-      width: 1280,
-      height: 720,
-    },
-    cardDesc: 'Scattered sensors are brought into one structure and anomalies are read together.',
-    ctaBackgroundImage: '/use-cases/cta-bg.webp',
-    ctaTitle: 'See how sensor monitoring fits your site,<br> together with <span translate="no">Refinery</span>.',
-    heroLede:
-      'Every machine brings its own sensors and protocols, each added when it was needed, so the formats and collection methods all differ. Scattered signals are hard to judge as a whole.',
-    problemHtml: 'Every machine brings its own sensors and protocols, so the data cannot be read in one place.<br> Each was added when it was needed, which left the formats and collection methods all different.<br> Scattered signals make it hard to judge an anomaly as a whole.',
-    problem:
-      'Every machine comes with its own sensors and protocols, so the data is never readable from one place. When signals stay scattered, it is hard to put them together and judge what is actually happening.',
-    how: [
-      { icon: 'ph-arrows-in', title: 'Multi-sensor collection', desc: 'From IoT sensors to existing instrumentation, diverse sources are standardized and gathered in one place.' },
-      { icon: 'ph-tree-structure', title: 'Connection through the ontology', desc: 'Each signal is given meaning — which asset it belongs to and what it measures — so it can be interpreted alongside the others.' },
-      { icon: 'ph-pulse', title: 'Real-time anomaly monitoring', desc: 'Multiple signals are seen on one screen, and combinations that differ from the norm are caught.' },
-    ],
-    signals: [
-      { label: 'Vibration', icon: 'vibration' },
-      { label: 'Temperature', icon: 'temperature' },
-      { label: 'Humidity', icon: 'humidity' },
-      { label: 'Power', icon: 'power' },
-      { label: 'Pressure', icon: 'pressure' },
-      { label: 'Flow', icon: 'flow' },
-    ],
-    seo: {
-      title: 'Sensor monitoring (IoT) | Refinery',
-      description: 'Scattered sensors — from IoT devices to existing instrumentation — are standardized, gathered and connected through an ontology for real-time monitoring.',
-    },
-  },
-  {
     slug: 'power-management',
     name: 'Power management',
     tagline: 'See when, where and how much you use — and bring down both power cost and risk.',
@@ -374,6 +243,86 @@ export const useCasesEn: UseCase[] = [
     },
   },
   {
+    slug: 'predictive-maintenance',
+    name: 'Predictive maintenance',
+    tagline: 'Early signs of motor failure are read with wireless vibration sensors, cutting stoppages and losses.',
+    redesigned: true,
+    heroImage: {
+      src: '/use-cases/predictive-hero.webp',
+      alt: 'A plant machine room lined with pumps and piping — the equipment predictive maintenance watches.',
+      width: 1672,
+      height: 941,
+    },
+    heroImageAsBackground: true,
+    heroTitle: 'Early signs of motor failure,<br> read wirelessly before the stoppage',
+    heroTaglineAsTitle: true,
+    heroAlignsWithNav: true,
+    showBreadcrumb: false,
+    showEyebrow: false,
+    signalsAsCards: true,
+    showRelatedUseCases: true,
+    cardImage: {
+      src: '/use-cases/cards/predictive-maintenance.webp',
+      alt: '',
+      width: 1280,
+      height: 720,
+    },
+    cardDesc: 'Early signs of motor failure are read with wireless vibration sensors, cutting stoppages and losses.',
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    ctaTitle: 'See how predictive maintenance fits your site,<br> together with <span translate="no">Refinery</span>.',
+    heroLede:
+      'Calendar-based maintenance discards parts that still have life left and misses the failures in between — time is a poor proxy for condition. Hand readings and wiring every machine carry their own cost.',
+    problemHtml: 'Calendar-based maintenance either discards parts that still have life left, or misses sudden failures between service intervals. Time is a poor proxy for the actual condition of a machine.<br> But walking the floor to take readings by hand, or wiring a sensor to every machine, is its own cost.',
+    problem:
+      'Calendar-based maintenance either discards parts that still have life left, or misses the sudden failure that happens between service intervals. Time simply has nothing to do with the actual condition of the equipment. Yet sending someone around the plant to take readings by hand, or wiring a sensor to every machine, carries a real cost of its own.',
+    how: [
+      { icon: 'ph-broadcast', title: 'Wireless vibration sensor mounting', desc: 'The sensor mounts on the motor, with no conduit and no wiring work. It sends 3-axis vibration and temperature over LoRaWAN in real time.' },
+      { icon: 'ph-gauge', title: 'Assessment against ISO 20816', desc: '3-axis vibration is evaluated against the international standard (ISO 20816), so you can see at a glance whether a machine is normal or needs attention.' },
+      { icon: 'ph-trend-up', title: 'Trend-based early detection', desc: 'Anomalies are read from the trend rather than a single reading, which cuts false alarms and alarm fatigue while catching early signs sooner.' },
+      { icon: 'ph-lightbulb', title: 'Evidence-backed action proposals', desc: 'AI proposes a likely cause and the next action, together with the data and history behind it.' },
+    ],
+    signals: [
+      { label: '3-axis vibration', icon: 'vibration' },
+      { label: 'Temperature', icon: 'temperature' },
+      { label: 'Current', icon: 'current' },
+      { label: 'Runtime history', icon: 'operating-history' },
+    ],
+    template: {
+      badge: 'Wireless vibration ⁠· LoRaWAN',
+      decoImage: '/use-cases/template-deco-predictive-maintenance.webp',
+      decoVideo: '/use-cases/template-deco-predictive-maintenance',
+      title: 'Start without wiring, using the WISE-2410 wireless sensor',
+      desc: 'Mounting is all it takes. The Advantech WISE-2410 wireless vibration sensor measures 3-axis vibration and temperature, and the WISE-6610 gateway collects it over LoRaWAN. With no wiring work, installation stays simple, the battery lasts a long time, and the hardware holds up in harsh industrial conditions.',
+      includes: ['No wiring ⁠· mount-on install', 'LoRaWAN wireless ⁠· up to 5 km', 'Low power ⁠· up to 2-year battery life', 'Built-in 3-axis accelerometer + temperature', 'ISO 20816 vibration assessment', 'IP66 ⁠· operating range −20 to 85°C'],
+    },
+    faq: [
+      {
+        q: 'What is predictive maintenance?',
+        a:
+          'Predictive maintenance (PdM) analyzes vibration, temperature and current data in real time to predict failure before it happens, so servicing happens only when it is needed. Unlike preventive maintenance on a fixed calendar, it acts on actual condition, which cuts needless stoppages and cost.',
+      },
+      {
+        q: 'Can I start predictive maintenance with a wireless vibration sensor?',
+        a:
+          'Yes. A wireless vibration sensor such as the WISE-2410 mounts on the machine with no wiring work, collects 3-axis vibration and temperature, and sends it to a gateway over LoRaWAN. That makes it quick to cover rotating equipment where running cable is difficult.',
+      },
+      {
+        q: 'How do you do predictive maintenance on a motor?',
+        a:
+          'Motors show the first signs of failure in vibration, current and temperature. A vibration spectrum reveals bearing wear, shaft misalignment and unbalance, and reading the current alongside it catches load anomalies and insulation degradation early.',
+      },
+      {
+        q: 'Can predictive maintenance be applied to existing equipment?',
+        a:
+          'Yes. You can collect new data with wireless sensors, or start from signals already present in SCADA or PLC. <span translate="no">Refinery</span> weaves the scattered data into an ontology and explains the cause with the equipment history behind it.',
+      },
+    ],
+    seo: {
+      title: 'Predictive maintenance ⁠· wireless vibration monitoring (WISE-2410) | Refinery',
+      description: '3-axis vibration is measured without wiring using WISE-2410 wireless sensors (LoRaWAN), and motor condition is assessed against ISO 20816. Early signs are caught sooner, and downtime is reduced.',
+    },
+  },
+  {
     slug: 'quality-prediction',
     name: 'Quality prediction',
     tagline: 'Read the early signs of a defect in process data, and catch it before the part is finished.',
@@ -421,6 +370,100 @@ export const useCasesEn: UseCase[] = [
     seo: {
       title: 'Quality prediction | Refinery',
       description: 'Early signs of a defect are read in process data and caught before the part is finished, connecting process conditions with inspection results.',
+    },
+  },
+  {
+    slug: 'sensor-monitoring',
+    name: 'Sensor monitoring',
+    tagline: 'Vibration, temperature, power, environment — bring scattered sensors into one structure and watch them together.',
+    redesigned: true,
+    heroImage: {
+      src: '/use-cases/heroes/sensor-monitoring.webp',
+      alt: '',
+      width: 2560,
+      height: 1440,
+    },
+    heroImageAsBackground: true,
+    heroTitle: 'Scattered sensors in one structure,<br> anomalies read together',
+    heroTaglineAsTitle: true,
+    heroAlignsWithNav: true,
+    showBreadcrumb: false,
+    showEyebrow: false,
+    signalsAsCards: true,
+    showRelatedUseCases: true,
+    cardImage: {
+      src: '/use-cases/cards/sensor-monitoring.webp',
+      alt: '',
+      width: 1280,
+      height: 720,
+    },
+    cardDesc: 'Scattered sensors are brought into one structure and anomalies are read together.',
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    ctaTitle: 'See how sensor monitoring fits your site,<br> together with <span translate="no">Refinery</span>.',
+    heroLede:
+      'Every machine brings its own sensors and protocols, each added when it was needed, so the formats and collection methods all differ. Scattered signals are hard to judge as a whole.',
+    problemHtml: 'Every machine brings its own sensors and protocols, so the data cannot be read in one place.<br> Each was added when it was needed, which left the formats and collection methods all different.<br> Scattered signals make it hard to judge an anomaly as a whole.',
+    problem:
+      'Every machine comes with its own sensors and protocols, so the data is never readable from one place. When signals stay scattered, it is hard to put them together and judge what is actually happening.',
+    how: [
+      { icon: 'ph-arrows-in', title: 'Multi-sensor collection', desc: 'From IoT sensors to existing instrumentation, diverse sources are standardized and gathered in one place.' },
+      { icon: 'ph-tree-structure', title: 'Connection through the ontology', desc: 'Each signal is given meaning — which asset it belongs to and what it measures — so it can be interpreted alongside the others.' },
+      { icon: 'ph-pulse', title: 'Real-time anomaly monitoring', desc: 'Multiple signals are seen on one screen, and combinations that differ from the norm are caught.' },
+    ],
+    signals: [
+      { label: 'Vibration', icon: 'vibration' },
+      { label: 'Temperature', icon: 'temperature' },
+      { label: 'Humidity', icon: 'humidity' },
+      { label: 'Power', icon: 'power' },
+      { label: 'Pressure', icon: 'pressure' },
+      { label: 'Flow', icon: 'flow' },
+    ],
+    seo: {
+      title: 'Sensor monitoring (IoT) | Refinery',
+      description: 'Scattered sensors — from IoT devices to existing instrumentation — are standardized, gathered and connected through an ontology for real-time monitoring.',
+    },
+  },
+  {
+    // Injection molding monitoring. Added 2026-11-24. Draft (not reviewed by a native speaker).
+    // ⚠️ Moved here from an industry page — molding is a process, not a sector.
+    // ⚠️ No protocols listed: Euromap 63/77 exist for molding machines but are not
+    //    confirmed in the case book (see e070c97b).
+    slug: 'injection-molding',
+    redesigned: true,
+    showBreadcrumb: false,
+    showEyebrow: false,
+    heroAlignsWithNav: true,
+    heroTaglineAsTitle: true,
+    signalsAsCards: true,
+    showRelatedUseCases: true,
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    name: 'Injection molding monitoring',
+    heroTitle: 'Read the conditions that change<br> shot by shot, in one structure',
+    tagline: 'Values scattered across molding machines, molds and auxiliaries are tied into one structure and read cycle by cycle.',
+    cardDesc: 'Machine and mold readings tied together<br> and read cycle by cycle.',
+    heroLede:
+      'The same settings do not give the same part. Resin drying, mold and barrel temperature drift from cycle to cycle. Inspection sits behind the process, so by the time the result is confirmed the condition that caused it has already passed.',
+    problem:
+      'The same settings do not give the same part. Resin drying, mold and barrel temperature drift from cycle to cycle. Inspection sits behind the process, so by the time the result is confirmed the condition that caused it has already passed.',
+    problemHtml:
+      'The same settings do not give the same part. Resin drying, mold and barrel temperature<br> drift from cycle to cycle. Inspection sits behind the process, so by the time<br> the result is confirmed the condition that caused it has already passed.',
+    how: [
+      { icon: 'ph-pulse', title: 'Conditions read per cycle', desc: 'Barrel and mold temperature, clamping force, plasticizing<br> time and cushion are read per shot, and cycles outside the band are flagged.' },
+      { icon: 'ph-waveform', title: 'Early defect signals', desc: 'Cycle time, holding pressure and cushion drift are tied to<br> quality results, so departures from the usual pattern surface first.' },
+      { icon: 'ph-stack', title: 'Mold history in one place', desc: 'Each mold becomes one object carrying shot count, repairs<br> and defect rate, so replacement timing has evidence.' },
+      { icon: 'ph-lightning', title: 'Start-up peaks spread', desc: 'Power per machine is read live and overlapping start-ups<br> are identified so they can be spread out.' },
+    ],
+    signals: [
+      { label: 'Barrel & mold temperature', icon: 'temperature' },
+      { label: 'Injection & holding pressure', icon: 'pressure' },
+      { label: 'Cycle conditions', icon: 'process-conditions' },
+      { label: 'Equipment run history', icon: 'operating-history' },
+      { label: 'Production output', icon: 'production' },
+    ],
+    ctaTitle: 'See how injection molding monitoring would<br> work on your floor, with the Refinery team.',
+    seo: {
+      title: 'Injection molding monitoring | Refinery',
+      description: 'Tie machine, mold and auxiliary readings into one structure and read them cycle by cycle. Catch condition drift and early defect signals on the molding floor.',
     },
   },
 ];

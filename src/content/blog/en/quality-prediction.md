@@ -1,16 +1,17 @@
 ---
 title: "Defects show up before inspection"
+# 표지 줄 나눔 — 국문(「불량은 / 검사보다 / 먼저 드러난다」)과 같은 세 줄이다.
+# 정하지 않으면 161px 격자 표지에서 한 줄로 늘어져 모서리 심볼에 닿았다.
+titleBreakAfter: ["Defects", "show up"]
 description: "Final inspection is too late. How to read the early signs of a quality problem in process data."
 pubDate: 2026-07-31
 updatedDate: 2026-07-31
 author: "Refinery Team"
 tags: ["quality", "data", "AI agents"]
 category: "Insight"
-coverColor: "#4DB2A1"
-coverTextColor: "#204640"
-coverTexture: "/img_cover-ribbon.webp"
-coverIcon: "/icon_insight-quality.svg"
-coverIconAt: "center"
+coverColor: "#151B23"
+coverIcon: "/img_cover-insight-quality.svg"
+coverIconAt: "full"
 cardBreakAfter: "Final inspection is too late."
 lang: "en"
 ---

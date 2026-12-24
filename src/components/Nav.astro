@@ -1,6 +1,6 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { navMenu, navUi, legalLinks } from '../i18n/nav';
+import { navMenu, navUi } from '../i18n/nav';
 import { navIcons } from './navIcons';
 import '../styles/nav-footer.css';
 
@@ -8,7 +8,6 @@ import '../styles/nav-footer.css';
 const lang = (Astro.currentLocale === 'en' ? 'en' : 'ko') as 'ko' | 'en';
 const menu = navMenu[lang];
 const ui = navUi[lang];
-const legal = legalLinks[lang];
 const home = lang === 'en' ? '/en' : '/';
 ---
 <nav class="mm-nav">
@@ -28,11 +27,43 @@ const home = lang === 'en' ? '/en' : '/';
               <div class="mm-panel">
                 <div class="mm-panel-inner">
                   {/* 카드로 펼지 목록으로 낼지는 항목에 아이콘이 있는지로 정한다.
-                      리소스·회사는 항목이 4~5개뿐이라 한 열로 두면 넓은 띠에서 오른쪽이 크게 빈다.
-                      (제목 유무와는 무관하다 — 세 메뉴 모두 묶음 제목을 갖는다.) */}
+                      (제목 유무와는 무관하다 — 묶음은 모두 제목을 갖는다.)
+                      ⚠️ 2026-11-24 목록 묶음의 2단 쪼개기(mm-col--split)를 걷었다. 솔루션이
+                         세 묶음(산업별 · 과제별 · 주제별)이 되면서 .mm-col 의 flex: 1 만으로
+                         패널이 고르게 3등분되고, 항목은 한 줄로 아래로 내려간다. */}
                   {m.groups.map((g) => (
-                    !g.items.some((it) => it.icon) ? (
-                      <div class={g.items.length >= 6 ? 'mm-col mm-col--split' : 'mm-col'}>
+                    g.cards ? (
+                      /* 주제별 — 칸 하나가 통째로 카드다. 2026-12-24 에 항목마다
+                         있던 면(.mm-topic-face)을 걷고 칸에 면을 입혔다. 빈 면이
+                         여럿 떠 있는 것보다 한 장이 조용하고, 왼쪽 두 칸(글 목록)과
+                         결이 달라 '다른 축' 이라는 것이 바로 읽힌다.
+                         ⚠️ 그림이 정해지면 항목마다 다시 면을 둘지부터 다시 본다. */
+                      <div class="mm-col mm-col--cards">
+                        <div class="mm-col-title">{g.title}</div>
+                        <div class="mm-topics">
+                          {g.items.map((it) => {
+                            /* 표지 그림 — public/nav-topics/topic-<슬러그>-light.svg.
+                               슬러그는 주소의 마지막 칸이다(/industrial-ai · /en/industrial-ai
+                               둘 다 industrial-ai). 셋뿐이라 목록으로 못 박는다 —
+                               주소가 바뀌면 그림이 조용히 사라지는 대신 여기서 걸린다.
+                               ⚠️ light 를 쓴다. 테마는 OS 설정이 아니라 놓이는 면의 밝기로
+                                  고른다 — 카드 면이 흰색이다. */
+                            const slug = (it.href || '').split('/').filter(Boolean).pop();
+                            const hasArt = ['industrial-ai', 'energy-management', 'production-management'].includes(slug);
+                            return (
+                              <a class="mm-topic" href={it.href}>
+                                {hasArt && (
+                                  <img class="mm-topic-art" src={`/nav-topics/topic-${slug}-light.svg`}
+                                       width="468" height="132" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                                )}
+                                <span class="mm-topic-name">{it.label}</span>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ) : !g.items.some((it) => it.icon) ? (
+                      <div class="mm-col">
                         <div class="mm-col-title">{g.title}</div>
                         <ul>
                           {g.items.map((it) => (
@@ -78,18 +109,6 @@ const home = lang === 'en' ? '/en' : '/';
                     )
                   ))}
                 </div>
-                {/* 패널 아래 약관 띠 — 푸터와 같은 목록(legalLinks)을 한 줄로 편다. */}
-                <div class="mm-panel-foot">
-                  <ul>
-                    {legal.map((it) => (
-                      <li>
-                        {it.href
-                          ? <a href={it.href}>{it.label}</a>
-                          : <button type="button" data-cookie-settings onclick="if(window.openCookieSettings){openCookieSettings();}">{it.label}</button>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             )}
           </li>
@@ -121,6 +140,30 @@ const home = lang === 'en' ? '/en' : '/';
           <summary class="mm-mobile-top">{m.label}</summary>
           <div class:list={['mm-mobile-sub', m.groups.length > 1 && 'is-split']}>
             {m.groups.map((g) => (
+              /* 주제별은 넓은 화면과 같은 꼴이다 — 회색 면 위의 표지 카드.
+                 클래스를 그대로 써서 규칙 한 벌을 함께 쓴다(.mm-col--cards · .mm-topic).
+                 ⚠️ .mm-col 은 붙이지 않는다. 그걸 붙이면 칸 사이 왼쪽 여백 40px 규칙
+                    (.mm-col + .mm-col--cards)이 모바일에서도 걸린다. */
+              g.cards ? (
+                <div class="mm-mobile-col mm-col--cards">
+                  {m.groups!.length > 1 && g.title && <p class="mm-mobile-coltitle">{g.title}</p>}
+                  <div class="mm-topics">
+                    {g.items.map((it) => {
+                      const slug = (it.href || '').split('/').filter(Boolean).pop();
+                      const hasArt = ['industrial-ai', 'energy-management', 'production-management'].includes(slug);
+                      return (
+                        <a class="mm-topic" href={it.href}>
+                          {hasArt && (
+                            <img class="mm-topic-art" src={`/nav-topics/topic-${slug}-light.svg`}
+                                 width="468" height="132" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                          )}
+                          <span class="mm-topic-name">{it.label}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
               <div class="mm-mobile-col">
                 {m.groups!.length > 1 && g.title && <p class="mm-mobile-coltitle">{g.title}</p>}
                 {g.items.map((it) => (
@@ -129,6 +172,7 @@ const home = lang === 'en' ? '/en' : '/';
                     : <span class="mm-soon">{it.label}<span class="mm-badge">{it.badge}</span></span>
                 ))}
               </div>
+              )
             ))}
           </div>
         </details>
@@ -141,10 +185,6 @@ const home = lang === 'en' ? '/en' : '/';
     <a href={ui.ctaHref} class="mobile-nav-cta">{ui.cta}</a>
   </div>
 </nav>
-
-{/* 메뉴가 열렸을 때 헤더 아래를 덮는 막. .mm-nav의 backdrop-filter가
-    fixed의 기준을 헤더 상자로 바꾸므로 형제로 둔다. */}
-<div class="mm-scrim" aria-hidden="true"></div>
 
 <script is:inline>
   (function () {

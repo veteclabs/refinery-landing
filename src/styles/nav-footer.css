@@ -62,27 +62,15 @@
   .mm-nav.is-away { opacity: 1; visibility: visible; pointer-events: auto; }
 }
 
-/* 메가메뉴가 열리면 헤더 아래 화면을 덮어 뒤 내용을 물린다.
-   .mm-nav 안에 두면 안 된다 — 헤더가 position: fixed라 그 안의
-   position: fixed는 화면이 아니라 헤더 상자(70px) 기준이 된다. 그래서 형제로 뺐다.
-   z-index 90 — 헤더(100)보다 아래라 헤더와 그 안의 패널(60)은 막 위에 그대로 뜬다.
-   pointer-events: none — 막이 클릭을 가로채지 않는다. */
-.mm-scrim {
-  position: fixed; inset: var(--header-h) 0 0; z-index: 90;
-  background: rgba(22, 32, 44, .42);  /* ink-900 #16202C */
-  /* 흐림(blur)은 쓰지 않는다 — 톤만 한 단계 내린다. */
-  opacity: 0; visibility: hidden; pointer-events: none;
-  transition: opacity .2s ease, visibility .2s;
-}
-body:has(.mm-item.has-panel:hover) .mm-scrim,
-body:has(.mm-item.has-panel:focus-within) .mm-scrim { opacity: 1; visibility: visible; }
+/* 메가메뉴가 열려도 뒤 내용을 어둡게 덮지 않는다. 헤더 아래를 ink-900 42% 로
+   덮는 막(.mm-scrim)을 두었으나 2026-12-24 에 걷었다 — 패널 자체가 흰 면과
+   그림자로 충분히 떠 보이고, 솔루션 위에 마우스가 스치기만 해도 쪽 전체가
+   어두워지는 편이 거슬렸다. 마크업(Nav.astro)도 함께 걷었다. */
 
 /* 패널이 열린 채로 스크롤하면 닫는다. :hover는 JS로 풀 수 없으므로
    헤더에 클래스를 걸어 눌러 두고, 마우스가 헤더를 벗어나면 푼다. */
 .mm-nav.is-shut .mm-panel { opacity: 0 !important; visibility: hidden !important; transform: translateY(-8px) !important; }
 .mm-nav.is-shut .mm-caret { transform: none !important; }
-body:has(.mm-nav.is-shut) .mm-scrim { opacity: 0 !important; visibility: hidden !important; }
-@media (prefers-reduced-motion: reduce) { .mm-scrim { transition: none; } }
 /* 로고 · 메뉴 · 우측 버튼의 3칸. 양 끝 칸을 1fr 로 같게 잡아야 가운데 칸이 헤더
    한가운데에 선다 — space-between 으로는 로고와 버튼의 폭 차이만큼 메뉴가 밀린다. */
 .nav-inner {
@@ -252,6 +240,24 @@ footer { padding: 60px 0 20px; overflow: hidden; }
    4칸과 3칸은 높이가 같다(다섯 열이 두 줄로 접히는 건 마찬가지다). 같은 값이면
    칸이 넓은 3칸을 쓴다. */
 @media (max-width: 1024px) {
+  /* 주제별 카드 — 넓은 화면에서는 카드가 칸의 남는 높이를 나눠 갖지만(flex: 1),
+     모바일 서랍에는 그 높이가 없다. 그래서 높이를 직접 준다.
+     ⚠️ 92px 은 카드 폭(서랍 폭에 따라 240~300px 쯤)에 견줘 넓은 화면의
+        비율(245x110)과 비슷해지는 값이다. 그림 자리는 %% 라 함께 따라간다. */
+  /* 주제별 카드는 두 칸을 가로질러 한 줄을 다 쓴다. 2단 격자의 한 칸(129px)에
+     들어가면 표지가 손바닥만 해진다. */
+  .mm-mobile-sub.is-split .mm-col--cards { grid-column: 1 / -1; }
+  /* 글은 다른 두 칸과 같은 자리에 서고, 면만 안여백만큼 바깥으로 나간다 —
+     넓은 화면과 같은 처리다. 바탕 규칙의 음수 여백(-16/-20/-20)은 데스크탑
+     창 기준이라 여기서 다시 쓴다. 그걸 두면 면이 오른쪽으로 20px 밀린다. */
+  .mm-mobile .mm-col--cards { padding: 14px; margin: 4px 0 0; }
+  /* ⚠️ 면을 바깥으로 내미는 것은 2단일 때뿐이다. 더 좁아져 한 단이 되면
+     (.is-split 가 풀린다) 칸이 서랍 폭을 그대로 쓰므로, 음수 여백을 두면
+     글이 다른 칸보다 14px 왼쪽으로 밀린다. */
+  .mm-mobile-sub.is-split .mm-col--cards { margin-left: -14px; margin-right: -14px; }
+  .mm-mobile .mm-col--cards .mm-mobile-coltitle { margin-left: 0; margin-right: 0; }
+  .mm-mobile .mm-topics { gap: 10px; flex: none; }
+  .mm-mobile .mm-col--cards .mm-topic { flex: none; min-height: 92px; padding: 10px; }
   .footer-grid { grid-template-columns: repeat(5, 1fr); }
   .footer-brand { grid-column: 1 / -1; margin-bottom: 8px; }
 }
@@ -285,16 +291,32 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
 .mm-item.has-panel:hover .mm-top, .mm-item.has-panel:focus-within .mm-top { color: #76A6D7; }
 .mm-caret { font-size: 12px; opacity: .55; transition: transform .2s; }
 .mm-item.has-panel:hover .mm-caret, .mm-item.has-panel:focus-within .mm-caret { transform: rotate(180deg); }
-/* 메가메뉴 패널은 헤더 아래로 화면 폭을 꽉 채워 내려온다.
+/* 메가메뉴 패널은 헤더 바에 붙어 가운데에 뜨는 1000px 창이다(2026-12-01. 그 전에는
+   화면 폭을 꽉 채우는 띠였다 — 1440 에서 내용이 651px뿐이라 오른쪽 절반이 비었다).
    .mm-item.has-panel을 static으로 둬야 절대 위치가 <li>가 아니라 .mm-nav
    기준으로 잡힌다(.mm-nav는 fixed라 그 자체로 컨테이닝 블록이다).
-   헤더에 딱 붙이므로(top: 100%) 메뉴에서 패널로 마우스를 내릴 때 끊기지 않는다. */
+   ⚠️ 가운데 정렬은 left:0 + right:0 + margin:0 auto 로 한다. transform 은 쓸 수 없다 —
+      그 자리는 열고 닫는 translateY 가 이미 쓰고 있다.
+   ⚠️ 폭은 width:max-content 다. 내용이 정하게 두면 묶음이 늘거나 줄어도 창이 따라간다. */
 .mm-item.has-panel { position: static; }
 .mm-panel {
-  position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
+  position: absolute; top: 100%; left: 0; right: 0; margin: 0 auto; z-index: 60;
+  width: min(1000px, calc(100vw - 48px));
   opacity: 0; visibility: hidden; transform: translateY(-8px);
   transition: opacity .18s ease, transform .18s ease, visibility .18s;
-  background: #fff; border-bottom: 1px solid var(--ink-200);
+  background: #fff;
+  /* 네 귀가 모두 16px 인 한 장의 카드다. 테두리 한 줄(--ink-200)로 선다 —
+     그림자를 걷은 뒤로는 이 선이 바탕과의 유일한 경계다. 선이 없으면 흰 창이
+     흰 쪽 위에서 사라져, 뒤의 히어로 글자가 메뉴 옆에 붙어 보였다.
+     ⚠️ 네 귀를 모두 둥글게 둔다. 위쪽만 각지게 두면(0 0 16 16 · border-top: 0)
+        흰 헤더 바와 만나는 자리에서 옆 테두리가 뚝 끊겨 창이 잘린 것처럼 보였다.
+     ⚠️ 창은 헤더의 안쪽 상자 아래끝(69px)에 붙는다 — 바에서 내려온 카드로 읽힌다. */
+  border: 1px solid var(--ink-200); border-radius: 16px;
+  /* 그림자는 두지 않는다 — 2026-12-24 에 걷었다(0 18px 48px · ink-900 14%).
+     테두리도 없는 흰 창이라 바탕과 경계가 흐려지지만, 창이 헤더 바에 붙어
+     내려온 것이라 바가 그 경계를 대신한다. */
+  box-shadow: none;
+  overflow: hidden;
 }
 .mm-item.has-panel:hover .mm-panel, .mm-item.has-panel:focus-within .mm-panel { opacity: 1; visibility: visible; transform: translateY(0); }
 /* 한 항목에 마우스가 있으면 나머지 패널은 즉시 닫는다. 패널 셋은 모두 같은 자리에 겹쳐
@@ -303,37 +325,164 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
 .mm-menu:has(.mm-item.has-panel:hover) .mm-item.has-panel:not(:hover) .mm-panel {
   opacity: 0; visibility: hidden; transition: none;
 }
-/* 안쪽 여백은 .container(max-width 1280 · padding 48)와 같게 맞춘다 —
-   패널은 화면 폭을 채우지만 글은 페이지 본문과 같은 축에 선다. */
-/* 좌우 여백을 48이 아니라 38로 준다. 링크가 자체 padding 10px를 갖고 있어서
-   38 + 10 = 48이 되어야 글자가 로고·본문과 같은 축에 선다. */
-.mm-panel-inner { max-width: 1600px; margin: 0 auto; padding: 40px 38px 64px; display: flex; gap: 72px; }
+/* 창이 된 뒤로는 본문 축에 맞출 일이 없다(창이 가운데에 뜨므로 왼쪽 축이 어긋난다).
+   여백은 창 제 크기에 맞춘 값이다 — 좌우 32에 링크 자체 padding 12가 더해져 글은 44에 선다. */
+.mm-panel-inner { padding: 28px 32px 32px; display: flex; gap: 40px; }
 /* 패널 바탕은 화면 폭을 채우되 글은 왼쪽 축에 모아 둔다.
    묶음이 둘 이상이면 사이에 세로선을 둔다(솔루션의 산업별 | 과제별).
-   선은 두 번째 묶음부터 왼쪽에 붙이고, 그만큼 안쪽 여백을 더 준다. */
-/* 두 묶음이 패널 폭을 반씩 나눠 갖는다. 안쪽은 그대로 2단 4행이라
-   패널 전체로는 4단이 고르게 퍼진다(전에는 왼쪽에 몰리고 오른쪽 300px가 비었다). */
+   선은 두 번째 묶음부터 왼쪽에 붙이고, 그만큼 안쪽 여백을 더 준다.
+   ⚠️ 간격(gap)과 안쪽 여백(padding-left)은 같은 값이어야 선이 두 칸 가운데에 선다(40 / 40).
+      한쪽만 고치면 선이 한 칸으로 치우친다. 묶음이 셋이 되면서 한 칸이 358px까지
+      넓어졌고, 라벨이 70px대라 72 / 72 로는 글끼리 너무 멀었다(2026-12-01 40 으로 줄였다). */
+/* 묶음은 제 글 폭만 갖고 왼쪽에 모인다. 패널 폭을 나눠 갖지 않는다.
+   ⚠️ flex: 1 로 3등분하면 한 칸이 400px인데 라벨은 70~150px이라, 글이 끝나고
+      세로선까지 190px이 빈 채로 남는다. 빈자리는 칸 사이가 아니라 칸 안에
+      생기므로 간격(gap)을 줄여도 사라지지 않는다 — 칸이 늘지 않게 하는 수밖에 없다.
+      (2026-12-01. 그 전에는 3등분이었다.)
+   ⚠️ 2026-11-24 이전에는 항목 6개 이상인 묶음을 2단으로 쪼갰다(.mm-col--split). 쪼개면
+      묶음이 단 사이에서 잘려 어느 단이 어느 묶음인지 흐려져 걷었다. */
+/* 창 폭이 1000px 로 정해져 있으므로 묶음은 다시 그 폭을 3등분한다(한 칸 285px).
+   글 폭에 맡기면(flex: 0 0 auto) 내용이 왼쪽에 쏠려 창 오른쪽 350px 이 빈다. */
 .mm-col { flex: 1; min-width: 0; }
-.mm-col + .mm-col { border-left: 1px solid var(--ink-200); padding-left: 72px; }
+/* 칸 사이에 세로 선은 두지 않는다 — 칸 제목(산업별 · 과제별 · 주제별)과 40px
+   여백만으로 이미 셋으로 읽힌다. 2026-12-24 에 걷었다.
+   ⚠️ 왼쪽 여백 40px 은 선이 있던 자리 그대로다. 줄이면 셋의 폭이 달라진다. */
+.mm-col + .mm-col { padding-left: 40px; }
 /* 항목이 6개 이상인 묶음(솔루션의 산업별·과제별 7개)만 2단으로 쪼갠다 → 패널 전체 4열.
    제목은 ul 바깥이라 2단 위에 걸쳐 놓인다. 단 사이(28px)보다 묶음 사이(72px)를
    훨씬 넓게 둬야 어느 단이 어느 묶음인지 읽힌다 — 같은 간격이면 4개가 따로 논다. */
-.mm-col--split { min-width: 408px; }
-/* CSS columns 대신 grid로 단을 나눈다. columns는 두 단의 높이를 알아서 맞추려 해
-   7개가 3+4로 갈렸다. 행 수를 4로 못 박고 세로로 채우면 1~4번이 왼쪽, 5~7번이
-   오른쪽으로 가서 항상 4+3이 된다. */
-.mm-col--split ul {
-  display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr); column-gap: 28px;
+/* 주제별 — 칸 하나가 통째로 카드다.
+   면은 --ink-50(#F6F8FA) — 이 파일 맨 위 먹색 계단의 맨 윗단이다. 옅은 파랑
+   (#EEF4FB) -> ink-100(#EFF2F5) -> 여기로 두 번 내려왔다.
+   ⚠️ 흰 카드와 거의 붙는 값이라, 카드에 테두리(--ink-200) 한 줄을 둘러 경계를
+      남긴다. 면만으로는 카드가 보이지 않는다.
+   왼쪽 두 칸은 흰 면 위 글 목록이라, 면 하나만으로 '다른 축' 이 읽힌다.
+   ⚠️ 왼쪽 여백 40px 은 칸 사이 간격이라 카드 '밖' 에 둔다(padding 이 아니라
+      margin). padding 으로 두면 면이 그 40px 까지 먹어 칸 셋의 폭이 어긋난다.
+   ⚠️ 높이는 맞추지 않는다 — flex 의 기본 stretch 로 왼쪽 두 칸만큼 늘어난다.
+      그래서 항목 수가 바뀌어도 다시 셀 값이 없다(전에는 면 높이를 손으로 맞췄다). */
+.mm-col--cards {
+  display: flex; flex-direction: column;
+  background: var(--ink-50); border-radius: 12px;
+  padding: 20px; align-self: stretch;
+  /* 면만 바깥으로 넓힌다 — 안여백 20px 을 같은 크기의 음수 바깥여백으로 상쇄해,
+     칸 제목 「주제별」이 「산업별 · 과제별」과 같은 줄 · 같은 축에 선다.
+     창의 안여백이 위 28 · 오른쪽 32 · 아래 32px 이라, 세 쪽에 같은 12px 이 남도록
+     각각 16 · 20 · 20px 씩 당긴다. */
+  margin: -16px -20px -20px 0;
 }
+/* 왼쪽은 칸 사이 간격 40px 에서 안여백 20px 을 뺀 값이다 — 면은 20px 더 왼쪽에서
+   시작하고, 글은 다른 칸과 같은 자리에 선다. */
+.mm-col + .mm-col--cards { padding-left: 20px; margin-left: 20px; }
+/* 칸 제목은 다른 칸과 같은 값이다(.mm-col-title). 따로 두지 않는다. */
+/* 항목은 표지 카드다 — 흰 면에 이름이 왼쪽 아래로 앉는다(리소스 표지와 같은 자리).
+   ⚠️ 높이는 손으로 맞추지 않는다. 묶음이 칸의 남는 높이를 다 쓰고(flex: 1),
+      카드마다 그 높이를 똑같이 나눠 가진다 — 카드 수가 바뀌어도 왼쪽 두 칸과
+      아래끝이 저절로 맞는다. 전에는 면 높이를 96 -> 66 -> 142 -> 111px 로
+      그때그때 다시 셌다.
+   ⚠️ 그림이 정해지면 이 면 안에 넣고 이름을 그 위에 얹는다. */
+.mm-topics { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+/* ⚠️ 선택자가 .mm-col--cards 로 시작해야 한다. 이 칸도 .mm-col 이라 위의
+   .mm-col a(클래스 + 요소)가 .mm-topic(클래스 하나)보다 길어, 짧게 쓰면
+   display · 안여백 · 색이 통째로 밀렸다 — 이름이 카드 위에 붙어 있었다. */
+.mm-col--cards .mm-topic {
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; flex: 1;
+  background: #FFFFFF; border: 1px solid var(--ink-200); border-radius: 10px; padding: 12px;
+  font-size: 15px; color: #3A4856;
+  transition: color .15s;
+}
+/* 표지 그림 — 오브젝트가 카드의 오른쪽 아래에 크게 선다.
+   ⚠️ object-fit: cover 로는 더 키울 수 없다. 그건 '칸을 꽉 채우는 최소 배율' 이라
+      거기서 멈춘다. 그래서 그림 상자 자체를 카드보다 크게 잡고(height: 180%)
+      자리를 음수 여백으로 민다. 넘치는 부분은 카드의 overflow: hidden 이 자른다.
+   ⚠️ 원본(468x132)은 오브젝트가 한가운데 있고 좌우가 비어 있다. 그래서 오브젝트를
+      오른쪽에 세우려면 상자를 왼쪽으로 밀어야 한다 — 상자의 왼쪽 끝이 아니라
+      가운데가 기준이라는 뜻이다.
+   ⚠️ 높이 85% · left 5% · top 9% — 보내 주신 화면에 맞춘 75% 에서 한 단 키웠다.
+      오브젝트가 카드 높이의 55% 에서 62% 를 차지하고, 오른쪽 끝은 여전히
+      카드 안(98% 쯤)에서 끝난다. 아래 값들이 그 기준이다.
+      · 보낸 화면: 오브젝트가 카드(243x116)의 높이 55.2%(64px)를 차지하고, 위에서
+        23.3%(27px) 내려와 서며, 오른쪽 끝이 카드 안쪽 98.8% 에서 끝난다.
+      · SVG: 캔버스(468x132) 안에서 잉크가 가로 35.7~64.3% · 세로 13.3~86.8% 를 쓴다.
+      두 수를 연립해 상자의 높이 · 자리를 냈다.
+      ⚠️ 앞서 58% 로 잡았던 것은 오브젝트 아래의 옅은 받침(#F2F5F8 쯤)을 빼고
+         잰 탓이다 — 눈에 보이는 덩어리는 받침까지다.
+   ⚠️ 오른쪽 · 아래가 카드 밖으로 나가 잘린다 — 그래도 되는 자리다.
+   ⚠️ 흐림은 상자 기준이다 — 카드가 아니라. 상자가 카드보다 크고 자리도 밀려
+      있어, 두 값은 함께 봐야 한다. 28~72% 로 두었을 때는 오브젝트가 마침
+      그 구간 한가운데에 들어 거의 다 지워졌다(「그래픽이 안 보인다」).
+      지금은 상자를 24% 올리고 55% 에서 흐려지기 시작해, 오브젝트가 또렷한
+      쪽에 서고 흐림은 카드 아래쪽을 길게 덮는다. */
+.mm-topic-art {
+  position: absolute; left: 5%; top: 9%;
+  width: auto; height: 85%;
+  /* ⚠️ max-width 를 풀어 둔다. 기둥 쪽(/industrial-ai · /energy-management 등)에는
+     img { max-width: 100% } 가 걸려 있어, 그림이 카드 폭(245px)으로 눌려 가로만
+     반으로 찌그러졌다(499 -> 243px). 높이만 주고 폭은 비율에 맡기는 그림이라
+     그 규칙에 걸리면 모양 자체가 바뀐다. */
+  max-width: none;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom,
+    #000 48.0%,
+    rgba(0, 0, 0, 0.801) 51.71%,
+    rgba(0, 0, 0, 0.63) 55.43%,
+    rgba(0, 0, 0, 0.485) 59.14%,
+    rgba(0, 0, 0, 0.364) 62.86%,
+    rgba(0, 0, 0, 0.266) 66.57%,
+    rgba(0, 0, 0, 0.187) 70.29%,
+    rgba(0, 0, 0, 0.125) 74.0%,
+    rgba(0, 0, 0, 0.079) 77.71%,
+    rgba(0, 0, 0, 0.046) 81.43%,
+    rgba(0, 0, 0, 0.023) 85.14%,
+    rgba(0, 0, 0, 0.01) 88.86%,
+    rgba(0, 0, 0, 0.003) 92.57%,
+    rgba(0, 0, 0, 0) 96.29%,
+    rgba(0, 0, 0, 0) 100.0%);
+          mask-image: linear-gradient(to bottom,
+    #000 48.0%,
+    rgba(0, 0, 0, 0.801) 51.71%,
+    rgba(0, 0, 0, 0.63) 55.43%,
+    rgba(0, 0, 0, 0.485) 59.14%,
+    rgba(0, 0, 0, 0.364) 62.86%,
+    rgba(0, 0, 0, 0.266) 66.57%,
+    rgba(0, 0, 0, 0.187) 70.29%,
+    rgba(0, 0, 0, 0.125) 74.0%,
+    rgba(0, 0, 0, 0.079) 77.71%,
+    rgba(0, 0, 0, 0.046) 81.43%,
+    rgba(0, 0, 0, 0.023) 85.14%,
+    rgba(0, 0, 0, 0.01) 88.86%,
+    rgba(0, 0, 0, 0.003) 92.57%,
+    rgba(0, 0, 0, 0) 96.29%,
+    rgba(0, 0, 0, 0) 100.0%);
+}
+.mm-topic-name { position: relative; }
+/* 호버 — 왼쪽 두 칸과 같은 먹색이다. 면은 그대로 흰색이다. */
+.mm-col--cards .mm-topic:hover { color: var(--ink-900); }
+
 /* 왼쪽 여백을 링크의 padding-left(10px)와 맞춰 제목과 항목이 같은 축에 선다. */
 .mm-col-title { font-size: 12px; font-weight: 500; text-transform: uppercase; color: var(--ink-400); margin: 4px 12px 20px; }
 .mm-col ul { list-style: none; margin: 0; padding: 0; }
-.mm-col li { margin: 3px 0; }
-/* 여백을 상하좌우 같게 둔다. 글은 왼쪽 정렬 그대로다. */
-.mm-col a { display: block; font-size: 15px; color: var(--ink-800); padding: 12px; border-radius: 8px; transition: background .15s, color .15s; }
-/* 호버 — 옅은 면(ink-50)이 깔리고 글자가 ink-900으로 진해진다. */
-.mm-col a:hover { background: var(--ink-50); color: var(--ink-900); }
+.mm-col li { margin: 1px 0; }
+/* 위아래 여백은 좌우보다 얇다. 상하좌우를 12px 로 같게 두었더니 항목 사이가
+   벌어져 일곱 줄이 한 묶음으로 읽히지 않았다 — 호버 때 깔리는 면이 그만큼
+   낮아지지만, 글자보다 면이 커 보이던 것도 함께 가라앉는다.
+   ⚠️ 왼쪽 12px 은 그대로다. 칸 제목(.mm-col-title)의 왼쪽 여백과 맞춰 둔 값이라
+      줄이면 제목과 항목이 다른 축에 선다. */
+/* 쉴 때 #3A4856, 올리면 #16202C(ink-900). 전에는 ink-800(#22303F) -> ink-900 이라
+   두 색이 거의 같아 글자가 변하는지 보이지 않았다. 쉬는 쪽을 한 단 올려 폭을 낸다.
+   ⚠️ 브랜드 하늘색(#76A6D7)은 쓰지 않는다 — 면(#F6F8FA) 위 대비가 2.5:1 이라
+      15px 글자 기준(4.5:1)에 한참 못 미친다. 읽어야 하는 내비게이션 글이다.
+      지금 두 색은 흰 면에서 9.3:1 · 15.5:1 로 둘 다 넉넉하다.
+   ⚠️ #3A4856 은 리소스 탭(.bi-tab)의 쉬는 색과 같은 값이다. */
+.mm-col a { display: block; font-size: 15px; color: #3A4856; padding: 7px 12px; border-radius: 8px; transition: background .15s, color .15s; }
+/* 호버 — 글자가 먹색 맨 아래 단(--ink-900 #16202C)으로 진해진다. 면은 깔리지 않는다.
+   쉴 때가 #3A4856 이라 흰 면 대비로 9.37:1 -> 15.5:1 만큼 벌어진다.
+   ⚠️ 브랜드색(#76A6D7 · #3F76AE)은 쓰지 않는다 — 2026-12-24 에 파랑으로 두었다가
+      먹색으로 되돌렸다. 내비게이션 글자는 브랜드색으로 물들이지 않는다.
+   ⚠️ 쉬는 색을 #22303F(ink-800)로 두던 때는 이 변화가 보이지 않았다. 지금 폭은
+      그때의 두 배가 넘는다 — 쉬는 쪽을 #3A4856 으로 올려 둔 덕이다. */
+.mm-col a:hover { color: var(--ink-900); }
 /* 아직 공개 전인 항목 — Status Dot의 '오프라인 · 비활성'과 같은 ink-300으로 눕힌다. */
 .mm-soon { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-300); padding: 8px 10px; }
 /* 리소스·회사 — 항목을 카드로 편다. 한 줄에 3장씩 놓고 넘치면 아래로 흐른다
@@ -481,8 +630,11 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
 /* 두 축 사이 세로선 — 큰 화면 메가메뉴(.mm-col + .mm-col)와 같은 값이다.
    선은 둘째 칸의 왼쪽 변에 그어지므로, 안쪽 여백을 바깥 간격과 같게 둬야
    선이 두 칸 가운데에 선다(18 / 18). */
-.mm-mobile-sub.is-split .mm-mobile-col + .mm-mobile-col {
-  border-left: 1px solid var(--ink-200);
+/* 칸 사이 세로 선은 두지 않는다 — 넓은 화면에서 걷은 것과 같은 처리다.
+   왼쪽 여백 18px 은 선이 있던 자리 그대로 둔다. */
+/* ⚠️ :not(.mm-col--cards) — 주제별 카드 블록도 .mm-mobile-col 이라, 빼 두지 않으면
+   둘째 칸용 왼쪽 여백 18px 이 거기에도 걸려 글이 4px 밀렸다. */
+.mm-mobile-sub.is-split .mm-mobile-col + .mm-mobile-col:not(.mm-col--cards) {
   padding-left: 18px;
 }
 .mm-mobile-col { display: flex; flex-direction: column; min-width: 0; }
@@ -503,6 +655,9 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
     border-left: none;
     padding-left: 0;
   }
+  /* 한 칸이 되면 칸이 서랍 폭을 그대로 쓴다 — 주제별 면을 바깥으로 내밀면
+     글이 다른 칸보다 14px 왼쪽으로 밀린다. 안여백만 남긴다. */
+  .mm-mobile-sub.is-split .mm-col--cards { margin-left: 0; margin-right: 0; }
 }
 .mm-mobile-sub a { font-size: 14.5px; color: var(--ink-700); padding: 7px 0; border: none !important; }
 .mm-mobile-sub .mm-soon { padding: 7px 0; font-size: 14.5px; }
@@ -543,29 +698,14 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
    (창 1440px에서는 여백이 80px 정수라 멀쩡하고, 1849px에서는 284.5px가 되어 어긋난다.)
    round()로 내림해 정수 픽셀에 앉힌다. 미지원 브라우저는 기존 margin:0 auto 그대로. */
 @supports (margin-left: round(down, 1px, 1px)) {
-  .nav-inner,
-  .mm-panel-inner,
-  .mm-panel-foot ul {
+  /* 메가메뉴 창(.mm-panel-inner)은 2026-12-01 에 뺐다 — 1600px 로 펴지 않고
+     내용 폭(max-content)만 갖게 되어 나눌 여백이 없다. */
+  .nav-inner {
     margin-left: round(down, max(0px, calc((100% - 1600px) / 2)), 1px);
     margin-right: auto;
   }
 }
 
-/* 패널 하단 약관 띠 — 본문과 같은 1280px 폭·38px 안쪽 여백에 맞춰 왼쪽으로 정렬한다. */
-/* 약관 글자는 ink-600이다. 한줄 소개(ink-400)와 맞추면 #F6F8FA 띠 위에서 명암비가 2.2:1로
-   떨어져 AA(4.5:1)에 한참 못 미친다 — 법적으로 읽혀야 하는 링크라 ink-600(5.4:1)으로 둔다.
-   띠는 패널 폭 전체를 채우고(바깥 요소), 항목은 본문과 같은 1280px 축에 선다(안쪽 ul).
-   좌우 여백이 50px인 것은 본문 38px에 항목 안쪽 여백 12px을 더한 값이다 —
-   메뉴 글자는 카드·링크의 12px 패딩만큼 들어가 있어, 38px로 두면 약관 줄만 왼쪽으로 튀어나온다.
-   위아래 여백은 17/19다. 같은 값으로 두면 한글 글자가 1.5px 아래로 처져 보여
-   실측(잉크 기준 상 22.5 / 하 21.0)만큼 위로 당겼다. 눈에 맞춘 값이다. */
-.mm-panel-foot { border-top: 1px solid var(--ink-200); background: var(--ink-50); }
-.mm-panel-foot ul { max-width: 1600px; margin: 0 auto; padding: 17px 50px 19px;
-  list-style: none; display: flex; flex-wrap: wrap; align-items: center; }
-.mm-panel-foot li { padding: 0 14px; line-height: var(--lh-flat, 1); }
-.mm-panel-foot li:first-child { padding-left: 0; }
-.mm-panel-foot li + li { border-left: 1px solid var(--ink-200); }
-.mm-panel-foot a,
-.mm-panel-foot button { font-family: inherit; font-size: 13px; color: var(--ink-600); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
-.mm-panel-foot a:hover,
-.mm-panel-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* 약관은 푸터에만 둔다. 메가메뉴 패널 아래에 같은 목록을 한 줄로 펴 두었으나
+   2026-12-24 에 걷었다(.mm-panel-foot 마크업·규칙 모두) — 같은 링크가 머리와
+   꼬리에 두 번 서 있었다. 목록 자체(legalLinks)는 푸터가 그대로 쓴다. */

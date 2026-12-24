@@ -1,127 +1,25 @@
 import type { UseCase } from './types';
 
-// 유즈케이스 목록. 순서 = 메뉴/목록 노출 순서.
+// 유즈케이스 목록. 순서 = 메뉴/목록 노출 순서(헤더 메가메뉴 · 푸터 · /use-cases ·
+// '다른 과제' 카드가 모두 이 차례를 쓴다 — 세 곳이 어긋나면 같은 곳인지 알아보지 못한다).
+//
+// 차례 기준(2026-11-24 에 처음 정했다. 그전에는 만든 순서 그대로였다):
+//   1. 에너지 묶음(전력관리 · 전력품질 · 공장 에너지관리 · 에너지 최적화)이 먼저다.
+//      헤더 패널이 행 4개로 못박혀 세로로 채우므로(nav-footer.css .mm-col--split),
+//      여덟 개면 4+4 로 갈린다. 에너지 넷을 앞에 두어야 한 단에 통째로 들어가고,
+//      산업별의 첫 줄(에너지 · 유틸리티)과 머리가 맞는다.
+//      ⚠️ 흩어 두면 묶음이 단 사이에서 잘린다 — 묶음에 제목이 없어 순서와 자리로만
+//         전달되기 때문이다.
+//   2. 특정 공정에만 쓰이는 것은 맨 끝이다(사출 모니터링). 나머지는 업종을 가리지
+//      않는다. 압출 · 열처리 같은 것이 생기면 그 뒤에 쌓는다.
+//   3. 두 단이 모두 '쌍 + 쌍' 이 되게 둔다. 왼쪽은 전력 쌍(전력관리 · 전력품질) +
+//      에너지 쌍(공장 에너지관리 · 에너지 최적화), 오른쪽은 전조 쌍(예지보전 ·
+//      품질 예측) + 모니터링 쌍(센서 · 사출)이다.
+//      ⚠️ 센서 모니터링을 예지보전과 품질 예측 사이에 두지 말 것 — 그 둘은
+//         '전조를 읽어 미리 잡는다' 는 한 이야기라 갈라 놓으면 묶음이 흐려진다.
+// ⚠️ 아홉 번째가 들어오면 세 번째 단이 1개짜리로 생긴다 — 그때는 .mm-col--split 의
+//    grid-template-rows 를 5 로 올리거나 묶음을 둘로 쪼갠다.
 export const useCases: UseCase[] = [
-  {
-    slug: 'predictive-maintenance',
-    cardDesc: '무선 진동센서로 모터의 고장 전조를<br> 읽어 멈춤과 손실을 줄입니다.',
-    cardImage: {
-      src: '/use-cases/cards/predictive-maintenance.webp',
-      alt: '',
-      width: 1280,
-      height: 720,
-    },
-    redesigned: true,
-    ctaTitle: '예지보전, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
-    name: '예지보전',
-    // 히어로를 제목 중심으로 정리 — 위치 표시·eyebrow를 빼고 좌측을 헤더 로고 선에 맞춘다.
-    showBreadcrumb: false,
-    showEyebrow: false,
-    heroAlignsWithNav: true,
-    heroTaglineAsTitle: true,
-    heroTitle: '고장 전조를 무선으로 읽어<br> 멈춤과 손실을 줄입니다',
-    tagline: '무선 진동센서로 모터의 고장 전조를 읽어 멈춤과 손실을 줄입니다.',
-    heroImageAsBackground: true,
-    heroImage: {
-      src: '/use-cases/predictive-hero.webp',
-      alt: '펌프와 배관이 늘어선 공장 기계실. 예지보전으로 상태를 감시하는 대상 설비다.',
-      width: 1672,
-      height: 941,
-    },
-    heroLede:
-      '달력에 맞춘 정비는 아직 쓸 수 있는 부품을 버리고, 주기 사이에 생기는 갑작스러운 고장은 놓칩니다. 시간은 설비의 실제 상태를 비추지 못하기 때문입니다. 그렇다고 사람이 돌며 재거나 설비마다 배선하는 것도 부담입니다.',
-    problem:
-      '달력에 맞춘 정비는 아직 쓸 수 있는 부품을 버리거나 교체 주기 사이에 발생하는 갑작스러운 고장을 놓칩니다. 시간은 설비의 실제 상태를 반영하지 못하는 기준이기 때문입니다. 그렇다고 사람이 직접 현장을 돌며 진동을 측정하거나 설비마다 유선 센서를 배선하는 것도 현실적으로 부담이 큽니다.',
-    problemHtml:
-      '달력에 맞춘 정비는 아직 쓸 수 있는 부품을 버리거나 교체 주기 사이에 발생하는 갑작스러운 고장을 놓칩니다.<br> 시간은 설비의 실제 상태를 반영하지 못하는 기준이기 때문입니다.<br> 그렇다고 사람이 직접 현장을 돌며 진동을 측정하거나 설비마다 유선 센서를 배선하는 것도 현실적으로 부담이 큽니다.',
-    how: [
-      { icon: 'ph-broadcast', title: '무선 진동센서 부착', desc: '배선 공사 없이 모터에 센서를 붙이면<br> LoRaWAN 무선으로 3축 진동과<br> 온도를 실시간으로 보냅니다.' },
-      { icon: 'ph-gauge', title: 'ISO-20816 기준 판정', desc: '3축 진동을 국제 표준(ISO-20816)<br> 기준으로 판정해 지금 상태가 정상인지<br> 주의인지 한눈에 보여줍니다.' },
-      { icon: 'ph-trend-up', title: '추세 기반 조기 감지', desc: '순간값이 아니라 추세에서 이상을 읽어<br> 오탐과 알람 피로를 줄이고 전조를<br> 일찍 잡습니다.' },
-      { icon: 'ph-lightbulb', title: '근거 있는 조치 제안', desc: 'AI가 원인 추정과 다음 조치를<br> 근거 데이터 ⁠· 이력과 함께 제시합니다.' },
-    ],
-    signals: [
-      { label: '3축 진동', icon: 'vibration' },
-      { label: '온도', icon: 'temperature' },
-      { label: '전류', icon: 'current' },
-      { label: '가동 이력', icon: 'operating-history' },
-    ],
-    // 본문에서 형제 유즈케이스로 가는 링크가 없어 막다른 길이던 것을 보완한다.
-    // 우선 예지보전에서만 시험하고, 괜찮으면 나머지 6개에도 켠다.
-    signalsAsCards: true,
-    showRelatedUseCases: true,
-    ctaBackgroundImage: '/use-cases/cta-bg.webp',
-    template: {
-      badge: '무선 진동센서 ⁠· LoRaWAN',
-      decoImage: '/use-cases/template-deco-predictive-maintenance.webp',
-      decoVideo: '/use-cases/template-deco-predictive-maintenance',
-      title: 'WISE-2410 무선 센서로 배선 없이 시작',
-      desc: '배선 공사 없이 모터에 부착만 하면 시작됩니다. Advantech WISE-2410 무선 진동센서가 3축 진동과 온도를 재고, WISE-6610 게이트웨이가 LoRaWAN으로 데이터를 모읍니다.<br> 배터리로 오래 돌고 거친 산업 환경에서도 견딥니다.',
-      includes: ['배선 불필요 ⁠· 부착식 설치', 'LoRaWAN 무선 ⁠· 최대 5km', '배터리 최장 2년 저전력', '내장 3축 가속도계 + 온도', 'ISO-20816 기준 진동 판정', 'IP66 ⁠· 동작온도 -20~85℃'],
-    },
-    faq: [
-      { q: '예지보전이란 무엇인가요?', a: '예지보전(PdM)은 설비의 진동 ⁠· 온도 ⁠· 전류 데이터를 실시간으로 분석해 고장을 사전에 예측하고, 필요한 시점에만 정비하는 방식입니다. 정해진 주기로 점검하는 예방보전과 달리 실제 상태에 근거해 정비하므로 불필요한 정지와 비용을 줄입니다.' },
-      { q: '무선 진동센서로 예지보전을 시작할 수 있나요?', a: '네 가능합니다. 무선 진동센서(예: WISE-2410)는 배선 공사 없이 설비에 부착해 3축 진동과 온도를 수집하고 LoRaWAN으로 게이트웨이에 전송합니다. 기존 배선이 어려운 회전설비에도 빠르게 예지보전을 적용할 수 있습니다.' },
-      { q: '모터 예지보전은 어떻게 하나요?', a: '모터는 진동 ⁠· 전류 ⁠· 온도 신호에 고장 징후가 먼저 나타납니다. 진동 스펙트럼으로 베어링 마모 ⁠· 축 정렬 불량 ⁠· 언밸런스를 감지하고, 전류 신호까지 함께 보면 부하 이상과 절연 열화도 조기에 잡아낼 수 있습니다.' },
-      { q: '기존 설비에도 예지보전을 적용할 수 있나요?', a: '네 가능합니다. 무선 센서로 새 데이터를 수집하거나 SCADA ⁠· PLC에 이미 있는 신호를 연동해 시작할 수 있습니다. 리파이너리는 흩어진 데이터를 온톨로지로 엮어 설비 이력과 함께 원인을 근거로 설명합니다.' },
-    ],
-    seo: {
-      title: '예지보전 ⁠· 무선 진동 모니터링(WISE-2410) | Refinery',
-      description: 'WISE-2410 무선 진동센서(LoRaWAN)로 배선 없이 3축 진동을 측정하고, ISO-20816 기준으로 모터 상태를 판정합니다. 전조를 일찍 잡아 다운타임을 줄이는 예지보전.',
-    },
-  },
-  {
-    slug: 'sensor-monitoring',
-    redesigned: true,
-    showBreadcrumb: false,
-    showEyebrow: false,
-    heroAlignsWithNav: true,
-    heroImageAsBackground: true,
-    heroImage: {
-      src: '/use-cases/heroes/sensor-monitoring.webp',
-      alt: '',
-      width: 2560,
-      height: 1440,
-    },
-    ctaBackgroundImage: '/use-cases/cta-bg.webp',
-    signalsAsCards: true,
-    heroTaglineAsTitle: true,
-    heroTitle: '흩어진 센서를 하나로 모아<br> 이상을 함께 읽습니다',
-    showRelatedUseCases: true,
-    ctaTitle: '센서 모니터링, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
-    cardDesc: '흩어진 센서를 한 구조로 모아<br> 이상을 놓치지 않고 함께 읽습니다.',
-    name: '센서 모니터링',
-    cardImage: {
-      src: '/use-cases/cards/sensor-monitoring.webp',
-      alt: '',
-      width: 1280,
-      height: 720,
-    },
-    tagline: '진동 ⁠· 온도 ⁠· 전력 ⁠· 환경까지, 흩어진 센서를 한 구조로 모아 감시합니다.',
-    heroLede:
-      '설비마다 다른 센서와 프로토콜이 섞여 데이터가 한곳에서 읽히지 않습니다. 필요할 때마다 하나씩 붙이다 보니 규격도 수집 방식도 제각각이 된 탓입니다. 신호가 흩어져 있으면 이상을 종합해 판단하기 어렵습니다.',
-    problem:
-      '설비마다 다른 센서와 프로토콜이 섞여 있어 데이터가 한곳에서 읽히지 않습니다. 필요할 때마다 하나씩 붙이다 보니 규격도 수집 방식도 제각각이 된 탓입니다. 신호가 흩어져 있으면 이상을 종합해 판단하기 어렵습니다.',
-    problemHtml:
-      '설비마다 다른 센서와 프로토콜이 섞여 있어 데이터가 한곳에서 읽히지 않습니다. 필요할 때마다 하나씩 붙이다 보니<br> 규격도 수집 방식도 제각각이 된 탓입니다. 신호가 흩어져 있으면 이상을 종합해 판단하기 어렵습니다.',
-    how: [
-      { icon: 'ph-arrows-in', title: '다중 센서 수집', desc: 'IoT 센서부터 기존 계측기까지 다양한 소스를<br> 표준화해 한곳에 모읍니다.' },
-      { icon: 'ph-tree-structure', title: '온톨로지로 연결', desc: '각 신호가 어느 설비의 무엇인지 의미를 부여해<br> 함께 해석합니다.' },
-      { icon: 'ph-pulse', title: '실시간 이상 감시', desc: '여러 신호를 한 화면에서 보고 평소와 다른<br> 조합을 잡아냅니다.' },
-    ],
-    signals: [
-      { label: '진동', icon: 'vibration' },
-      { label: '온도', icon: 'temperature' },
-      { label: '습도', icon: 'humidity' },
-      { label: '전력', icon: 'power' },
-      { label: '압력', icon: 'pressure' },
-      { label: '유량', icon: 'flow' },
-    ],
-    seo: {
-      title: '센서 모니터링(IoT) | Refinery',
-      description: 'IoT 센서부터 기존 계측기까지 흩어진 다중 센서를 표준화해 모으고, 온톨로지로 연결해 실시간으로 감시합니다.',
-    },
-  },
   {
     slug: 'power-management',
     redesigned: true,
@@ -357,6 +255,74 @@ export const useCases: UseCase[] = [
     },
   },
   {
+    slug: 'predictive-maintenance',
+    cardDesc: '무선 진동센서로 모터의 고장 전조를<br> 읽어 멈춤과 손실을 줄입니다.',
+    cardImage: {
+      src: '/use-cases/cards/predictive-maintenance.webp',
+      alt: '',
+      width: 1280,
+      height: 720,
+    },
+    redesigned: true,
+    ctaTitle: '예지보전, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
+    name: '예지보전',
+    // 히어로를 제목 중심으로 정리 — 위치 표시·eyebrow를 빼고 좌측을 헤더 로고 선에 맞춘다.
+    showBreadcrumb: false,
+    showEyebrow: false,
+    heroAlignsWithNav: true,
+    heroTaglineAsTitle: true,
+    heroTitle: '고장 전조를 무선으로 읽어<br> 멈춤과 손실을 줄입니다',
+    tagline: '무선 진동센서로 모터의 고장 전조를 읽어 멈춤과 손실을 줄입니다.',
+    heroImageAsBackground: true,
+    heroImage: {
+      src: '/use-cases/predictive-hero.webp',
+      alt: '펌프와 배관이 늘어선 공장 기계실. 예지보전으로 상태를 감시하는 대상 설비다.',
+      width: 1672,
+      height: 941,
+    },
+    heroLede:
+      '달력에 맞춘 정비는 아직 쓸 수 있는 부품을 버리고, 주기 사이에 생기는 갑작스러운 고장은 놓칩니다. 시간은 설비의 실제 상태를 비추지 못하기 때문입니다. 그렇다고 사람이 돌며 재거나 설비마다 배선하는 것도 부담입니다.',
+    problem:
+      '달력에 맞춘 정비는 아직 쓸 수 있는 부품을 버리거나 교체 주기 사이에 발생하는 갑작스러운 고장을 놓칩니다. 시간은 설비의 실제 상태를 반영하지 못하는 기준이기 때문입니다. 그렇다고 사람이 직접 현장을 돌며 진동을 측정하거나 설비마다 유선 센서를 배선하는 것도 현실적으로 부담이 큽니다.',
+    problemHtml:
+      '달력에 맞춘 정비는 아직 쓸 수 있는 부품을 버리거나 교체 주기 사이에 발생하는 갑작스러운 고장을 놓칩니다.<br> 시간은 설비의 실제 상태를 반영하지 못하는 기준이기 때문입니다.<br> 그렇다고 사람이 직접 현장을 돌며 진동을 측정하거나 설비마다 유선 센서를 배선하는 것도 현실적으로 부담이 큽니다.',
+    how: [
+      { icon: 'ph-broadcast', title: '무선 진동센서 부착', desc: '배선 공사 없이 모터에 센서를 붙이면<br> LoRaWAN 무선으로 3축 진동과<br> 온도를 실시간으로 보냅니다.' },
+      { icon: 'ph-gauge', title: 'ISO-20816 기준 판정', desc: '3축 진동을 국제 표준(ISO-20816)<br> 기준으로 판정해 지금 상태가 정상인지<br> 주의인지 한눈에 보여줍니다.' },
+      { icon: 'ph-trend-up', title: '추세 기반 조기 감지', desc: '순간값이 아니라 추세에서 이상을 읽어<br> 오탐과 알람 피로를 줄이고 전조를<br> 일찍 잡습니다.' },
+      { icon: 'ph-lightbulb', title: '근거 있는 조치 제안', desc: 'AI가 원인 추정과 다음 조치를<br> 근거 데이터 ⁠· 이력과 함께 제시합니다.' },
+    ],
+    signals: [
+      { label: '3축 진동', icon: 'vibration' },
+      { label: '온도', icon: 'temperature' },
+      { label: '전류', icon: 'current' },
+      { label: '가동 이력', icon: 'operating-history' },
+    ],
+    // 본문에서 형제 유즈케이스로 가는 링크가 없어 막다른 길이던 것을 보완한다.
+    // 우선 예지보전에서만 시험하고, 괜찮으면 나머지 6개에도 켠다.
+    signalsAsCards: true,
+    showRelatedUseCases: true,
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    template: {
+      badge: '무선 진동센서 ⁠· LoRaWAN',
+      decoImage: '/use-cases/template-deco-predictive-maintenance.webp',
+      decoVideo: '/use-cases/template-deco-predictive-maintenance',
+      title: 'WISE-2410 무선 센서로 배선 없이 시작',
+      desc: '배선 공사 없이 모터에 부착만 하면 시작됩니다. Advantech WISE-2410 무선 진동센서가 3축 진동과 온도를 재고, WISE-6610 게이트웨이가 LoRaWAN으로 데이터를 모읍니다.<br> 배터리로 오래 돌고 거친 산업 환경에서도 견딥니다.',
+      includes: ['배선 불필요 ⁠· 부착식 설치', 'LoRaWAN 무선 ⁠· 최대 5km', '배터리 최장 2년 저전력', '내장 3축 가속도계 + 온도', 'ISO-20816 기준 진동 판정', 'IP66 ⁠· 동작온도 -20~85℃'],
+    },
+    faq: [
+      { q: '예지보전이란 무엇인가요?', a: '예지보전(PdM)은 설비의 진동 ⁠· 온도 ⁠· 전류 데이터를 실시간으로 분석해 고장을 사전에 예측하고, 필요한 시점에만 정비하는 방식입니다. 정해진 주기로 점검하는 예방보전과 달리 실제 상태에 근거해 정비하므로 불필요한 정지와 비용을 줄입니다.' },
+      { q: '무선 진동센서로 예지보전을 시작할 수 있나요?', a: '네 가능합니다. 무선 진동센서(예: WISE-2410)는 배선 공사 없이 설비에 부착해 3축 진동과 온도를 수집하고 LoRaWAN으로 게이트웨이에 전송합니다. 기존 배선이 어려운 회전설비에도 빠르게 예지보전을 적용할 수 있습니다.' },
+      { q: '모터 예지보전은 어떻게 하나요?', a: '모터는 진동 ⁠· 전류 ⁠· 온도 신호에 고장 징후가 먼저 나타납니다. 진동 스펙트럼으로 베어링 마모 ⁠· 축 정렬 불량 ⁠· 언밸런스를 감지하고, 전류 신호까지 함께 보면 부하 이상과 절연 열화도 조기에 잡아낼 수 있습니다.' },
+      { q: '기존 설비에도 예지보전을 적용할 수 있나요?', a: '네 가능합니다. 무선 센서로 새 데이터를 수집하거나 SCADA ⁠· PLC에 이미 있는 신호를 연동해 시작할 수 있습니다. 리파이너리는 흩어진 데이터를 온톨로지로 엮어 설비 이력과 함께 원인을 근거로 설명합니다.' },
+    ],
+    seo: {
+      title: '예지보전 ⁠· 무선 진동 모니터링(WISE-2410) | Refinery',
+      description: 'WISE-2410 무선 진동센서(LoRaWAN)로 배선 없이 3축 진동을 측정하고, ISO-20816 기준으로 모터 상태를 판정합니다. 전조를 일찍 잡아 다운타임을 줄이는 예지보전.',
+    },
+  },
+  {
     slug: 'quality-prediction',
     redesigned: true,
     showBreadcrumb: false,
@@ -405,6 +371,112 @@ export const useCases: UseCase[] = [
     seo: {
       title: '품질 예측 | Refinery',
       description: '공정 데이터가 보내는 신호를 읽어 불량이 완성되기 전에 잡습니다. 공정과 검사 결과를 연결해 원인을 짚는 품질 예측 유즈케이스.',
+    },
+  },
+  {
+    slug: 'sensor-monitoring',
+    redesigned: true,
+    showBreadcrumb: false,
+    showEyebrow: false,
+    heroAlignsWithNav: true,
+    heroImageAsBackground: true,
+    heroImage: {
+      src: '/use-cases/heroes/sensor-monitoring.webp',
+      alt: '',
+      width: 2560,
+      height: 1440,
+    },
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    signalsAsCards: true,
+    heroTaglineAsTitle: true,
+    heroTitle: '흩어진 센서를 하나로 모아<br> 이상을 함께 읽습니다',
+    showRelatedUseCases: true,
+    ctaTitle: '센서 모니터링, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
+    cardDesc: '흩어진 센서를 한 구조로 모아<br> 이상을 놓치지 않고 함께 읽습니다.',
+    name: '센서 모니터링',
+    cardImage: {
+      src: '/use-cases/cards/sensor-monitoring.webp',
+      alt: '',
+      width: 1280,
+      height: 720,
+    },
+    tagline: '진동 ⁠· 온도 ⁠· 전력 ⁠· 환경까지, 흩어진 센서를 한 구조로 모아 감시합니다.',
+    heroLede:
+      '설비마다 다른 센서와 프로토콜이 섞여 데이터가 한곳에서 읽히지 않습니다. 필요할 때마다 하나씩 붙이다 보니 규격도 수집 방식도 제각각이 된 탓입니다. 신호가 흩어져 있으면 이상을 종합해 판단하기 어렵습니다.',
+    problem:
+      '설비마다 다른 센서와 프로토콜이 섞여 있어 데이터가 한곳에서 읽히지 않습니다. 필요할 때마다 하나씩 붙이다 보니 규격도 수집 방식도 제각각이 된 탓입니다. 신호가 흩어져 있으면 이상을 종합해 판단하기 어렵습니다.',
+    problemHtml:
+      '설비마다 다른 센서와 프로토콜이 섞여 있어 데이터가 한곳에서 읽히지 않습니다. 필요할 때마다 하나씩 붙이다 보니<br> 규격도 수집 방식도 제각각이 된 탓입니다. 신호가 흩어져 있으면 이상을 종합해 판단하기 어렵습니다.',
+    how: [
+      { icon: 'ph-arrows-in', title: '다중 센서 수집', desc: 'IoT 센서부터 기존 계측기까지 다양한 소스를<br> 표준화해 한곳에 모읍니다.' },
+      { icon: 'ph-tree-structure', title: '온톨로지로 연결', desc: '각 신호가 어느 설비의 무엇인지 의미를 부여해<br> 함께 해석합니다.' },
+      { icon: 'ph-pulse', title: '실시간 이상 감시', desc: '여러 신호를 한 화면에서 보고 평소와 다른<br> 조합을 잡아냅니다.' },
+    ],
+    signals: [
+      { label: '진동', icon: 'vibration' },
+      { label: '온도', icon: 'temperature' },
+      { label: '습도', icon: 'humidity' },
+      { label: '전력', icon: 'power' },
+      { label: '압력', icon: 'pressure' },
+      { label: '유량', icon: 'flow' },
+    ],
+    seo: {
+      title: '센서 모니터링(IoT) | Refinery',
+      description: 'IoT 센서부터 기존 계측기까지 흩어진 다중 센서를 표준화해 모으고, 온톨로지로 연결해 실시간으로 감시합니다.',
+    },
+  },
+  {
+    // 사출 모니터링. 2026-11-24 신설(영업 요청).
+    // ⚠️ 라벨은 '사출 모니터링' 이다. '사출 공정 모니터링' 은 세 토막이라 두 토막짜리
+    //    일곱(전력관리 · 품질 예측 · 센서 모니터링 …) 사이에서 혼자 길었고, 사출 자체가
+    //    공정이라 '공정' 이 군더더기였다. 띄어쓰기는 굳은 전문어만 붙이는 관행을 따른다
+    //    (전력관리 · 에너지관리는 붙임 / 센서 모니터링 · 사출 모니터링은 띄움).
+    // ⚠️ '사출 관리' 로 가지 않았다. 우리가 하는 일은 읽고 알리는 데까지라
+    //    '관리' 는 조건 보정 · 교체 판단까지 한다고 읽힌다(e070c97b 의 '제어 -> 감시' 와 같은 선).
+    // ⚠️ 처음에는 산업별 '플라스틱 · 사출' 로 세웠다가 과제별로 옮겼다 —
+    //    사출은 업종이 아니라 공정이고, 산업 목록은 '실제 수행한 100+ 현장' 을
+    //    내걸고 있어 레퍼런스가 확인되기 전에 대분류를 늘릴 수 없다.
+    //    업종으로 세울 값이 생기면 그때 '고무 · 플라스틱' 을 따로 만든다.
+    // ⚠️ 그림이 아직 없다 — heroImage ⁠· cardImage 자리가 비어 있다.
+    // ⚠️ 연동 프로토콜은 적지 않았다. 사출기 표준(Euromap 63 ⁠· 77)이 있지만
+    //    사례집에서 확인되지 않았다 — 2026-08-26 에 근거 없는 프로토콜 여섯을
+    //    지운 전례를 따른다(e070c97b).
+    slug: 'injection-molding',
+    redesigned: true,
+    showBreadcrumb: false,
+    showEyebrow: false,
+    heroAlignsWithNav: true,
+    heroTaglineAsTitle: true,
+    signalsAsCards: true,
+    showRelatedUseCases: true,
+    ctaBackgroundImage: '/use-cases/cta-bg.webp',
+    name: '사출 모니터링',
+    heroTitle: '샷마다 달라지는 조건을<br> 한 구조에서 읽습니다',
+    tagline: '사출기 ⁠· 금형 ⁠· 부대설비에 흩어진 값을 한 구조로 이어 사이클 단위로 읽습니다.',
+    cardDesc: '사출기와 금형에 흩어진 값을 이어<br> 사이클 단위로 조건을 읽습니다.',
+    heroLede:
+      '같은 설정으로 돌려도 결과가 같지 않습니다. 수지 건조 상태와 금형 ⁠· 배럴 온도가 사이클마다 흔들리기 때문입니다. 그런데 검사는 공정 뒤에 있어, 원인이 된 조건은 이미 지나간 뒤에 결과만 확인하게 됩니다.',
+    problem:
+      '같은 설정으로 돌려도 결과가 같지 않습니다. 수지 건조 상태와 금형 ⁠· 배럴 온도가 사이클마다 흔들리기 때문입니다. 그런데 검사는 공정 뒤에 있어, 원인이 된 조건은 이미 지나간 뒤에 결과만 확인하게 됩니다.',
+    problemHtml:
+      '같은 설정으로 돌려도 결과가 같지 않습니다. 수지 건조 상태와 금형 ⁠· 배럴 온도가<br> 사이클마다 흔들리기 때문입니다. 그런데 검사는 공정 뒤에 있어,<br> 원인이 된 조건은 이미 지나간 뒤에 결과만 확인하게 됩니다.',
+    how: [
+      { icon: 'ph-pulse', title: '사이클 단위 조건 감시', desc: '배럴 ⁠· 금형 온도, 형체력, 가소화 시간, 쿠션량을<br> 샷 단위로 읽어 기준을 벗어난 사이클을 표시합니다.' },
+      { icon: 'ph-waveform', title: '불량 전조 감지', desc: '사이클 타임 ⁠· 보압 ⁠· 쿠션의 변화를 품질 결과와 이어,<br> 평소 패턴에서 벗어나는 흐름을 먼저 알립니다.' },
+      { icon: 'ph-stack', title: '금형 이력 일원화', desc: '금형을 하나의 객체로 두고 타수 ⁠· 보수 ⁠· 불량률을<br> 한 줄에 묶어, 교체 시점을 근거로 정합니다.' },
+      { icon: 'ph-lightning', title: '기동 피크 분산', desc: '사출기별 전력을 실시간으로 보고 기동이 겹치는<br> 구간을 찾아 분산을 제안합니다.' },
+    ],
+    signals: [
+      { label: '배럴 ⁠· 금형 온도', icon: 'temperature' },
+      { label: '사출 ⁠· 보압', icon: 'pressure' },
+      { label: '사이클 조건', icon: 'process-conditions' },
+      { label: '설비 가동 이력', icon: 'operating-history' },
+      { label: '생산 실적', icon: 'production' },
+    ],
+    ctaTitle: '사출 모니터링, 현장에 어떻게 적용될지<br> 리파이너리와 함께 확인해보세요.',
+    seo: {
+      title: '사출 모니터링(사출성형 ⁠· 금형 이력 ⁠· 사이클 조건) | Refinery',
+      description: '사출기 ⁠· 금형 ⁠· 부대설비에 흩어진 값을 한 구조로 이어 사이클 단위로 읽습니다. 조건 이탈과 불량 전조를 먼저 잡는 사출 모니터링 유즈케이스.',
     },
   },
 ];

@@ -1,17 +1,17 @@
 ---
 title: "What predictive maintenance actually predicts"
+# 표지 줄 나눔 — 국문(「예지보전은 / 무엇을 / 예측하는가」)과 같은 세 줄이다.
+# 브라우저에 맡기면 「What predictive maintenance」 한 줄이 나머지보다 훨씬 길었다.
+titleBreakAfter: ["What predictive", "maintenance"]
 description: "Not magic that guesses failures in advance, but the work of reading early signs in data. How predictive maintenance actually works."
 pubDate: 2026-07-30
 updatedDate: 2026-07-31
 author: "Refinery Team"
 tags: ["predictive maintenance", "AI agents", "operations"]
 category: "Insight"
-coverColor: "#7884D8"
-coverTextColor: "#2C388B"
-coverTexture: "/img_cover-ribbon.webp"
-coverIcon: "/icon_insight-maintenance.svg"
-coverIconAt: "center"
-coverKindBreakAfter: "predictive"
+coverColor: "#151B23"
+coverIcon: "/img_cover-insight-maintenance.svg"
+coverIconAt: "full"
 cardBreakAfter: "but the work of reading early signs in data."
 lang: "en"
 ---
