@@ -538,12 +538,13 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    버튼은 같은 자리에 선다(.post-copy 의 margin-left: auto).
    좁은 면에서 태그가 여러 줄이 되면 버튼은 첫 줄 오른쪽에 그대로 남는다. */
 /* 태그 줄은 구분선 아래에 선다 — 자료 상세(.wp-header-foot)와 같은 차례다.
-   선은 이 줄이 긋는다(border-top). 날짜 줄에서 선까지 40px, 선에서 태그까지
-   48px — 48 은 자료 상세가 선에서 내용까지 두는 값과 같다.
-   머리말 간격은 58 / 16 / 22 / 40 / [선] / 48 이 된다. */
+   선은 이 줄이 긋는다(border-top). 날짜 줄에서 선까지 58px — 표지에서 대제목
+   까지와 같은 값이다(머리말의 가장 큰 사이). 선에서 태그까지는 48px 로,
+   자료 상세가 선에서 내용까지 두는 값과 같다.
+   머리말 간격은 58 / 16 / 22 / 58 / [선] / 48 이 된다. */
 .post-foot {
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-  margin-top: 40px; padding-top: 48px; border-top: 1px solid var(--border);
+  margin-top: 58px; padding-top: 48px; border-top: 1px solid var(--border);
 }
 .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; list-style: none; }
 /* 알약 크기는 링크 복사 버튼과 같다 — 글자 13px · 안여백 4/10px · 둥글기 999px.

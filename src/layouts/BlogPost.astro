@@ -192,7 +192,9 @@ const jsonLd = {
           <div class="post-foot">
             {tags.length > 0 && (
               <ul class="post-tags">
-                {tags.map((tag) => <li><a href={`${T.base}#q=${encodeURIComponent(tag)}`}>#{tag}</a></li>)}
+                {/* ⚠️ 앞의 # 는 적지 않는다 — 알약 안에 들어앉아 있어 해시태그처럼
+                    읽힐 자리가 아니었다. 거는 주소(#q=<태그>)는 그대로다. */}
+                {tags.map((tag) => <li><a href={`${T.base}#q=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
               </ul>
             )}
             {/* 링크 복사 — 공유 대상을 고르게 하지 않고 주소만 복사한다(어느 메신저든 붙여 넣으면 된다). */}

@@ -250,15 +250,21 @@
   position: relative; flex: none;
   display: inline-flex; align-items: baseline; gap: 6px;
   padding: 0 0 14px; border: none; background: none; cursor: pointer;
-  font: inherit; font-size: 16px; font-weight: 500; line-height: 1.4;
+  /* 굵기 500 -> 400. 사용자 문서 사이트(/docs/*)의 머리 탭과 같은 값이다 —
+     거기는 안 고른 탭 400 · 고른 탭 600 이고, 우리만 안 고른 쪽이 한 단
+     굵었다. 고른 탭의 600 은 아래 .bi-tab-name 이 쥔다. */
+  font: inherit; font-size: 16px; font-weight: 400; line-height: 1.4;
   color: var(--text-muted);
   transition: color .15s;
 }
 .bi-tab:hover { color: var(--text); }
 .bi-tab.is-active { color: var(--text); }
 .bi-tab.is-active .bi-tab-name { font-weight: 600; }
+/* ⚠️ bottom 은 -1px 이 아니라 -1.5px 이다. 탭 줄 아래끝이 곧 구분선(1px)의
+   윗변이라, -1px 이면 2px 막대의 가운데가 구분선 가운데보다 0.5px 위에 선다.
+   반 픽셀을 더 내려야 막대와 선의 가운데가 같은 자리에 온다. */
 .bi-tab.is-active::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1.5px;
   height: 2px; background: var(--text);
 }
 .bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

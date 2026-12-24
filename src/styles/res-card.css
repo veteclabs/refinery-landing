@@ -469,9 +469,23 @@
         네 변에 남는 여백이 좌우 · 위아래로 같아진다. */
   .res-thumb:has(.res-cover-graphic)::before {
     content: ''; position: absolute; z-index: 1; inset: 4.2cqw 4.2cqw 13.2cqw 42cqw; pointer-events: none;
-    background-image: radial-gradient(circle, rgba(22, 32, 44, .14) 0 .14cqw, transparent .14cqw);
-    background-size: 2.1cqw 2.1cqw;
-    background-position: center;
+    /* 두 겹이다. 위층은 표지 밑색이 가운데에 고여 바깥으로 투명해지는 원이고,
+       아래층이 점 격자다 — 그림이 놓이는 한가운데에서 점이 묻히고 네 모서리로
+       갈수록 드러난다. 그림과 점이 겹쳐 지저분해지던 것을 덜어 낸다.
+       ⚠️ background-image 는 먼저 적은 것이 '위'에 그려진다. 순서를 바꾸면
+          점이 원을 덮어 아무것도 달라지지 않는다.
+       ⚠️ 원의 색은 표지가 인라인으로 넘기는 --cover-bg 다(자료마다 다르다).
+          그 변수가 없는 표지에서도 깨지지 않게 기본값을 함께 적는다.
+       ⚠️ size · position · repeat 도 두 겹 몫을 쉼표로 나눠 적어야 한다.
+          하나만 적으면 두 겹이 같은 값을 쓰고, 원이 2.1cqw 로 쪼개져 타일이 된다.
+       ⚠️ 원의 끝(62 -> 88%)은 칸의 '짧은 변'이 아니라 모서리까지의 거리를 센다
+          (farthest-corner 가 기본값이다). 88% 면 네 모서리 가까이에만 점이 남는다. */
+    background-image:
+      radial-gradient(circle at center, var(--cover-bg, #EFF2F5) 0%, transparent 88%),
+      radial-gradient(circle, rgba(22, 32, 44, .14) 0 .14cqw, transparent .14cqw);
+    background-size: 100% 100%, 2.1cqw 2.1cqw;
+    background-position: center, center;
+    background-repeat: no-repeat, repeat;
   }
 
   /* 글과 그래픽 사이 세로 구분선. 인사이트 표지의 브랜드색 면이 끝나는 자리(46cqw)와
