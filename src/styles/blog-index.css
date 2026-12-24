@@ -41,7 +41,7 @@
 /* 글은 격자 카드보다 한 단 크다 — 칸이 738px 로 넓어 같은 크기면 작아 보인다. */
 .blog-list .bi-feature-grid .res-card h3 { font-size: clamp(19px, 1.9vw, 24px); font-weight: 600; }
 .blog-list .bi-feature-grid .res-card > p { font-size: 16px; max-width: 85%; }
-.blog-list .bi-feature-grid .blog-meta { font-size: 15px; margin-top: 14px; gap: 12px; }
+.blog-list .bi-feature-grid .blog-meta { font-size: 16px; margin-top: 14px; gap: 12px; }
 .blog-list .bi-feature-grid .blog-meta-bar { height: 13px; }
 @media (max-width: 900px) {
   .bi-featured { padding-top: 40px; }
@@ -106,9 +106,14 @@
    날짜 줄이 소제목의 셋째 줄처럼 읽힌다.
    ⚠️ 소제목의 행간(1.7)이 글자 아래로 빈칸을 남기므로 눈에 보이는 사이는
       이 값보다 넓다. */
-.blog-list .bi-cat .blog-meta { font-size: 15px; margin-top: 14px; gap: 12px; }
+.blog-list .bi-cat .blog-meta { font-size: 16px; margin-top: 14px; gap: 12px; }
 .blog-list .bi-cat .blog-meta-bar { height: 13px; }
 
+
+/* 표지에서 대제목까지. 공통값 18px 에서 넓힌다(res-card.css 의 .res-thumb).
+   ⚠️ .blog-list 안에서만 바꾼다 — 공통 규칙은 자료실 카드가 함께 쓴다.
+      대표 자리 · 격자가 같은 값이라 한 줄로 족하다. */
+.blog-list .res-thumb { margin-bottom: 28px; }
 
 /* ── 섹션 ── 탭 한 줄 + 격자. 아래 CTA 와는 선 하나로 갈린다. */
 .bi-cat { padding-bottom: 95px; border-bottom: 1px solid var(--border); }
