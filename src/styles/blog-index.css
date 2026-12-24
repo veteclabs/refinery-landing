@@ -215,8 +215,10 @@
      ⚠️ 여기까지가 읽을 수 있는 한계다. 2cqw 를 그대로 쓰면 3.2px 이 되어
         글자가 뭉개진다 — 비율을 끝까지 따라가지 못하는 것은 받아들인 값이다.
         390px 에서 라벨 줄은 표지 폭의 30% 안팎이 된다. */
-  /* ⚠️ 알약을 걷은 뒤로는 바닥값만 남는다 — 안여백 조정은 할 일이 없다. */
-  .blog-list .res-cover-kind { font-size: max(5px, 2cqw); }
+  .blog-list .res-cover-kind {
+    font-size: max(5px, 2cqw);
+    padding: calc(0.5em - 1px) calc(0.7em - 1px);
+  }
   .blog-list .res-foot-topic { font-size: max(5px, 2.3cqw); }
 }
 /* 대제목 아래 가로 구분선 — 히어로와 대표 카드를 가른다.

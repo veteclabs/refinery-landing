@@ -199,9 +199,15 @@ img { max-width: 100%; height: auto; }
 .post-cover-kind {
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
   align-self: flex-start; white-space: nowrap;
-  /* ⚠️ 알약이 아니라 글자다 — 목록 카드(.res-cover-kind)와 같은 규칙이다.
-     색은 표지 제목과 같은 흰색이고, 면 · 안여백 · 둥글기는 두지 않는다. */
-  color: #fff; background: none; border: none; padding: 0; border-radius: 0;
+  --lb-r: .4286em;
+  border-radius: var(--lb-r);
+  /* 면은 목록 카드와 같은 규칙이다 — 종류는 늘 먹색 면에 흰 글자다.
+     반투명 유리는 뒤의 표지가 비쳐 글자와 섞였다.
+     표지 밝기를 따지지 않는다 — 제 면을 깔고 있어 어느 표지에서나 같다. */
+  /* 투명 테두리 1px — 한때 옆에 서던 주제 라벨과 높이를 맞추던 값이다. */
+  color: #fff; background: #151B23;
+  border: 1px solid transparent;
+  padding: calc(0.5em - 1px) calc(1.0em - 1px);
 }
 /* 표지 오른쪽 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 자리다. */
 .post-cover-mark {
@@ -218,19 +224,14 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    사진이 없는 표지까지 '사진 있음'으로 잡혀 흰 글자가 밝은 면에 얹혔다.
    배경으로 깔리는 표지 사진만 세어야 한다. */
 /* 밑색 위에서 잘 읽히는 쪽을 빌드 때 골라 data-tone으로 넘겨 준다. */
-/* ⚠️ 종류도 제목과 함께 집는다 — 글자만 남은 뒤로는 밝은 표지에서 흰 글자가
-   사라진다(목록 카드와 같은 까닭이다). */
-.post-thumb[data-tone="ink"] .post-cover-line,
-.post-thumb[data-tone="ink"] .post-cover-kind { color: #16202C; }
+/* ⚠️ 종류(.post-cover-kind)는 여기 넣지 않는다 — 제 먹색 면을 깔고 있어
+   표지 밝기와 상관없이 흰 글자다. */
 .post-thumb[data-tone="white"] .post-cover-line,
-.post-thumb[data-tone="white"] .post-cover-kind,
 .post-thumb[data-tone="white"] .post-cover-foot { color: #fff; }
 /* 글에서 색을 직접 정했으면 자동 판정보다 우선한다. */
 .post-thumb[style*="--cover-fg"] .post-cover-line,
-.post-thumb[style*="--cover-fg"] .post-cover-kind,
 .post-thumb[style*="--cover-fg"] .post-cover-foot { color: var(--cover-fg); }
-.post-thumb:has(img:not(.thumb-icon):not(.thumb-texture)) .post-cover-line,
-.post-thumb:has(img:not(.thumb-icon):not(.thumb-texture)) .post-cover-kind { color: #fff; }
+.post-thumb:has(img:not(.thumb-icon):not(.thumb-texture)) .post-cover-line { color: #fff; }
 /* 표지 한가운데 브랜드 심볼. 도형만 그대로 얹는다 — 뒷판도, 그림자도 없다.
    (판 + #16202C 블러를 얹었다가 걷어냈다. 표지가 고른 면이라 획이 그대로 읽힌다.)
    색은 흰색이다. 원본 파일의 잉크색(#0b0e14)은 어두운 표지 위에서 보이지 않는다. */
