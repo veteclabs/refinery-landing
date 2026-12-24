@@ -90,13 +90,31 @@
 /* ⚠️ 이 블록은 위의 격자 규칙보다 '뒤'에 있어야 한다 — 같은 선택자라
       앞에 두면 격자가 이긴다(미디어 쿼리는 특정도를 올리지 않는다). */
 @media (max-width: 1100px) {
-  /* 좁은 폭에서는 두 단을 푼다 — 부제 · 날짜 줄이 한 세로선에 쌓인다. */
-  .wp-header-foot { display: block; }
-  .wp-header-foot .wp-copy { float: right; margin-top: -3px; }
-  .wp-header-row .wp-meta { margin-top: 28px; }
+  /* 좁은 폭에서는 두 단을 푼다. 부제가 한 줄을 다 쓰고, 그 아래 날짜 줄과
+     링크 복사가 한 줄에 선다(왼쪽 · 오른쪽 끝).
+     ⚠️ 전에는 display: block 에 버튼을 float: right 로 띄웠다. 뜬 버튼은 칸의
+        높이에 세어지지 않아 상자 밖으로 28px 삐져나왔고, 머리말 아래 40px 을
+        그 몫이 먹어 버튼에서 표지까지가 12px 밖에 남지 않았다. */
+  .wp-header-foot {
+    display: grid; grid-template-columns: 1fr auto; align-items: center;
+    row-gap: 28px; column-gap: 16px;
+  }
+  .wp-header-foot .wp-sub { grid-column: 1 / -1; }
+  .wp-header-foot .wp-meta { grid-column: 1; grid-row: 2; margin-top: 0; }
+  .wp-header-foot .wp-copy {
+    grid-column: 2; grid-row: 2; justify-self: end; align-self: center;
+    float: none; margin: 0;
+  }
 }
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
+  /* ⚠️ 좁은 면에서 고정값으로 남아 있던 네 자리를 함께 줄인다. 쪽의 다른
+     간격은 56 -> 40px(0.71 배)으로 줄어드는데 이 넷만 데스크톱 값이라,
+     모바일에서 빈 자리가 화면의 절반 가까이를 먹었다. 같은 비로 환산한다.
+       대제목 → 구분선  80 -> 56px
+       구분선 → 부제    48 -> 34px
+       절 사이 · 요약 → 01 배지  80 -> 56px (아래 .wp-md h2 블록이 쥔다) */
+  .wp-header-foot { margin-top: 56px; padding-top: 34px; }
 }
 /* 대제목 — 솔루션 히어로(.ind-hero-bg h1)와 같은 값이다.
    45 -> 54px 로 한 단 커지고 굵기는 700 -> 600 으로 내린다.
@@ -410,6 +428,14 @@
 /* ⚠️ 좁은 면의 72px 을 걷었다. 히어로의 대제목 → 구분선은 어느 폭에서나
    80px 이라, 여기만 줄이면 두 자리가 어긋났다. */
 
+/* ⚠️ 이 블록은 .wp-md h2 바탕값(margin-top: 80px)보다 '뒤'에 있어야 한다.
+   미디어 쿼리는 특정도를 올리지 않아, 머리말 쪽 @media 에 같이 적었더니
+   바탕값이 이겨 390px 에서 80px 이 그대로 남았다. */
+@media (max-width: 900px) {
+  .wp-md h2 { margin-top: 56px; scroll-margin-top: 56px; }
+  /* 날짜 줄도 한 단 내린다 — 17px 은 본문(16px)보다 크다. 글 상세와 같은 값. */
+  .wp-meta { font-size: 15px; }
+}
 @media (max-width: 640px) {
   /* 절 사이 — 솔루션이 좁은 화면에서 안여백을 180 -> 84px 로 줄이는 것과 같다
      (.ind-industry .ind-section). 180px 은 넓은 화면 기준이라 세로가 짧은
