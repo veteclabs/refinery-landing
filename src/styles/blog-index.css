@@ -18,7 +18,7 @@
 .bi-slot { display: flex; flex-direction: column; min-width: 0; }
 .bi-slot > :last-child { flex: 1; }
 
-.bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px 40px; grid-auto-rows: 1fr; }
+.bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 40px; grid-auto-rows: 1fr; }
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */
 /* 대표 카드도 아래 격자와 같은 꼴이다 — 표지 아래에 눈썹 · 대제목 · 소제목 ·
@@ -33,10 +33,16 @@
 /* 대표 자리의 이름(최신 소식 · 추천)은 표지 위에 둔다 — 카드 안에 넣으면
    표지 아래에서 글의 대제목과 붙어, 어느 쪽이 그 글의 머리인지 흐려졌다. */
 .blog-list .bi-slot-label {
-  margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: -0.1px;
-  /* 자리 이름이라 글 자체보다 뒤로 물러서야 한다 — 브랜드색은 앞으로 나와
-     표지보다 먼저 읽혔다. 디자인 시스템의 흐린 글자색을 쓴다. */
-  color: var(--text-muted);
+  /* 글자는 히어로 태그라인(.res-page .ind-hero .ind-eyebrow)과 같은 한 벌이다 —
+     크기 clamp(15px, 1.4vw, 20px) · 굵기 600 · 자간 -0.2px · 행간 1 ·
+     대문자 변형 없음 · 흐린 글자색. 한 페이지에 선 「리소스」와 「최신 소식 · 추천」이
+     같은 층의 말이라 같은 모양이어야 한다.
+     ⚠️ 두 곳이 같은 값이어야 한다 — 한쪽을 고치면 다른 쪽도 같이 본다.
+     아래 여백만 다르다. 히어로는 43px(대제목까지), 여기는 표지까지라 16px 이다
+     — 행간을 1 로 누르면서 글자 아래 여유가 사라져 12 -> 16px 으로 메웠다. */
+  margin: 0 0 16px;
+  font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: -0.2px;
+  line-height: 1; text-transform: none; color: var(--text-muted);
 }
 /* 글은 격자 카드보다 한 단 크다 — 칸이 738px 로 넓어 같은 크기면 작아 보인다. */
 .blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 2vw, 25px); font-weight: 600; }
@@ -134,12 +140,12 @@
 /* 카드 사이는 공통값(.ind-grid 18px)보다 넓게 둔다 — 표지가 큰 카드라 18px 에서는
    옆 카드의 표지와 이어 붙어 한 덩어리로 보였다. 세로는 카드 아래 글까지 끝난 뒤의
    숨이라 더 크게 잡는다. 이 페이지 안에서만 바꾼다(.ind-grid 는 62쪽이 함께 쓴다). */
-/* 세로 96px · 가로 40px. 세로는 64 -> 96 으로 넓혔다 — 윗줄 날짜에서 아랫줄
+/* 세로 80px · 가로 40px. 세로는 64 -> 96 -> 80 으로 잡았다 — 윗줄 날짜에서 아랫줄
    표지까지가 64px 이라, 날짜 줄이 아래 카드에 딸린 것처럼 읽혔다.
    가로는 28 -> 40 으로 넓혔다 — 표지가 면을 꽉 채우는
    그림이라 28px 에서는 옆 카드의 표지와 거의 맞붙어 보였다. 대표 자리도 같은 값이다.
    ⚠️ 가로를 넓힌 만큼 칸은 좁아진다(1600px 에서 483 -> 475px). */
-.blog-list .ind-grid-3 { gap: 96px 40px; }
+.blog-list .ind-grid-3 { gap: 80px 40px; }
 
 
 
