@@ -161,8 +161,8 @@ img { max-width: 100%; height: auto; }
 .post-thumb:has(.thumb-icon) .post-cover-meta { order: 1; margin-top: auto; }
 .post-cover-meta { display: flex; align-items: center; gap: 0; align-self: flex-start; flex: none; }
 /* 두 라벨을 붙여 한 덩이로 — 목록 카드(res-card.css)와 같은 규칙이다. */
-.post-cover-meta:has(.post-cover-topic) .post-cover-kind { border-radius: 6px 0 0 6px; }
-.post-cover-meta:has(.post-cover-topic) .post-cover-topic { border-radius: 0 6px 6px 0; }
+.post-cover-meta:has(.post-cover-topic) .post-cover-kind { border-radius: var(--lb-r) 0 0 var(--lb-r); }
+.post-cover-meta:has(.post-cover-topic) .post-cover-topic { border-radius: 0 var(--lb-r) var(--lb-r) 0; }
 /* 주제도 종류와 같은 라벨 박스인데 면이 정반대다(목록 카드와 같은 규칙). */
 .post-cover-topic {
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -.2px;
@@ -170,7 +170,10 @@ img { max-width: 100%; height: auto; }
   /* 면 없이 테두리만 — 목록 카드(.res-cover-topic)와 같은 규칙이다. */
   color: #151B23; background: rgba(255, 255, 255, .72);
   border: 1px solid #151B23;
-  padding: calc(0.8cqw - 1px) calc(2.1cqw - 1px); border-radius: 6px;
+  /* 안여백 · 둥글기는 헤더 버튼의 비율이다 — 목록 카드(res-card.css)와 같은 값이고
+     까닭도 그쪽 주석에 적어 두었다. */
+  --lb-r: .3857em;
+  padding: calc(0.5em - 1px) calc(1.357em - 1px); border-radius: var(--lb-r);
 }
 /* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
@@ -196,13 +199,14 @@ img { max-width: 100%; height: auto; }
 .post-cover-kind {
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -0.2px;
   align-self: flex-start; white-space: nowrap;
-  padding: 0.8cqw 2.1cqw; border-radius: 6px;
+  --lb-r: .3857em;
+  padding: calc(0.5em - 1px) calc(1.357em - 1px); border-radius: var(--lb-r);
   /* 면은 목록 카드와 같은 규칙이다 — 종류는 늘 먹색 면에 흰 글자다.
      반투명 유리는 뒤의 표지가 비쳐 글자와 섞였다. */
   /* 투명 테두리 1px — 옆의 주제와 높이를 맞춘다(목록 카드와 같다). */
   color: #fff; background: #151B23;
   border: 1px solid transparent;
-  padding: calc(0.8cqw - 1px) calc(2.1cqw - 1px);
+  padding: calc(0.5em - 1px) calc(1.357em - 1px);
 }
 /* 표지 오른쪽 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 자리다. */
 .post-cover-mark {
