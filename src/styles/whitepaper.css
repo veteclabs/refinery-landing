@@ -144,7 +144,10 @@
   .wp-body { position: relative; }
   .wp-toc-col {
     display: block; position: absolute; top: 0; bottom: 0;
-    left: calc(75% + 57px); width: min(200px, calc(25% - 57px));
+    /* 폭 200 -> 260px. 긴 항목(「데이터에 의미를 부여하는 온톨로지」)이 두 줄로
+       감겨 번호 없는 목록이 읽기 어려웠다. 남는 자리(25% - 57px = 1600px 칸에서
+       343px)를 넘지 않으므로 본문에 닿지 않는다. */
+    left: calc(75% + 57px); width: min(260px, calc(25% - 57px));
   }
   .wp-toc-inner { position: sticky; top: 110px; }
 }
@@ -195,14 +198,28 @@
 
 /* 목차 항목 — 블로그 글(.post-toc)과 같은 모양이다. 왼쪽에 옅은 세로선을 긋고
    지금 읽는 절만 그 선을 진하게 덮는다(전에는 선 없이 짧은 막대만 그렸다). */
-.wp-toc ol { margin: 0; padding-left: 0; list-style: none; border-left: 1px solid var(--border); }
-.wp-toc li + li { margin-top: 4px; }
+/* 목록 모양은 운영(refinery.kr/whitepapers/*)의 목차와 같은 값이다.
+   ⚠️ 세로 줄(rail)을 긋지 않는다. 전에는 ol 에 1px 짜리 줄을 통으로 긋고 활성
+      항목만 2px 테두리로 덮었는데, 운영 쪽은 줄 없이 활성 항목 자리에만 2px
+      막대(a::before)가 선다 — 읽는 자리가 더 또렷하다.
+   ⚠️ 집어 드는 색은 먹색이 아니라 브랜드색(#76A6D7)이다. hover · 활성 둘 다.
+   글자 13 -> 14.5px · 색 #7E8A98 -> #494F57, 안여백 4/12 -> 7/14px,
+   항목 사이는 margin 이 아니라 grid gap 2px 다. */
+.wp-toc { border: none; margin: 0; padding: 0; }
+.wp-toc ol { display: grid; gap: 2px; margin: 0; padding-left: 0; list-style: none; }
+.wp-toc li { font-size: 14.5px; line-height: 1.5; }
 .wp-toc a {
-  display: block; margin-left: -1px; padding: 4px 0 4px 12px; border-left: 2px solid transparent;
-  font-size: 13px; line-height: 1.5; color: var(--text-muted); word-break: keep-all; transition: color .15s;
+  display: block; position: relative; padding: 7px 0 7px 14px;
+  color: #494F57; word-break: keep-all; text-decoration: none; transition: color .15s;
 }
-.wp-toc a:hover { color: var(--text); }
-.wp-toc a.is-active { color: var(--text); font-weight: 600; border-left-color: var(--text); }
+.wp-toc a::before {
+  content: ''; position: absolute; left: 0; top: 50%; translate: 0 -50%;
+  width: 2px; height: 16px; border-radius: 1px; background: transparent;
+  transition: background-color .15s;
+}
+.wp-toc a:hover { color: #76A6D7; }
+.wp-toc a.is-active { color: #76A6D7; font-weight: 600; }
+.wp-toc a.is-active::before { background: #76A6D7; }
 
 /* 절 머리 — 솔루션 페이지의 섹션 머리(.ind-head)와 같은 꼴이다.
    번호 배지(.ind-sec-label) 위, 제목(.ind-head h2) 아래.
