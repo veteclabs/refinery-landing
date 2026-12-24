@@ -19,7 +19,12 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
+  /* -webkit-font-smoothing 은 지정하지 않는다(=auto).
+     antialiased 를 걸면 macOS 에서 같은 굵기도 눈에 띄게 얇아진다. 이 쪽만
+     걸려 있어, 함께 쓰는 헤더의 「데모 신청하기」 버튼이 목록(/blog)에서
+     보던 것보다 흐리게 그려졌다 — 흰 글자가 브랜드색 면 위에 있어 가장 크게
+     드러났다. 랜딩(global.css) · 산업 페이지(industry.css)와 같게 auto 로 둔다.
+     ⚠️ legal.css 에도 같은 선언이 남아 있다(약관 · 개인정보 · 쿠키 세 쪽). */
 }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; height: auto; }
