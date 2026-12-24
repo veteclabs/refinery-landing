@@ -201,8 +201,12 @@
      얹힌다(한 번 그렇게 나왔다). 글 끝을 구분선 바로 앞(41cqw)에 둔다 —
      63 -> 59cqw. 161px 칸에서 글 칸이 48 -> 54px 로 넓어진다. */
   .blog-list .res-thumb:has(.res-cover-graphic) .res-cover { padding-right: 59cqw; }
-  .blog-list .res-cover-line { font-size: max(11px, 5.568cqw); }
-  .blog-list .res-thumb:has(.res-cover-graphic) .res-cover-line { font-size: max(9px, 3.6cqw); }
+  /* 바닥값을 비율값에 바짝 붙인다 — 390px 화면에서 격자 카드의 표지가 161px
+     이라, 제목의 비율값은 5.568% x 161 = 8.96px 이다. 바닥 11px 은 그보다 커서
+     표지 안 글이 5.57 -> 6.83cqw 로 오히려 굵어 보였다. 9px 이면 거의 비율
+     그대로다(8.96 -> 9px). 자료 표지도 같은 식이다(3.6% x 161 = 5.8px). */
+  .blog-list .res-cover-line { font-size: max(9px, 5.568cqw); }
+  .blog-list .res-thumb:has(.res-cover-graphic) .res-cover-line { font-size: max(6px, 3.6cqw); }
   /* 라벨 · 하단 상자 글자도 같은 사정이다 — 2cqw / 2.3cqw 인데 바닥이 9px 이라
      161px 칸(비율값 3.2px · 3.7px)에서 글자만 안 줄고 라벨이 표지의 1/3 을
      차지했다. 바닥을 7px 로 낮춘다. 안여백 · 둥글기는 em 이라 글자를 따라온다.
@@ -215,11 +219,30 @@
      ⚠️ 여기까지가 읽을 수 있는 한계다. 2cqw 를 그대로 쓰면 3.2px 이 되어
         글자가 뭉개진다 — 비율을 끝까지 따라가지 못하는 것은 받아들인 값이다.
         390px 에서 라벨 줄은 표지 폭의 30% 안팎이 된다. */
-  .blog-list .res-cover-kind {
-    font-size: max(5px, 2cqw);
+  /* ⚠️ 주제(.res-cover-topic)도 함께 집는다. 종류만 적어 두어 주제는 바탕값의
+     바닥(9px)에 걸려 있었다 — 161px 표지에서 2.00 -> 5.59cqw 로 비율이 거의
+     세 배였다. 2cqw x 161 = 3.2px 이라 바닥 5px 도 아직 비율보다 크지만,
+     그 아래로는 글자가 뭉개진다. */
+  .blog-list .res-cover-kind,
+  /* ⚠️ 주제는 선택자를 바탕값(res-card.css 의 .res-thumb:has(.thumb-icon)
+     .res-cover-topic — 클래스 넷 몫)보다 길게 적어야 한다. 짧게 쓰면 밀려서
+     바닥 9px 이 그대로 남는다(실제로 그랬다). */
+  .blog-list .res-thumb:has(.thumb-icon) .res-cover-topic {
+    /* 바닥값 없이 비율만 쓴다 — 넓은 화면과 같은 2.00cqw 다(161px 표지에서
+       3.2px). max(5px, …) 로 두면 바닥이 걸려 3.11cqw 가 됐다.
+       ⚠️ 작다. 3.2px 은 읽는 글자가 아니라 표지 그림의 일부로 보는 크기다 —
+          비율을 지키라는 쪽을 골라 바닥을 걷었다. 안여백 · 둥글기는 em 이라
+          글자를 따라 함께 줄어든다. */
+    font-size: 2cqw;
     padding: calc(0.5em - 1px) calc(0.7em - 1px);
   }
-  .blog-list .res-foot-topic { font-size: max(5px, 2.3cqw); }
+  /* 자료 표지 하단 주제도 같은 식이다 — 바닥 없이 비율만. */
+  .blog-list .res-foot-topic { font-size: 2.3cqw; }
+  /* 카드 아래 글 사이도 좁힌다. 표지 → 대제목 28 -> 14px · 소제목 → 날짜
+     22 -> 12px. 둘 다 고정값이라 161px 짜리 카드에서는 표지 폭의 17 · 14% 를
+     먹어, 넓은 화면(6 · 5%)보다 세 배 가까이 벌어져 보였다. */
+  .blog-list .res-thumb { margin-bottom: 14px; }
+  .blog-list .bi-cat .blog-meta { margin-top: 12px; }
 }
 /* 대제목 아래 가로 구분선 — 히어로와 대표 카드를 가른다.
    ⚠️ 선은 섹션(.ind-hero)에도 h1 에도 걸지 않고 히어로 칸(.ind-container)의
