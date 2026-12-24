@@ -185,16 +185,20 @@
   /* 양옆 안여백은 0 이다 — 면이 없어진 뒤로는 30px 이 「카드 안쪽」이 아니라
      그냥 들여쓰기로 보여, 요약만 본문보다 안으로 들어가 있었다.
      가운뎃점이 본문 목록(.wp-md li::before)과 같은 왼쪽 끝에 선다.
-     위아래는 그대로 둔다 — 앞뒤 글과의 숨이다. */
-  padding: 22px 0 20px; margin: 0;
+     ⚠️ 위 안여백 22px 도 걷었다. 그것까지 더해지면 표지 아래 구분선에서 첫
+        항목까지가 78px 이 되어, 기준으로 삼은 부제 → 표지 간격(56px)보다
+        벌어졌다. 이제 선 → 요약이 56px 이다(좁은 면 40px).
+        아래 20px 은 그대로 둔다 — 다음 절 머리와의 숨이다. */
+  padding: 0 0 20px; margin: 0;
 }
 /* 글자값은 /why-refinery 흐름 카드(.wr-story li)와 같게 맞춘다 —
    15px / 행간 1.7 / #7E8A98, 점 3px 하늘색, 점과 글 사이 8px(15px 본문에서
    띄어쓰기 두 칸). 굵게 표시한 부분(<strong>)은 그대로 둔다. */
 .wp-article .wp-summary li {
-  /* 줄 간격만 흐름 카드(1.7)보다 넓은 2다 — 네 항목이 gap 없이 붙어 있어
-     여기서는 더 벌려야 한 덩어리로 뭉치지 않는다. */
-  font-size: 15px; line-height: 2; color: #7e8a98;
+  /* 줄 간격 2 -> 1.7. 사용자 문서 사이트(/docs/*)의 본문 목록과 같은 값이다.
+     전에는 항목 사이를 띄우지 않고(gap 0) 줄 간격만 벌려 한 덩어리로
+     뭉치는 걸 막았는데, 이제 아래 ul 의 gap 7px 이 그 일을 한다. */
+  font-size: 15px; line-height: 1.7; color: #7e8a98;
   /* 점 → 글 사이는 문서 사이트와 같은 14px 이다(전 12px). */
   padding-left: 14px;
 }
@@ -229,8 +233,9 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* 항목 사이도 흐름 카드와 같게 — 거기는 gap 없이 행간(1.7)만으로 벌린다. */
-.wp-article .wp-summary ul { gap: 0; }
+/* 항목 사이 7px — 사용자 문서 사이트(/docs/*)가 목록 항목을 띄우는 값과 같다
+   (그쪽은 li + li 의 margin-top 7px). 점 · 글자값에 이어 간격까지 한 벌이다. */
+.wp-article .wp-summary ul { gap: 7px; }
 
 /* 목록의 뼈대(표식 끄기·간격)만 남긴다. 면·글자값은 위 .wp-article 규칙이 정한다. */
 .wp-summary ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
@@ -286,12 +291,10 @@
      ⚠️ industry.css 의 바탕값(.ind-head h2, 38px)이 아니라 솔루션 페이지가
         덮어쓰는 쪽을 본다 — 화면에 보이는 건 45px 이다.
      ⚠️ 자간은 em 이 아니라 px 다. 저쪽이 px 로 박아 두었으므로 같이 간다. */
-  /* 45 -> 36px. 45px 은 쪽 대제목(.wp-title 54px)과 거의 맞먹어, 절이 열릴
-     때마다 제목이 한 번 더 서는 것처럼 보였다. 이제 54 - 36 - 18(h3) 로
-     세 단이 또렷하게 내려간다.
-     ⚠️ clamp 의 가운뎃값도 함께 내린다(4vw -> 3.2vw) — 그대로 두면 1125px
-        부터 윗값에 닿아, 그 아래 폭에서는 전혀 줄지 않은 것처럼 보인다. */
-  font-size: clamp(26px, 3.2vw, 36px); font-weight: 600;
+  /* 맺음 CTA 의 문구(.wp-cta h2)와 같은 식이다 — 세 값이 모두 같아야 어느
+     폭에서나 같은 크기로 선다. 45 -> 36 -> 40px 으로 온 자리다.
+     ⚠️ 바꿀 때는 .wp-cta h2 와 함께 본다. 하나만 고치면 두 제목이 어긋난다. */
+  font-size: clamp(26px, 3.6vw, 40px); font-weight: 600;
   letter-spacing: -0.8px; line-height: 1.3; color: var(--text);
 }
 /* 번호 배지 — .ind-sec-label 과 같은 값이다.
@@ -299,10 +302,12 @@
    선은 브랜드색 45% — 꽉 찬 선을 쓰면 글자보다 테가 먼저 보인다. */
 .wp-md h2::before {
   content: counter(wp-sec, decimal-leading-zero);
-  /* 18 -> 15px. 안여백도 같은 비율로 줄인다(7/18 · 16/18 -> 6 · 13) —
-     글자만 줄이면 배지가 혼자 헐렁해진다. */
-  display: inline-block; padding: 6px 13px;
-  font-size: 15px; font-weight: 400; letter-spacing: .08em; line-height: 1;
+  /* 제목을 따라 15 -> 16px(제목의 0.40 배 — 45/18 일 때와 같은 비율이다).
+     ⚠️ 안여백은 px 가 아니라 em 이다. 글자를 올리고 내릴 때마다 상자를 다시
+        계산하지 않아도 비율이 따라온다 — 16px 에서 6.4 · 13.9px 이고,
+        18px 이던 시절의 7 · 16px 과 같은 모양이다. */
+  display: inline-block; padding: 0.4em 0.87em;
+  font-size: 16px; font-weight: 400; letter-spacing: .08em; line-height: 1;
   color: #3F76AE;
   border: 1px solid rgba(118, 166, 215, 0.45); border-radius: 6px;
 }
@@ -404,8 +409,9 @@
   /* ⚠️ 여기 있던 .wp-summary 의 좌우 안여백 20px 을 걷었다. 요약이 면을 깔던
      시절의 「카드 안쪽」인데, 면을 없앤 뒤로는 요약만 본문보다 20px 들어가
      보였다(좁은 면에서 요약 44px · 본문 24px). 넓은 화면은 이미 0 이다. */
-  /* 절 제목은 clamp 의 아래끝(26px)에서 멈춘다. 이 폭에서는 한 단 더 줄인다. */
-  .wp-md h2 { font-size: 22px; }
+  /* ⚠️ 여기 있던 절 제목 한 단 더 줄임(22px)도 걷었다. 절 제목은 어느
+     폭에서나 맺음 CTA 의 문구와 같은 크기여야 한다 — 이 폭에서는 둘 다
+     clamp 의 아래끝 26px 이다. */
   /* ⚠️ 번호 배지의 한 단 줄임(15px)도 걷었다 — 바탕값이 18 -> 15px 으로
      내려오면서 같은 값이 되어, 양옆 안여백만 1px 어긋나 있었다. */
 }
