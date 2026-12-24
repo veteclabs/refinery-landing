@@ -10,9 +10,9 @@ topic: "AI Agent"
 sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper sets out an AI agent that reasons over an ontology and shows its evidence."
 coverTitle: "AI that helps you decide,<br>with the evidence shown"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
-coverGraphicCy: 0.6
-coverGraphicW: 62.8
-coverGraphicX: 29.7
+coverGraphicCy: 0.546
+coverGraphicW: 74.1
+coverGraphicX: 17.8
 hero: "art"
 coverColor: "#EFF2F5"
 lang: "en"

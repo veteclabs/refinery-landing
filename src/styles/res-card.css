@@ -184,12 +184,14 @@
           제 여백을 쥐고 있어, 상자를 안여백에 맞추면 그림이 그만큼 안쪽으로 들어간다.
           그래서 그 몫을 뺀 값이다 — 5.104 - 28x(2/90) · 6.497 - 28x(7/90).
        ⚠️ 폭(28cqw)을 바꾸면 이 두 값도 같은 식으로 다시 구해야 한다. */
-    right: 4.482cqw; bottom: 4.319cqw; z-index: 2;
-    /* 23.24cqw 에서 키웠다(격자 카드 483px 에서 112 -> 135px). 자리 표시(점선
-       네모)를 그대로 받은 값이라 그림이 들어오니 작았다.
-       ⚠️ 34cqw(164px)까지 올렸다가 되돌렸다 — 표지 가운데를 그림이 차지해
-          대제목보다 먼저 읽혔다. 라벨 줄에 닿지는 않는다. */
-    width: 28cqw; height: auto; object-fit: contain;
+    right: 4.415cqw; bottom: 4.086cqw; z-index: 2;
+    /* 23.24 -> 28 -> 31cqw 로 온 값이다(격자 카드 470px 에서 112 -> 132 -> 146px).
+       ⚠️ 34cqw(164px)까지 올렸다가 되돌린 적이 있다 — 표지 가운데를 그림이
+          차지해 대제목보다 먼저 읽혔다. 31cqw 는 그 앞에서 멈춘 값이다.
+       ⚠️ 폭을 바꾸면 위의 right · bottom 도 같은 식으로 다시 구해야 한다 —
+          그림의 제 여백(viewBox 90 안 오른쪽 2 · 아래 7)이 폭에 비례해 커진다.
+          5.104 - 31x(2/90) = 4.415 · 6.497 - 31x(7/90) = 4.086. */
+    width: 31cqw; height: auto; object-fit: contain;
   }
   /* 가운데 놓는 자리(글 머리 표지와 같은 값). */
   /* 전면 — 칸을 통째로 채우는 표지 그래픽(모서리 아이콘 · 가운데 그림과 다른 쓰임이다).
@@ -457,14 +459,17 @@
      ⚠️ 그래픽보다 뒤에 서야 한다. 둘 다 z-index: 1 이고 ::before 가 DOM 에서
         앞서므로 먼저 그려진다 — 그래픽에 z-index 를 더 올리면 이 순서가 깨진다.
      ⚠️ 칸 폭이 아니라 표지 폭을 세는 cqw 다. 간격 · 점 크기가 표지와 함께 커진다.
-        격자 3.1cqw(738px 표지에서 23px) · 점 지름 0.28cqw(2px)다.
+        격자 2.1cqw(738px 표지에서 15px) · 점 지름 0.28cqw(2px)다 — 3.1cqw 에서
+        촘촘하게 했다.
+     ⚠️ 점 색은 브랜드색이 아니라 회색이다(잉크 14%). 브랜드색 55% 로 두었더니
+        그래픽 속 하늘색 연결선과 같은 색이라 배경과 그림이 섞여 보였다.
      ⚠️ background-position 을 0 0 으로 두면 격자가 칸 왼쪽 위에서 시작해, 칸을
         줄이거나 늘릴 때 점이 테두리에 걸쳐 잘린다. 반 칸(1.55cqw)을 밀어 띄운다. */
   .res-thumb:has(.res-cover-graphic)::before {
     content: ''; position: absolute; z-index: 1; inset: 4.2cqw 4.2cqw 13.2cqw 42cqw; pointer-events: none;
-    background-image: radial-gradient(circle, rgba(118, 166, 215, .55) 0 .14cqw, transparent .14cqw);
-    background-size: 3.1cqw 3.1cqw;
-    background-position: 1.55cqw 1.55cqw;
+    background-image: radial-gradient(circle, rgba(22, 32, 44, .14) 0 .14cqw, transparent .14cqw);
+    background-size: 2.1cqw 2.1cqw;
+    background-position: 1.05cqw 1.05cqw;
   }
 
   /* 글과 그래픽 사이 세로 구분선. 인사이트 표지의 브랜드색 면이 끝나는 자리(46cqw)와

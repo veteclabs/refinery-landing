@@ -10,9 +10,9 @@ topic: "AI Agent"
 sub: "대시보드의 숫자는 판단을 대신하지 못합니다.<br>온톨로지 위에서 추론하고 근거를 함께 제시하는 AI 에이전트를 정리합니다."
 coverTitle: "근거를 들어 판단을<br>돕는 산업 AI"
 coverGraphic: "/img_cover-wp-ai-agent.svg"
-coverGraphicCy: 0.6
-coverGraphicW: 62.8
-coverGraphicX: 29.7
+coverGraphicCy: 0.546
+coverGraphicW: 74.1
+coverGraphicX: 17.8
 hero: "art"
 coverColor: "#EFF2F5"
 lang: "ko"
