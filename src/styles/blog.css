@@ -204,8 +204,8 @@ img { max-width: 100%; height: auto; }
   position: absolute; top: 6.497cqw; right: 6.497cqw;
   width: max(14px, 3.944cqw); height: auto; color: #fff;
 }
-/* 행간은 목록 카드(.res-cover-line)와 같은 1.55 다. */
-.post-cover-line { font-size: max(19px, 5.568cqw); font-weight: 700; line-height: 1.55; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
+/* 행간은 목록 카드(.res-cover-line)와 같은 1.7 이다. */
+.post-cover-line { font-size: max(19px, 5.568cqw); font-weight: 700; line-height: 1.7; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
 /* 카드와 같이 아래로 밀어 붙인다. */
 .post-cover-foot { margin-top: auto; font-size: max(11px, 3.016cqw); font-weight: 400; letter-spacing: -0.2px; color: #16202C; }
 /* ⚠️ :has(img)만으로는 안 된다 — 표지 오른쪽 아래 아이콘(.thumb-icon)도 img라
