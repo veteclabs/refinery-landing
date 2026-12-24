@@ -168,7 +168,7 @@ img { max-width: 100%; height: auto; }
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -.2px;
   white-space: nowrap; align-self: flex-start;
   /* 면 없이 테두리만 — 목록 카드(.res-cover-topic)와 같은 규칙이다. */
-  color: #151B23; background: transparent;
+  color: #151B23; background: rgba(255, 255, 255, .72);
   border: 1px solid #151B23;
   padding: calc(0.8cqw - 1px) calc(2.1cqw - 1px); border-radius: 6px;
 }

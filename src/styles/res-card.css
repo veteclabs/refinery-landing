@@ -432,7 +432,9 @@
        것으로 읽힌다.
        ⚠️ 테두리 1px 만큼 상자가 커지므로 안여백에서 그만큼 뺀다 — 종류 쪽은
           투명 테두리로 같은 높이를 맞춘다(아래). */
-    color: #151B23; background: transparent;
+    /* 면은 비우지 않고 흰색을 반투명으로 깐다 — 뒤의 표지가 비쳐 라벨이 면에
+       박히지 않으면서, 먹색 글자가 읽힐 만큼 바탕이 밝아진다. */
+    color: #151B23; background: rgba(255, 255, 255, .72);
     border: 1px solid #151B23;
     padding: calc(0.8cqw - 1px) calc(2.1cqw - 1px); border-radius: 6px;
   }
