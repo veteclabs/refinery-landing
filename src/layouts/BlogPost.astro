@@ -232,16 +232,40 @@ const jsonLd = {
 </BaseLayout>
 
 <script>
-  // 링크 복사. 클립보드를 쓸 수 없는 환경(권한 거부 · http)에서는 조용히 넘어간다.
+  // 링크 복사.
+  // ⚠️ navigator.clipboard 는 보안 컨텍스트(https · localhost)에만 있다. 폰에서
+  //    랜 주소(http://192.168.x.x:4330)로 열면 undefined 라 아무 일도 안 일어났다.
+  //    숨긴 textarea + execCommand('copy') 로 받아 낸다 — 오래된 길이지만 http
+  //    에서도 먹고, 모든 모바일 브라우저가 쥐고 있다.
+  const copyText = async (text: string) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch { /* 아래 대체 경로로 */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      // 화면 밖으로 보내되 포커스는 받을 수 있게 둔다 — display: none 이면 선택이 안 된다.
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);   // iOS 는 select() 만으로는 안 잡힌다
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch { return false; }
+  };
   document.querySelectorAll<HTMLButtonElement>('.post-copy').forEach((btn) => {
     const label = btn.querySelector('span')!;
     btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(location.origin + location.pathname);
-        label.textContent = btn.dataset.copied || '';
-        btn.classList.add('is-done');
-        setTimeout(() => { label.textContent = btn.dataset.label || ''; btn.classList.remove('is-done'); }, 1800);
-      } catch { /* 복사 실패 — 주소창에서 직접 복사하면 된다 */ }
+      const ok = await copyText(location.origin + location.pathname);
+      if (!ok) return;   // 끝내 못 복사하면 주소창에서 직접 복사하면 된다
+      label.textContent = btn.dataset.copied || '';
+      btn.classList.add('is-done');
+      setTimeout(() => { label.textContent = btn.dataset.label || ''; btn.classList.remove('is-done'); }, 1800);
     });
   });
 
