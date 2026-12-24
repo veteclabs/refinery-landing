@@ -588,28 +588,25 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 }
 /* 알약 사이 6 -> 10px. 양옆 안여백을 16px 로 넓힌 뒤로는 6px 이 좁아, 알약
    둘이 한 덩이로 붙어 보였다. */
-.post-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; list-style: none; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; list-style: none; }
 /* 알약 크기는 링크 복사 버튼과 같다 — 글자 13px · 안여백 4/10px · 둥글기 999px.
    ⚠️ 버튼에는 테두리가 1px 있어 상자가 2px 높다. 태그에도 같은 두께의 투명
       테두리를 둘러 두 알약의 높이를 맞춘다(면 색은 그대로 회색).
    ⚠️ 행간도 버튼과 같은 1.65 다. 1.4 로 두면 글자가 같아도 상자가 3px 낮다. */
 .post-tags li {
-  /* 양옆 10 -> 16 -> 13px. 10px 은 알약이 글자에 끼어 보였고 16px 은 반대로
-     헐거웠다. 위아래 4px 은 그대로다 — 높이는 링크 복사 버튼과 같은 31px 이다.
-     ⚠️ 가로만 버튼(10px)과 달라진다. 높이를 맞춘 것이지 상자를 맞춘 것이 아니다. */
-  display: inline-block; padding: 4px 13px; border: 1px solid transparent;
-  /* 면 · 올렸을 때 면은 디자인 시스템 토큰이다 — 전에는 #F1F4F7 · #E6EBF0 으로
-     토큰과 한두 단계 어긋난 값을 직접 적고 있었다(--bg-card #EFF2F5 ·
-     --bg-card2 #E3E7EC).
-     글자색도 토큰이다 — var(--text-muted) #7E8A98. 태그는 글이 아니라 딸린
-     이름표라 본문(--text)보다 한 단 뒤로 물러난다.
-     ⚠️ 이 면 위에서 3.17:1 이라 13px 글자 기준(4.5:1)에 못 미친다. 태그가
-        글을 읽는 데 필요한 정보가 아니고(같은 말이 본문 · 날짜 줄에 있다)
-        링크도 아니라 받아들인 값이다 — 토큰 중 --text 와 --text-muted 사이가
-        없어서, 더 진하게 가려면 토큰 밖 색을 새로 적어야 한다.
-        한때 #4A5868(6.29:1) · var(--text)(15:1)를 거쳤다. */
-  border-radius: 999px; background: var(--bg-card); color: var(--text-muted);
-  font-size: 13px; line-height: 1.65;
+  /* 제품 소개(/why-refinery)의 기능 라벨(.ind-flow-detail li)과 같은 한 벌이다 —
+     면 #F6F8FA · 테두리 없음 · 둥글기 8px · 안여백 6/10px · 글자 15px / 400 /
+     행간 1.5 / #7E8A98. 사이도 그쪽과 같은 8px 다(아래 .post-tags 의 gap).
+     ⚠️ 알약(999px)에 13px 글자, 면 --bg-card, 글자 --text-muted 로 링크 복사
+        버튼과 높이를 맞추던 값에서 옮겨 왔다. 이제 버튼과 높이가 다르다
+        (라벨 35px · 버튼 31px) — 둘을 맞추던 규칙이 아니라 제품 소개 쪽과
+        같은 한 벌이라는 규칙을 따른다.
+     ⚠️ 면 위 대비 3.30:1 로 15px 기준(4.5:1)에 미달이다. 읽는 글이 아니라
+        스캔하는 라벨이라는 전제로 제품 소개에서 고른 값을 그대로 쓴다. */
+  display: inline-block;
+  background: #F6F8FA; border: 0; border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 15px; font-weight: 400; line-height: 1.5; color: #7E8A98;
 }
 /* ⚠️ 올렸을 때 면은 두지 않는다 — 링크가 아니라 라벨이라 누를 것이 없다.
    (var(--bg-card2) 를 쓰던 규칙을 걷었다.) */
