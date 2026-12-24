@@ -39,7 +39,7 @@
   color: var(--text-muted);
 }
 /* 글은 격자 카드보다 한 단 크다 — 칸이 738px 로 넓어 같은 크기면 작아 보인다. */
-.blog-list .bi-feature-grid .res-card h3 { font-size: clamp(19px, 1.9vw, 24px); font-weight: 600; }
+.blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 2vw, 25px); font-weight: 600; }
 .blog-list .bi-feature-grid .res-card > p { font-size: 16px; max-width: 85%; }
 .blog-list .bi-feature-grid .blog-meta { font-size: 17px; font-weight: 300; margin-top: 22px; gap: 12px; }
 .blog-list .bi-feature-grid .blog-meta-bar { height: 13px; }
@@ -84,7 +84,7 @@
    페이지에 가로 스크롤이 생겼다. 항목에 min-width: 0 을 주면 auto 가 0 이 된다.
    ⚠️ 공통 .ind-grid-3(산업 페이지도 쓴다)을 건드리지 않고 여기서만 막는다. */
 .blog-list .bi-cat .res-card { min-width: 0; }
-.blog-list .bi-cat .res-card h3 { font-size: clamp(17px, 1.72vw, 21px); font-weight: 600; }
+.blog-list .bi-cat .res-card h3 { font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; }
 /* 소제목은 칸 끝까지 가지 않는다 — 85% 에서 감긴다(483px 칸에서 410px).
    ⚠️ px 이 아니라 % 다. 칸이 좁아질 때 같은 비율로 함께 좁아져야,
       어느 폭에서나 오른쪽에 같은 만큼의 숨이 남는다.
