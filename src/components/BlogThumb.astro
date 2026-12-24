@@ -67,8 +67,6 @@ const d = post.data;
           사진 표지에는 이미 가운데 심볼(.thumb-mark)이 있고, 자료 표지는 제품 캡처라
           심볼이 겹칠 자리가 없다. */}
       {d.coverIcon && d.coverIconAt === 'full' && <BrandMark class="res-cover-mark" />}
-      {/* 아이콘이 아직 없는 표지 — 들어갈 자리만 점선으로 띄운다(임시). */}
-      {d.coverIconSlot && <span class="res-cover-slot" aria-hidden="true">아이콘</span>}
       {/* 표지 안 대제목 — 자료 카드(ResourceCard의 cover)와 같은 자리다. 늘 나온다.
           titleBreakAfter는 '낼지 말지'가 아니라 '어디서 끊을지'만 정한다. 지점 수 + 1 줄이
           된다(두 지점 → 세 줄). 적지 않으면

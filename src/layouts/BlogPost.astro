@@ -50,7 +50,7 @@ export interface Props {
 }
 
 const {
-  title, description, pubDate, updatedDate, author = 'Refinery', category, ogImage, image, coverIcon, coverTexture, coverIconAt = 'corner', coverIconSlot = false, coverColor, coverTextColor, coverFoot,
+  title, description, pubDate, updatedDate, author = 'Refinery', category, ogImage, image, coverIcon, coverTexture, coverIconAt = 'corner', coverColor, coverTextColor, coverFoot,
   hideCoverKind = false, tags = [], titleBreakAfter, slug,
   lang = 'ko', headings = [], related = [], minutes,
 } = Astro.props;
@@ -156,7 +156,6 @@ const jsonLd = {
               {/* 대제목 위 리파이너리 심볼 — 목록 카드와 같은 규칙이다. */}
               {coverIcon && coverIconAt === 'full' && <BrandMark class="post-cover-mark" />}
               {/* 아이콘이 아직 없는 표지 — 들어갈 자리만 점선으로 띄운다(임시). */}
-              {coverIconSlot && <span class="res-cover-slot" aria-hidden="true">아이콘</span>}
               {coverTitle && (
                 <strong class="post-cover-line">
                   {coverTitle.map((l, i) => <>{i > 0 && <br />}{l}</>)}

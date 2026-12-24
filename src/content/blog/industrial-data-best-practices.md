@@ -6,12 +6,9 @@ pubDate: 2026-07-29
 updatedDate: 2026-07-31
 author: "Refinery팀"
 tags: ["모범사례", "데이터", "온톨로지"]
-hideCoverMeta: true
 category: "가이드"
 coverColor: "#DCE8F5"
-coverFoot: "가이드"
-# 표지 아이콘은 비워 둔다 — 자리 표시만 뜬다(.res-cover-slot).
-coverIconSlot: true
+coverIcon: "/img_cover-guide-principles.svg"
 titleBreakAfter: "자산으로"
 ---
 
