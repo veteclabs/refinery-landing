@@ -159,7 +159,10 @@ img { max-width: 100%; height: auto; }
 /* 라벨은 표지 맨 아래로 — 목록 카드와 같은 규칙이다. */
 /* 라벨 줄은 표지 맨 아래로. ⚠️ 라벨이 아니라 감싼 줄에 건다 — res-card.css 와 같다. */
 .post-thumb:has(.thumb-icon) .post-cover-meta { order: 1; margin-top: auto; }
-.post-cover-meta { display: flex; align-items: center; gap: 2.32cqw; align-self: flex-start; flex: none; }
+.post-cover-meta { display: flex; align-items: center; gap: 0; align-self: flex-start; flex: none; }
+/* 두 라벨을 붙여 한 덩이로 — 목록 카드(res-card.css)와 같은 규칙이다. */
+.post-cover-meta:has(.post-cover-topic) .post-cover-kind { border-radius: 6px 0 0 6px; }
+.post-cover-meta:has(.post-cover-topic) .post-cover-topic { border-radius: 0 6px 6px 0; }
 /* 주제도 종류와 같은 라벨 박스인데 면이 정반대다(목록 카드와 같은 규칙). */
 .post-cover-topic {
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -.2px;

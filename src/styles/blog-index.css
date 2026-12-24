@@ -78,11 +78,25 @@
    대제목은 24 -> 21px 으로 내리고, 소제목 · 날짜는 15 -> 14 에서 15px 으로
    되올렸다. 글이 세 줄이 되어 대제목은 덜 무거워야 했지만, 아래 두 줄까지
    같이 줄이니 읽히지 않았다. 굵기 600 은 그대로다. */
+/* ⚠️ 격자 칸이 글에 밀리지 않게 한다. 1fr 은 minmax(auto, 1fr) 이고 auto 는
+   항목의 min-content 라, 아래 소제목에 white-space: nowrap 을 걸면 「안 감기는
+   한 줄」의 전체 너비가 칸의 최소폭이 된다 — 세 칸이 541/521/661 로 갈라지고
+   페이지에 가로 스크롤이 생겼다. 항목에 min-width: 0 을 주면 auto 가 0 이 된다.
+   ⚠️ 공통 .ind-grid-3(산업 페이지도 쓴다)을 건드리지 않고 여기서만 막는다. */
+.blog-list .bi-cat .res-card { min-width: 0; }
 .blog-list .bi-cat .res-card h3 { font-size: clamp(17px, 1.72vw, 21px); font-weight: 600; }
 /* 소제목은 칸 끝까지 가지 않는다 — 85% 에서 감긴다(483px 칸에서 410px).
    ⚠️ px 이 아니라 % 다. 칸이 좁아질 때 같은 비율로 함께 좁아져야,
-      어느 폭에서나 오른쪽에 같은 만큼의 숨이 남는다. */
-.blog-list .bi-cat .res-card > p { font-size: 15px; max-width: 85%; }
+      어느 폭에서나 오른쪽에 같은 만큼의 숨이 남는다.
+   한 줄로 끊고 넘치면 ... 을 붙인다. 다섯 중 넷이 두 줄이었는데, 줄을 먹던
+   것은 내용이 아니라 「…정리했습니다」 같은 꼬리였다. 카드 높이도 그만큼
+   낮아진다.
+   ⚠️ 세 속성이 한 벌이다 — nowrap 이 없으면 감겨서 ... 이 안 붙고,
+      overflow: hidden 이 없으면 넘친 글이 그대로 삐져나온다. */
+.blog-list .bi-cat .res-card > p {
+  font-size: 15px; max-width: 85%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 /* 대제목 바로 아래에 붙인다 — 소제목이 없어 둘이 한 덩어리로 읽혀야 한다.
    ⚠️ h3 의 행간(1.65)이 글자 아래로 빈칸을 남기므로, 눈에 보이는 사이는
       이 값보다 넓다. 바탕값 10px 에서 4px 으로 내렸다. */

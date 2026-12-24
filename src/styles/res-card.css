@@ -409,9 +409,15 @@
 
   /* 종류 라벨과 주제를 한 줄에 둔다 — 「인사이트  에너지」. */
   .res-cover-meta {
-    display: flex; align-items: center; gap: 2.32cqw;
+    display: flex; align-items: center; gap: 0;
     align-self: flex-start; flex: none;
   }
+  /* 두 라벨을 붙여 한 덩이로 만든다 — 사이를 띄우지 않고, 맞닿는 모서리만
+     각지게 둔다. 바깥 네 귀만 6px 이라 음양으로 갈린 알약 하나로 읽힌다.
+     ⚠️ 주제가 없는 표지(자료)는 종류 하나뿐이라 네 귀가 다 둥글어야 한다 —
+        :has() 로 주제가 있을 때만 왼쪽 반쪽 모양을 준다. */
+  .res-cover-meta:has(.res-cover-topic) .res-cover-kind { border-radius: 6px 0 0 6px; }
+  .res-cover-meta:has(.res-cover-topic) .res-cover-topic { border-radius: 0 6px 6px 0; }
   /* 주제(품질 · 에너지 · 예지보전)는 옆의 종류 라벨과 같은 글자다 —
      크기 2cqw · 굵기 600 · 자간 -0.2px. 전에는 2.7cqw / 500 / 흰색 70% 라
      라벨보다 크면서 흐려, 한 줄에 선 둘이 서로 다른 글로 읽혔다.
