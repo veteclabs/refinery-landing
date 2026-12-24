@@ -33,21 +33,16 @@ const home = lang === 'en' ? '/en' : '/';
                          패널이 고르게 3등분되고, 항목은 한 줄로 아래로 내려간다. */}
                   {m.groups.map((g) => (
                     g.cards ? (
-                      /* 카드 묶음 — 이름이 면 '안' 에 든다.
-                         ⚠️ 2026-12-24 에 면 아래에 적던 것을 안으로 넣었다. 그림이
-                            아직 없어 면이 빈 상자로 떠 보였다 — 이름이 들어가면
-                            그 자체로 카드가 된다. 그림이 정해지면 이름을 그 위에
-                            얹고(겹침 대비 색만 다시 본다) 높이부터 다시 본다.
-                         ⚠️ 면에 aria-hidden 을 두지 않는다 — 이제 읽히는 글이 들었다. */
+                      /* 주제별 — 칸 하나가 통째로 카드다. 2026-12-24 에 항목마다
+                         있던 면(.mm-topic-face)을 걷고 칸에 면을 입혔다. 빈 면이
+                         여럿 떠 있는 것보다 한 장이 조용하고, 왼쪽 두 칸(글 목록)과
+                         결이 달라 '다른 축' 이라는 것이 바로 읽힌다.
+                         ⚠️ 그림이 정해지면 항목마다 다시 면을 둘지부터 다시 본다. */
                       <div class="mm-col mm-col--cards">
                         <div class="mm-col-title">{g.title}</div>
                         <div class="mm-topics">
                           {g.items.map((it) => (
-                            <a class="mm-topic" href={it.href}>
-                              <span class="mm-topic-face">
-                                <span class="mm-topic-label">{it.label}</span>
-                              </span>
-                            </a>
+                            <a class="mm-topic" href={it.href}>{it.label}</a>
                           ))}
                         </div>
                       </div>
