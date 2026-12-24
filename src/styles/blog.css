@@ -70,7 +70,14 @@ img { max-width: 100%; height: auto; }
   /* 16:10 — 목록 카드(.res-thumb)와 같은 비다. 글을 연 표지가 카드를 그대로
      키운 모습이 되도록 맞췄다(738px 기둥에서 461px, 격자 카드 483x302 의 1.528배).
      ⚠️ 사진 표지는 16:9 라 위아래가 조금 잘린다 — 카드에서 이미 그렇게 보인다. */
-  margin-top: 110px; aspect-ratio: 16 / 10;
+  /* 위 여백 110 -> 173px. 표지의 윗변을 리소스 목록(/blog)의 대제목과 같은
+     높이에 세운다 — 그쪽은 같은 자리에 눈썹 한 줄(.ind-eyebrow)을 얹고 있어
+     대제목이 63px 내려와 있다(글자 clamp(15px, 1.4vw, 20px) · 행간 1 ·
+     아래 43px). 여기는 그 한 줄이 없으므로 자리만 비운다.
+     ⚠️ 눈썹 글자가 폭을 따라 줄어드니 고정값이 아니라 같은 clamp 을 쓴다 —
+        1600px 에서 243 · 1200px 240 으로 둘이 같다. 자료 상세도 같은 식이다
+        (whitepaper.css 의 .wp-header). */
+  margin-top: calc(110px + clamp(15px, 1.4vw, 20px) + 43px); aspect-ratio: 16 / 10;
   /* 표지 안 글자를 칸 폭에 대한 비율로 잡기 위한 기준. 아래 cqw 값들이 이 칸을 센다. */
   container-type: inline-size;
   background: var(--bg-soft); border-radius: var(--radius); overflow: hidden;
@@ -165,21 +172,9 @@ img { max-width: 100%; height: auto; }
 /* 라벨 줄은 표지 맨 아래로. ⚠️ 라벨이 아니라 감싼 줄에 건다 — res-card.css 와 같다. */
 .post-thumb:has(.thumb-icon) .post-cover-meta { order: 1; margin-top: auto; }
 .post-cover-meta { display: flex; align-items: center; gap: 0; align-self: flex-start; flex: none; }
-/* 두 라벨을 붙여 한 덩이로 — 목록 카드(res-card.css)와 같은 규칙이다. */
-.post-cover-meta:has(.post-cover-topic) .post-cover-kind { border-radius: var(--lb-r) 0 0 var(--lb-r); }
-.post-cover-meta:has(.post-cover-topic) .post-cover-topic { border-radius: 0 var(--lb-r) var(--lb-r) 0; }
-/* 주제도 종류와 같은 라벨 박스인데 면이 정반대다(목록 카드와 같은 규칙). */
-.post-cover-topic {
-  font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -.2px;
-  white-space: nowrap; align-self: flex-start;
-  /* 면 없이 테두리만 — 목록 카드(.res-cover-topic)와 같은 규칙이다. */
-  color: #151B23; background: rgba(255, 255, 255, .72);
-  border: 1px solid #151B23;
-  /* 안여백 · 둥글기는 헤더 버튼의 비율이다 — 목록 카드(res-card.css)와 같은 값이고
-     까닭도 그쪽 주석에 적어 두었다. */
-  --lb-r: .4286em;
-  padding: calc(0.5em - 1px) calc(1.0em - 1px); border-radius: var(--lb-r);
-}
+/* ⚠️ 여기 있던 주제 라벨(.post-cover-topic)과 종류에 붙여 한 덩이로 만들던
+   :has() 규칙을 2026-12-24 에 걷었다 — 목록 카드와 함께 뺐다.
+   지금 .post-cover-meta 안에는 종류 하나뿐이라 네 귀가 다 둥글다. */
 /* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
   content: ''; position: absolute; z-index: -1;
@@ -251,17 +246,29 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 .post-header { padding: 40px 0 80px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
 /* 날짜 줄. 위 여백 20px은 대제목-소제목 사이와 같은 값이라 머리글이 고른
    리듬으로 쌓인다. */
-.post-meta { display: flex; gap: 8px; align-items: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+/* 날짜 줄 — 자료 상세(.wp-meta)와 같은 값이다. 14 -> 17px · 굵기 400 -> 300.
+   사이도 8 -> 12px 로 함께 넓힌다 — 글자가 커진 만큼 벌어져야 같은 줄로 읽힌다. */
+.post-meta { display: flex; gap: 12px; align-items: center; margin-top: 20px; font-size: 17px; font-weight: 300; color: var(--text-muted); }
 /* 날짜·종류·작성자 사이 구분선. 글자 '|'는 폰트에 따라 굵기와 높이가 달라져,
    글자 색으로 그린 1px 선을 쓴다. 목록 카드(.blog-meta-bar)와 같은 규격이다. */
-.post-bar { width: 1px; height: 11px; background: currentColor; opacity: .35; display: inline-block; flex: none; }
-/* 대제목·소제목은 백서 히어로(.wp-title · .wp-sub)와 같은 값이다.
-   굵기만 700이다 — 백서는 짙은 파란 면 위 흰 글자라 600으로도 또렷한데,
-   흰 바탕에 검은 글자인 여기서는 한 단계 굵어야 같은 무게로 읽힌다
-   (본문 절 제목·굵게도 같은 이유로 700이다). */
+/* 높이 11 -> 13px — 자료 상세(.wp-bar)와 같다. 글자가 14 -> 17px 로 커진 만큼
+   막대도 따라 커져야 글줄 가운데에서 같은 비율로 보인다. */
+.post-bar { width: 1px; height: 13px; background: currentColor; opacity: .35; display: inline-block; flex: none; }
+/* 대제목 — 자료 상세(.wp-title)와 같은 값이다. 45 -> 54px · 700 -> 600 ·
+   자간 -0.8px -> -0.03em.
+   ⚠️ 한때 자료 쪽이 짙은 파란 면 위 흰 글자라 여기만 한 단계 굵게 두었는데,
+      그 면은 없어진 지 오래다. 이제 둘 다 흰 바탕 검은 글자다.
+   ⚠️ 자간은 px 가 아니라 em 이다 — px 로 박으면 좁은 폭에서 글자가 작아져도
+      조임이 그대로라 과하게 붙는다. */
 .post-header h1 {
-  font-size: clamp(28px, 4vw, 45px); font-weight: 700;
-  letter-spacing: -0.8px; line-height: 1.3; margin: 0;
+  /* 54 -> 46px. 자료 상세(.wp-title)와 같은 54px 으로 올렸다가 한 단 내린
+     값이다 — 글 상세는 위에 표지가 한 장 더 있어 같은 크기면 머리말이 무거웠다.
+     ⚠️ clamp 의 가운뎃값도 같은 비율로 내린다(4.2 -> 3.6vw) — 그대로 두면
+        1286px 부터 윗값에 닿아 그 아래 폭에서는 줄지 않은 것처럼 보인다.
+     ⚠️ 이제 자료 상세와 크기가 다르다. 굵기 600 · 행간 1.3 · 자간 -0.03em 은
+        그대로 같다. */
+  font-size: clamp(28px, 3.6vw, 46px); font-weight: 600;
+  letter-spacing: -0.03em; line-height: 1.3; margin: 0;
 }
 /* 위 여백 20px · 18px · 행간 1.7은 백서(.wp-sub)와 같다.
    굵기만 한 단계 올린 500이다 — 백서는 짙은 면 위 흰 글자라 400으로도
@@ -269,7 +276,8 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    (대제목·절 제목·굵게도 같은 이유로 한 단계씩 올려 뒀다).
    폭 제한(백서는 600px)은 두지 않는다 — 소제목 다섯이 618~795px이라
    600px에서는 모두 두 줄로 접혔다. 본문 기둥(738px)을 그대로 쓰면 한 줄이다. */
-.post-desc { margin-top: 20px; font-size: 18px; font-weight: 500; line-height: 1.7; color: var(--text-muted); }
+/* 소제목 — 자료 상세(.wp-sub)와 같은 값이다. 굵기 500 -> 400 · 행간 1.7 -> 1.5. */
+.post-desc { margin-top: 20px; font-size: 18px; font-weight: 400; line-height: 1.5; color: var(--text-muted); }
 @media (max-width: 900px) {
   .post-desc { font-size: 16px; }
 }
@@ -278,7 +286,13 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 /* 본문 글자값은 백서(/whitepapers/*)와 같다. 폭을 738px으로 맞춘 김에 글자도
    맞춰, 두 글을 오갈 때 눈이 다시 맞추지 않게 한다.
    아래 값은 whitepaper.css의 .wp-section 규칙 그대로다. */
-.post-body { font-size: 16px; }
+/* ⚠️ 글자 다듬기는 본문 영역에만 건다 — 문서 사이트도 그렇게 한다.
+   한때 body 에 걸었다가 헤더의 「데모 신청하기」 버튼까지 얇아져 다른 쪽보다
+   흐려 보였고, 그래서 걷어 냈다. 여기는 본문만이라 헤더에 닿지 않는다. */
+.post-body {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
 /* 문단 사이 29px = 본문 한 줄 높이. 그보다 좁으면 문단이 바뀌어도 줄바꿈처럼 보인다. */
 .post-body > * + * { margin-top: 29px; }
 .post-body p { font-size: 16px; line-height: 1.82; color: #22303F; }
@@ -300,39 +314,69 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    눈에 보이는 간격은 위 56 · 아래 53px이다 — 행간이 달라 생기는 3px 차이다
    (위 문단 1.82 · 절 제목 1.3이라 글자 위아래로 남는 반쪽 여백이 다르다). */
 .post-body h2 {
-  font-size: 24px; font-weight: 700; letter-spacing: -0.01em;
+  /* 굵기 700 -> 600. 사용자 문서 사이트(/docs/*)의 섹션 제목과 같은 값이다 —
+     크기 24px · 행간 1.3 · 자간 -0.01em 은 원래 같았고 굵기만 달랐다. */
+  font-size: 24px; font-weight: 600; letter-spacing: -0.01em;
   line-height: 1.3; color: #16202c;
-  margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--border);
+  /* 절 제목 위에는 선을 긋지 않는다 — 한 쪽에 남는 구분선은 머리말 아래
+     하나(.post-header 의 border-bottom)뿐이다. 선이 있을 때의 48 + 48px 은
+     한 값 54px 으로 합쳤다(사용자 문서 사이트의 절 제목 위 간격과 같다).
+     ⚠️ scroll-margin-top 은 아래 .post-body h2 규칙이 따로 쥔다. */
+  margin-top: 54px; padding-top: 0; border-top: none;
 }
-.post-body h3 { font-size: 18px; font-weight: 700; color: #16202c; margin-top: 26px; }
-/* 소제목 바로 아래 문단은 붙인다. 문단 사이 값(29px)을 그대로 쓰면 제목이
-   위아래 같은 간격으로 떠서 어느 쪽 글의 제목인지 흐려진다. */
-.post-body h3 + p { margin-top: 10px; }
-/* 본문 링크는 브랜드 하늘색 #76A6D7이고 밑줄 대신 굵기로 알린다.
-   색만으로는 링크인 줄 알기 어렵고(흰 바탕에서 2.56:1), 굵기가 그 몫을 맡는다. */
-.post-body a { color: #76A6D7; font-weight: 600; text-decoration: none; }
-/* 누르기 전과 올렸을 때를 색으로 가른다. 밑줄이 없어 움직임이 없으면
-   링크가 반응하는지 알기 어렵다. */
-.post-body a:hover { color: #5A8FC5; }
-/* 표식은 하늘색 점. 기본 disc를 끄고 백서와 같은 방식으로 직접 그린다. */
-.post-body ul { margin-top: 14px; padding-left: 0; list-style: none; }
-.post-body ol { margin-top: 14px; padding-left: 1.3em; }
+/* 소제목도 문서 사이트와 같다 — 18px · 600 · 자간 -0.02em(전 700 · 자간 없음). */
+.post-body h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: #16202c; margin-top: 26px; }
+/* 제목 → 아래 글 간격은 사용자 문서 사이트(/docs/*)와 같다 —
+   절 제목 16px · 소제목 10px. 둘 다 문단 사이(29px)보다 좁아, 제목이 아래
+   글에 붙은 것으로 읽힌다.
+   ⚠️ .post-body > * + * 의 29px 을 이기려고 h2 + * 로 적는다(선택자 하나 더).
+   ⚠️ 제목 '위' 간격은 그대로다 — 블로그는 절 제목 위에 구분선을 긋고 48 + 48px
+      을 두고, 문서는 선 없이 54px 이다. 지목받은 것은 아래쪽이다. */
+.post-body h2 + * { margin-top: 16px; }
+.post-body h3 + * { margin-top: 10px; }
+/* 본문 링크 — 사용자 문서 사이트(/docs/*)와 같은 한 벌이다. 글자와 밑줄 모두
+   #3F76AE(흰 면에서 4.76:1), 굵기는 본문과 같은 400 이고 올리면 600 이 된다.
+   색은 올려도 그대로다.
+   ⚠️ 전에는 하늘색 #76A6D7 · 굵기 600 · 밑줄 없음이었다. 하늘색은 흰 면에서
+      2.56:1 이라 색만으로 링크를 알리지 못해 굵기가 그 몫을 맡고 있었는데,
+      이제 밑줄이 맡는다.
+   밑줄 굵기 · 자리는 Pretendard 400 의 값을 직접 적은 것이다(문서 쪽 주석 참고) —
+      auto 로 두면 첫 글꼴에 따라 두께와 높이가 달라진다. */
+.post-body a {
+  color: #3F76AE; font-weight: 400;
+  text-decoration-line: underline; text-decoration-color: currentColor;
+  text-decoration-thickness: 0.068em; text-underline-offset: 0.178em;
+}
+.post-body a:hover { color: #3F76AE; font-weight: 600; }
+/* 목록 — 사용자 문서 사이트(/docs/*)와 같은 한 벌이다. 표식은 그려 넣은
+   하늘색 3px 동그라미가 아니라 글자 「•」이고, 색은 글과 같다.
+   목록 전체를 10px 들여쓰고(문단은 기둥 왼쪽 끝에 그대로 선다), 점 → 글은
+   14px 이다(전 12px). 문단에서 목록까지는 14 -> 16px.
+   번호 목록은 글이 24px 에서 시작한다 — 가운뎃점 목록과 같은 선이다.
+   ⚠️ left 의 em 은 ::before 자신의 글자 크기(1.25em = 20px)에 걸린다 —
+      16px 본문에서 약 -0.85px 이다. 글자 「•」의 왼쪽 여백을 되물려 잉크가
+      0 에서 시작하게 하는 값이다. */
+.post-body ul { margin-top: 16px; padding-left: 10px; list-style: none; }
+.post-body ol { margin-top: 16px; padding-left: 24px; }
 .post-body li { font-size: 16px; line-height: 1.7; color: #22303F; margin-top: 7px; }
-.post-body ul > li { position: relative; padding-left: 12px; }
+.post-body ul > li { position: relative; padding-left: 14px; }
 .post-body ul > li::before {
-  content: ''; position: absolute;
-  left: 1px; top: calc(0.5lh - 1.5px);
-  width: 3px; height: 3px; border-radius: 50%; background: #76a6d7;
+  content: "•"; position: absolute;
+  left: calc(2.5px - 0.1675em); top: 0;
+  font-family: "Roboto", sans-serif;
+  font-size: 1.25em; font-weight: 400; line-height: 1lh;
+  color: currentColor;
 }
-/* 굵게는 배경을 깐 강조다(백서와 같다). 줄이 바뀌면 각 줄에 따로 그려진다. */
-.post-body strong {
-  font-weight: 700; color: inherit;
-  background: #DCE8F5;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
+/* 굵게 — 문서 사이트와 같이 굵기 600 하나로만 알린다. 전에는 700 에 형광펜
+   면(#DCE8F5)을 깔았는데, 한 글에 굵은 말이 여러 개면 본문이 무거워 보였다.
+   글자색은 본문 그대로다. */
+.post-body strong { font-weight: 600; color: inherit; }
+/* 본문 속 코드 — 문서 사이트와 같은 값이다(12px · 500 · 안여백 1/4px ·
+   모서리 5px · 글자색은 본문과 같은 #22303F). 글꼴과 면 색은 그대로. */
 .post-body code {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.88em; background: var(--bg-card); padding: 2px 6px; border-radius: 5px;
+  font-size: 12px; font-weight: 500; color: #22303F;
+  background: var(--bg-card); padding: 1px 4px; border-radius: 5px;
 }
 .post-body pre { background: #191F27; color: #E4E9EF; padding: 18px; border-radius: 10px; overflow-x: auto; }
 .post-body pre code { background: none; padding: 0; color: inherit; }
@@ -379,7 +423,7 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    48px을 그대로 두면 375px 화면에서 본문이 279px까지 줄어든다. */
 @media (max-width: 900px) {
   .blog-main--post { padding-left: 24px; padding-right: 24px; padding-bottom: 50px; }
-  .post-thumb { margin-top: 50px; }
+  .post-thumb { margin-top: calc(50px + clamp(15px, 1.4vw, 20px) + 43px); }
 }
 /* 푸터 위 구분선. 자료실·블로그 목록과 같은 모양이다 — 그쪽은 마지막 섹션
    (.ind-section)의 아래 선이 화면 끝에서 끝까지 그어지고 그 자리가 곧 푸터의
@@ -416,45 +460,66 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 
 /* ── 2026-10 개편: 위치 표시 · 태그 · 목차 · 다른 글 (sionic.ai/blog 글 상세 구성을 참고) ── */
 
-/* 종류 한 마디 — 대제목 위에 선다.
-   ⚠️ 자료 상세에도 같은 줄이 있었으나(.wp-kind) 2026-12-24 에 뺐다.
-   전에는 「블로그 / 인사이트」로 갈라 둘 다 링크였다(.post-crumb). */
-.post-kind {
-  margin: 0 0 16px;
-  font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: -0.2px;
-  line-height: 1; color: var(--text-muted);
-}
-
-
 /* 태그 — 날짜 줄 아래. 누르면 목록 검색(#q=태그)으로 간다. */
-.post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; list-style: none; }
-.post-tags a { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #F1F4F7; color: #4A5868; font-size: 13px; line-height: 1.4; transition: background .15s; }
+/* 태그 줄 — 왼쪽은 태그, 오른쪽 끝은 링크 복사 버튼. 태그가 없는 글에서도
+   버튼은 같은 자리에 선다(.post-copy 의 margin-left: auto).
+   좁은 면에서 태그가 여러 줄이 되면 버튼은 첫 줄 오른쪽에 그대로 남는다. */
+.post-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; list-style: none; }
+/* 알약 크기는 링크 복사 버튼과 같다 — 글자 13px · 안여백 4/10px · 둥글기 999px.
+   ⚠️ 버튼에는 테두리가 1px 있어 상자가 2px 높다. 태그에도 같은 두께의 투명
+      테두리를 둘러 두 알약의 높이를 맞춘다(면 색은 그대로 회색).
+   ⚠️ 행간도 버튼과 같은 1.65 다. 1.4 로 두면 글자가 같아도 상자가 3px 낮다. */
+.post-tags a {
+  display: inline-block; padding: 4px 10px; border: 1px solid transparent;
+  border-radius: 999px; background: #F1F4F7; color: #4A5868;
+  font-size: 13px; line-height: 1.65; transition: background .15s;
+}
 .post-tags a:hover { background: #E6EBF0; }
 
-/* 목차 — 본문 기둥은 가운데 그대로 두고 오른쪽 여백에만 붙인다.
-   기둥의 오른쪽 끝이 75% - 7px 이라 32px 띄운 75% + 25px 에서 시작하고,
-   폭은 남는 자리(25% - 25px)를 넘지 않는다 — 헤더 오른쪽 선 밖으로 나가지 않는다.
-   ⚠️ 전에 left 를 75% + 7px 로 두어 간격이 14px 이었다(기둥 폭을 820px 고정에서
-      식으로 바꿀 때 어긋난 값이다). 본래 값은 32px 이다.
-   1280px 화면에서 200px, 그보다 좁으면 따라 줄어든다. */
+/* 목차 — 자료 상세(.wp-toc-col)와 같은 자리 · 같은 폭 · 같은 모양이다.
+   본문 기둥은 가운데 그대로 두고 오른쪽 여백에만 붙는다. 기둥의 오른쪽 끝이
+   75% - 7px 이라 117px 띄운 75% + 110px 에서 시작하고, 폭은 남는 자리
+   (25% - 110px)를 넘지 않는다.
+   ⚠️ 두 쪽이 한 벌이다 — 한쪽만 고치면 어긋난다. 자료 쪽은 whitepaper.css 의
+      같은 이름 블록(.wp-toc-col · .wp-toc)에 있다. */
 .post-toc { display: none; }
 @media (min-width: 1280px) {
-  .post-shell.has-toc { position: relative; }
-  .post-toc {
-    display: block; position: absolute; top: 110px; bottom: 0;   /* 110px = 표지 위 여백 */
-    left: calc(75% + 25px); width: min(200px, calc(25% - 25px));
+  /* 기준 상자는 본문(.post-body)이다 — top: 0 이 곧 본문 첫 줄이고, bottom: 0 이
+     본문 끝이라 따라 붙는 구간도 본문 길이와 같다. 자료 상세가 .wp-body 를
+     기준으로 삼는 것과 같은 방식이다.
+     ⚠️ 전에는 .post-shell 을 기준으로 top: 110px 이었다. 셸은 표지부터 시작해서
+        목차가 본문보다 757px 위, 표지 옆에서 떠 있었다. */
+  .post-body { position: relative; }
+  /* 왼쪽 = 본문 오른쪽 끝에서 117px. 자료 상세의 목차와 같은 사이다.
+     폭은 남는 자리를 넘지 않는다. 셸 폭은 본문의 두 배 + 28px 이고 본문은 가운데
+     정렬이라, 목차 왼쪽부터 셸 오른쪽까지가 (본문 폭 / 2) - 103px 이다 —
+     1600px 칸에서 266px 이라 260px 상한이 살고, 1280px 에서는 186px 로 줄어든다. */
+  .post-body > .post-toc {
+    display: block; position: absolute; top: 0; bottom: 0; margin-top: 0;
+    left: calc(100% + 117px); width: min(260px, calc(50% - 103px));
   }
   .post-toc-inner { position: sticky; top: 110px; }
 }
-.post-toc-title { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text-muted); }
-.post-toc ol { list-style: none; border-left: 1px solid var(--border); }
-.post-toc li + li { margin-top: 4px; }
+/* 아래는 자료 상세(.wp-toc)와 같은 값이다.
+   ⚠️ 세로 줄(rail)을 긋지 않는다. 전에는 ol 에 1px 짜리 줄을 통으로 긋고 활성
+      항목만 2px 로 덮었는데, 자료 쪽은 줄 없이 활성 항목에만 짧은 막대를 둔다.
+   ⚠️ 「목차」 머리글(.post-toc-title)은 마크업에서 뺐다 — 자료 쪽에도 없다. */
+.post-toc nav, .post-toc { border: none; }
+.post-toc ol { display: grid; gap: 2px; margin: 0; padding-left: 0; list-style: none; }
+.post-toc li { font-size: 14.5px; line-height: 1.5; }
 .post-toc a {
-  display: block; margin-left: -1px; padding: 4px 0 4px 12px; border-left: 2px solid transparent;
-  font-size: 13px; line-height: 1.5; color: var(--text-muted); word-break: keep-all; transition: color .15s;
+  display: block; position: relative; padding: 7px 0 7px 14px;
+  color: #494F57; word-break: keep-all; text-decoration: none; transition: color .15s;
 }
-.post-toc a:hover { color: var(--text); }
-.post-toc a.is-active { color: var(--text); font-weight: 600; border-left-color: var(--text); }
+.post-toc a::before {
+  content: ''; position: absolute; left: 0; top: 50%; translate: 0 -50%;
+  width: 2px; height: 16px; border-radius: 1px; background: transparent;
+  transition: background-color .15s;
+}
+.post-toc a:hover { color: #76A6D7; }
+.post-toc a.is-active { color: #76A6D7; font-weight: 600; }
+.post-toc a.is-active::before { background: #76A6D7; }
 
 /* 다른 글 — 본문 아래, 목록과 같은 카드 세 장. 폭은 헤더와 같은 선(1184)이다. */
 .post-related { margin-top: 95px; padding-top: 64px; border-top: 1px solid var(--border); }
@@ -473,7 +538,11 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 .post-copy {
   display: inline-flex; align-items: center; gap: 5px; margin-left: auto;
   padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff;
-  font: inherit; font-size: 13px; color: var(--text-muted); cursor: pointer; transition: color .15s, border-color .15s;
+  /* ⚠️ font: inherit 이라 날짜 줄의 굵기 · 행간을 그대로 물려받는다. 날짜가
+     300 으로 내려가면서 버튼 글자까지 가늘어졌다 — 자료 상세(.wp-copy)와 같은
+     400 · 1.65 로 다시 못 박는다. */
+  font: inherit; font-size: 13px; font-weight: 400; line-height: 1.65;
+  color: var(--text-muted); cursor: pointer; transition: color .15s, border-color .15s;
 }
 .post-copy:hover { color: var(--text); border-color: #C9D1DA; }
 /* 복사하고 나면 브랜드색으로 — 자료 쪽(.wp-copy.is-done)과 같은 값이다. */

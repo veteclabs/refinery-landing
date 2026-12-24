@@ -146,11 +146,10 @@ const jsonLd = {
             <div class="post-cover">
               {/* 표지 라벨 — 글의 종류다(목록 카드 · 자료 카드와 같은 값).
                   전에는 첫 태그(#에너지)라 글마다 다른 말이 올라왔다. */}
-              {/* 종류 라벨 옆에 주제 — 목록 카드와 같다. */}
+              {/* 종류 한 마디만 둔다 — 목록 카드와 같다(주제 라벨은 함께 걷었다). */}
               {category && !hideCoverKind && (
                 <span class="post-cover-meta">
                   <span class="post-cover-kind">{category}</span>
-                  {tags[0] && <span class="post-cover-topic">{tags[0].charAt(0).toUpperCase() + tags[0].slice(1)}</span>}
                 </span>
               )}
               {/* 대제목 위 리파이너리 심볼 — 목록 카드와 같은 규칙이다. */}
@@ -170,10 +169,6 @@ const jsonLd = {
           {/* 표지에 제목이 올라간 글도 여기 제목을 그대로 보인다. 표지의 글자는
               그림에 가깝고, 글의 대제목은 본문이 시작되는 자리를 알리는 역할이라
               둘은 하는 일이 다르다. (한때 중복으로 보고 감췄다가 되살렸다.) */}
-          {/* 종류 한 마디만 둔다 — 대제목 위에 선다.
-              전에는 「블로그 / 인사이트」로 갈라 둘 다 링크였는데, 목록의 종류 탭이
-              없어진 뒤로 갈 곳이 사라졌다. */}
-          {category && <p class="post-kind">{category}</p>}
           <h1>{title}</h1>
           <p class="post-desc">{description}</p>
           <div class="post-meta">
@@ -181,17 +176,21 @@ const jsonLd = {
             {category && <><span class="post-bar" aria-hidden="true"></span><span>{category}</span></>}
             {author && <><span class="post-bar" aria-hidden="true"></span><span>{author}</span></>}
             {minutes && <><span class="post-bar" aria-hidden="true"></span><span>{T.min(minutes)}</span></>}
+          </div>
+          {/* 태그와 링크 복사는 한 줄이다 — 태그는 왼쪽, 버튼은 오른쪽 끝.
+              태그가 없는 글에서도 버튼은 같은 자리에 선다(margin-left: auto).
+              태그는 목록의 검색으로 이어진다(#q=태그). */}
+          <div class="post-foot">
+            {tags.length > 0 && (
+              <ul class="post-tags">
+                {tags.map((tag) => <li><a href={`${T.base}#q=${encodeURIComponent(tag)}`}>#{tag}</a></li>)}
+              </ul>
+            )}
             {/* 링크 복사 — 공유 대상을 고르게 하지 않고 주소만 복사한다(어느 메신저든 붙여 넣으면 된다). */}
             <button type="button" class="post-copy" data-copied={T.copied} data-label={T.copy}>
               <i class="ph ph-link" aria-hidden="true"></i><span>{T.copy}</span>
             </button>
           </div>
-          {/* 태그는 목록의 검색으로 이어진다(#q=태그). */}
-          {tags.length > 0 && (
-            <ul class="post-tags">
-              {tags.map((tag) => <li><a href={`${T.base}#q=${encodeURIComponent(tag)}`}>#{tag}</a></li>)}
-            </ul>
-          )}
         </header>
         {/* 좁은 화면용 목차 — 오른쪽 여백 목차가 뜨지 않는 폭(1280px 미만)에서 본문 위에 접어 둔다. */}
         {hasToc && (
@@ -204,22 +203,26 @@ const jsonLd = {
         )}
         <div class="post-body">
           <slot />
+          {/* 목차 — 넓은 화면에서만 본문 오른쪽 여백에 붙는다. 본문 기둥은 가운데 그대로다.
+              ⚠️ 본문 상자 '안'에 둔다. 밖(.post-shell 바로 밑)에 두면 기준 상자가 표지부터
+                 시작해 목차가 표지 옆에서 떠 있었다 — 본문보다 750px 넘게 위였다.
+                 여기 두면 position: absolute 의 기준이 본문이라 top: 0 이 곧 본문 첫 줄이다.
+              ⚠️ 슬롯 '뒤'에 둔다. 앞에 두면 .post-body > * + * 의 29px 이 본문 첫 요소에
+                 걸려 글이 한 칸 내려간다.
+              예전 왼쪽 목차는 본문을 오른쪽으로 밀어 걷었다(blog.css .post-shell 주석). */}
+          {hasToc && (
+            <aside class="post-toc" aria-label={T.toc}>
+              <div class="post-toc-inner">
+                <ol>
+                  {toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}
+                </ol>
+              </div>
+            </aside>
+          )}
         </div>
 
       </article>
 
-      {/* 목차 — 넓은 화면에서만 본문 오른쪽 여백에 붙는다. 본문 기둥(820px)은 가운데 그대로다.
-          예전 왼쪽 목차는 본문을 오른쪽으로 밀어 걷었다(blog.css .post-shell 주석). */}
-      {hasToc && (
-        <aside class="post-toc" aria-label={T.toc}>
-          <div class="post-toc-inner">
-            <p class="post-toc-title">{T.toc}</p>
-            <ol>
-              {toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}
-            </ol>
-          </div>
-        </aside>
-      )}
     </div>
 
     {/* 글 끝 「다른 글」 격자는 두지 않는다. 글을 다 읽은 자리에서 카드 셋이

@@ -139,6 +139,10 @@
      여백(56px)과 같게 둔다. */
   padding-bottom: 56px; border-bottom: 1px solid var(--border);
 }
+/* ⚠️ 목록 카드의 표지는 아래에 18px 을 달고 있다(res-card.css — 표지와 대제목
+   사이 숨). 여기는 표지 밑에 제목이 없어 그 18px 이 그대로 남았고, 회색 면
+   아래에서 구분선까지가 56 이 아니라 75px 이 되어 위쪽보다 넓어 보였다. */
+.wp-cover .res-thumb { margin-bottom: 0; }
 /* 선 아래 숨도 같은 56px — 그러려면 머리말 아래 여백(80px)을 줄여야 한다.
    표지가 있는 자료에만 건다. 표지가 없는 자료는 부제 · 날짜 줄이 머리말의
    끝이라 80px 그대로다. */
@@ -238,7 +242,8 @@
 .wp-article .wp-summary ul { gap: 7px; }
 
 /* 목록의 뼈대(표식 끄기·간격)만 남긴다. 면·글자값은 위 .wp-article 규칙이 정한다. */
-.wp-summary ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+/* 들여쓰기 10px — 본문 목록 · 문서 사이트와 같다. */
+.wp-summary ul { list-style: none; padding: 0 0 0 10px; margin: 0; display: grid; gap: 11px; }
 .wp-summary li { position: relative; padding-left: 18px; font-size: 17px; line-height: 1.72; color: #22303F; }
 .wp-summary li::before { content: ''; position: absolute; left: 2px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: #B4B8C5; }
 
@@ -327,7 +332,10 @@
    ⚠️ left 의 em 은 ::before 자신의 글자 크기(1.25em = 20px)에 걸린다 —
       16px 본문에서 약 -0.85px 이 된다. 글자 「•」의 왼쪽 여백을 되물려
       잉크가 0 에서 시작하게 하는 값이다. */
-.wp-md ul { margin-top: 14px; padding-left: 0; list-style: none; }
+/* ⚠️ 목록 전체를 왼쪽에서 10px 들여쓴다 — 문서 사이트의 본문 목록이 ul 에
+   주는 padding-inline-start 와 같은 값이다. 문단은 기둥 왼쪽 끝에 그대로
+   서고 가운뎃점만 안으로 들어가, 목록이 문단에 딸린 것으로 읽힌다. */
+.wp-md ul { margin-top: 14px; padding-left: 10px; list-style: none; }
 .wp-md li {
   /* 점 → 글 사이 14px — 문서 사이트와 같다(전 12px). */
   position: relative; padding-left: 14px;
