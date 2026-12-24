@@ -140,6 +140,30 @@ const home = lang === 'en' ? '/en' : '/';
           <summary class="mm-mobile-top">{m.label}</summary>
           <div class:list={['mm-mobile-sub', m.groups.length > 1 && 'is-split']}>
             {m.groups.map((g) => (
+              /* 주제별은 넓은 화면과 같은 꼴이다 — 회색 면 위의 표지 카드.
+                 클래스를 그대로 써서 규칙 한 벌을 함께 쓴다(.mm-col--cards · .mm-topic).
+                 ⚠️ .mm-col 은 붙이지 않는다. 그걸 붙이면 칸 사이 왼쪽 여백 40px 규칙
+                    (.mm-col + .mm-col--cards)이 모바일에서도 걸린다. */
+              g.cards ? (
+                <div class="mm-mobile-col mm-col--cards">
+                  {m.groups!.length > 1 && g.title && <p class="mm-mobile-coltitle">{g.title}</p>}
+                  <div class="mm-topics">
+                    {g.items.map((it) => {
+                      const slug = (it.href || '').split('/').filter(Boolean).pop();
+                      const hasArt = ['industrial-ai', 'energy-management', 'production-management'].includes(slug);
+                      return (
+                        <a class="mm-topic" href={it.href}>
+                          {hasArt && (
+                            <img class="mm-topic-art" src={`/nav-topics/topic-${slug}-light.svg`}
+                                 width="468" height="132" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                          )}
+                          <span class="mm-topic-name">{it.label}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
               <div class="mm-mobile-col">
                 {m.groups!.length > 1 && g.title && <p class="mm-mobile-coltitle">{g.title}</p>}
                 {g.items.map((it) => (
@@ -148,6 +172,7 @@ const home = lang === 'en' ? '/en' : '/';
                     : <span class="mm-soon">{it.label}<span class="mm-badge">{it.badge}</span></span>
                 ))}
               </div>
+              )
             ))}
           </div>
         </details>

@@ -240,6 +240,17 @@ footer { padding: 60px 0 20px; overflow: hidden; }
    4칸과 3칸은 높이가 같다(다섯 열이 두 줄로 접히는 건 마찬가지다). 같은 값이면
    칸이 넓은 3칸을 쓴다. */
 @media (max-width: 1024px) {
+  /* 주제별 카드 — 넓은 화면에서는 카드가 칸의 남는 높이를 나눠 갖지만(flex: 1),
+     모바일 서랍에는 그 높이가 없다. 그래서 높이를 직접 준다.
+     ⚠️ 92px 은 카드 폭(서랍 폭에 따라 240~300px 쯤)에 견줘 넓은 화면의
+        비율(245x110)과 비슷해지는 값이다. 그림 자리는 %% 라 함께 따라간다. */
+  /* 주제별 카드는 두 칸을 가로질러 한 줄을 다 쓴다. 2단 격자의 한 칸(129px)에
+     들어가면 표지가 손바닥만 해진다. */
+  .mm-mobile-sub.is-split .mm-col--cards { grid-column: 1 / -1; }
+  .mm-mobile .mm-col--cards { padding: 14px; margin-top: 4px; }
+  .mm-mobile .mm-col--cards .mm-mobile-coltitle { margin: 2px 4px 12px; }
+  .mm-mobile .mm-topics { gap: 10px; flex: none; }
+  .mm-mobile .mm-col--cards .mm-topic { flex: none; min-height: 92px; padding: 10px; }
   .footer-grid { grid-template-columns: repeat(5, 1fr); }
   .footer-brand { grid-column: 1 / -1; margin-bottom: 8px; }
 }
