@@ -401,11 +401,13 @@
   .wp-end { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 @media (max-width: 430px) {
-  .wp-article .wp-summary { padding-left: 20px; padding-right: 20px; }
-  /* 절 제목은 clamp 의 아래끝(28px)에서 멈춘다. 이 폭에서는 한 단 더 줄인다. */
+  /* ⚠️ 여기 있던 .wp-summary 의 좌우 안여백 20px 을 걷었다. 요약이 면을 깔던
+     시절의 「카드 안쪽」인데, 면을 없앤 뒤로는 요약만 본문보다 20px 들어가
+     보였다(좁은 면에서 요약 44px · 본문 24px). 넓은 화면은 이미 0 이다. */
+  /* 절 제목은 clamp 의 아래끝(26px)에서 멈춘다. 이 폭에서는 한 단 더 줄인다. */
   .wp-md h2 { font-size: 22px; }
-  /* 번호 배지도 제목을 따라 한 단 줄인다. */
-  .wp-md h2::before { font-size: 15px; padding: 6px 12px; }
+  /* ⚠️ 번호 배지의 한 단 줄임(15px)도 걷었다 — 바탕값이 18 -> 15px 으로
+     내려오면서 같은 값이 되어, 양옆 안여백만 1px 어긋나 있었다. */
 }
 
 /* ───────── 맺음 CTA ─────────
