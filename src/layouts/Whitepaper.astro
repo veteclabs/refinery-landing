@@ -139,7 +139,9 @@ const hasToc = toc.length >= 3;
         {hasToc && (
           <aside class="wp-toc-col" aria-label={T.toc}>
             <div class="wp-toc-inner">
-              <p class="wp-toc-title">{T.toc}</p>
+              {/* 「목차」 머리글은 두지 않는다 — 오른쪽 여백에 번호 붙은 절 이름이
+                  죽 서 있어 그 자체로 목차로 읽힌다.
+                  ⚠️ aside 의 aria-label 에는 그대로 남는다(화면 낭독기용). */}
               <nav class="wp-toc">
                 <ol>
                   {toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}
