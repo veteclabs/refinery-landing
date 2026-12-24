@@ -436,19 +436,11 @@
        본문 기본 1.65 로 두면 두 줄 사이가 벌어진다. 주제도 같은 값을 쓴다. */
     font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
     align-self: flex-start; white-space: nowrap;
-    /* 안여백 · 둥글기는 주제 라벨과 같은 값이다 — 까닭은 그쪽 주석에 적어 두었다
-       (헤더 버튼의 비율, em 으로). */
-    --lb-r: .4286em;
-    padding: calc(0.5em - 1px) calc(1.0em - 1px); border-radius: var(--lb-r);
-    /* 종류는 늘 먹색 면에 흰 글자다 — 표지 면의 밝기를 따지지 않는다.
-       반투명 유리로 두면 뒤의 표지가 비쳐 글자와 섞여 라벨로 읽히지 않았다.
-       투명도도 blur 도 쓰지 않는다. */
-    /* ⚠️ 투명 테두리 1px — 옆의 주제 라벨이 실선 테두리를 둘러 1px 커진다.
-       배경은 테두리 자리까지 칠해지므로(background-clip 기본값) 보이는 모양은
-       그대로이고, 두 라벨의 높이만 같아진다. */
-    color: #fff; background: #151B23;
-    border: 1px solid transparent;
-    padding: calc(0.5em - 1px) calc(1.0em - 1px);
+    /* ⚠️ 알약이 아니라 글자다. 2026-12-24 에 면(#151B23) · 안여백 · 둥글기를
+       모두 걷었다 — 표지에 상자가 하나 더 있으면 제목보다 먼저 읽혔다.
+       색은 표지 제목(.res-cover-line)과 같은 흰색이다. 둘이 같은 글 칸에
+       서 있어, 제목이 읽히는 표지면 이 글자도 읽힌다. */
+    color: #fff; background: none; border: none; padding: 0; border-radius: 0;
   }
   /* 대제목 위 리파이너리 심볼. 라벨 박스와 대제목 사이에 선다.
      크기는 칸 폭 비율(cqw)이다 — 격자 카드(431px)에서 17px, 라벨 글자(14px)와
