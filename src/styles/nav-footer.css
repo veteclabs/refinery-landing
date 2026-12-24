@@ -294,7 +294,10 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
         그 끊김 자체가 없다.
      ⚠️ 창은 헤더의 안쪽 상자 아래끝(69px)에 붙는다 — 바에서 내려온 카드로 읽힌다. */
   border: 0; border-radius: 16px;
-  box-shadow: 0 18px 48px rgba(22, 32, 44, .14);
+  /* 그림자는 두지 않는다 — 2026-12-24 에 걷었다(0 18px 48px · ink-900 14%).
+     테두리도 없는 흰 창이라 바탕과 경계가 흐려지지만, 창이 헤더 바에 붙어
+     내려온 것이라 바가 그 경계를 대신한다. */
+  box-shadow: none;
   overflow: hidden;
 }
 .mm-item.has-panel:hover .mm-panel, .mm-item.has-panel:focus-within .mm-panel { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -372,15 +375,17 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
       오른쪽에 세우려면 상자를 왼쪽으로 한참(-64%) 밀어야 한다 — 상자의 왼쪽 끝이
       아니라 가운데가 기준이라는 뜻이다.
    ⚠️ 오른쪽 · 아래가 카드 밖으로 나가 잘린다 — 그래도 되는 자리다.
-   ⚠️ 흐림은 상자 기준이다. 상자가 카드보다 커서 아래 끝이 카드 밖에 있다.
-      28% 에서 시작해 72% 에서 비우므로, 카드 안에서는 위쪽 조금만 또렷하고
-      아래로 길게 흐려진다 — 이름 자리가 넉넉히 빈다. */
+   ⚠️ 흐림은 상자 기준이다 — 카드가 아니라. 상자가 카드보다 크고 자리도 밀려
+      있어, 두 값은 함께 봐야 한다. 28~72% 로 두었을 때는 오브젝트가 마침
+      그 구간 한가운데에 들어 거의 다 지워졌다(「그래픽이 안 보인다」).
+      지금은 상자를 24% 올리고 55% 에서 흐려지기 시작해, 오브젝트가 또렷한
+      쪽에 서고 흐림은 카드 아래쪽을 길게 덮는다. */
 .mm-topic-art {
-  position: absolute; left: -60%; top: 2%;
+  position: absolute; left: -60%; top: -24%;
   width: auto; height: 180%;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 28%, rgba(0, 0, 0, 0) 72%);
-          mask-image: linear-gradient(to bottom, #000 28%, rgba(0, 0, 0, 0) 72%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, 0) 100%);
+          mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, 0) 100%);
 }
 .mm-topic-name { position: relative; }
 /* 호버 — 왼쪽 두 칸과 같은 먹색이다. 면은 그대로 흰색이다. */
