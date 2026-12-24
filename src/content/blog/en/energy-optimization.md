@@ -1,5 +1,7 @@
 ---
 title: "Where the waste hides"
+# 표지 줄 나눔 — 맡겨 두면 「Where the」 에서 끊겨 관사가 줄 끝에 남았다.
+titleBreakAfter: "Where"
 description: "Energy cost leaks from the places nobody looks at, not the obvious ones. How to find waste and peaks in the data."
 pubDate: 2026-07-31
 updatedDate: 2026-07-31
