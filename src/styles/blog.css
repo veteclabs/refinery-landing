@@ -108,7 +108,7 @@ img { max-width: 100%; height: auto; }
 .post-thumb .thumb-icon {
   position: absolute; right: 5.744cqw; bottom: 7.311cqw; z-index: 2;
   /* 목록 카드(res-card.css)와 같은 값이다. */
-  width: 34cqw; height: auto;
+  width: 28cqw; height: auto;
 }
 /* 전면 — 칸을 통째로 채우는 표지 그래픽. 목록 카드(.thumb-icon.is-full)와 같다.
    칸보다 크게 키워 오른쪽 아래로 민다 — 원본 둘레에 빈 여백이 넓어 칸에 딱

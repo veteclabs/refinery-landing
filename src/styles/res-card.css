@@ -178,10 +178,11 @@
      같은 2개로 올려야 밀리지 않는다(.res-empty-icon과 같은 사정). */
   .blog-list .res-thumb img.thumb-icon {
     position: absolute; right: 5.744cqw; bottom: 7.311cqw; z-index: 2;
-    /* 23.24cqw 에서 키웠다(격자 카드 483px 에서 112 -> 164px). 자리 표시(점선
+    /* 23.24cqw 에서 키웠다(격자 카드 483px 에서 112 -> 135px). 자리 표시(점선
        네모)를 그대로 받은 값이라 그림이 들어오니 작았다.
-       ⚠️ 더 키우면 왼쪽 라벨 줄에 닿는다 — 바닥에서 같은 높이에 선다. */
-    width: 34cqw; height: auto; object-fit: contain;
+       ⚠️ 34cqw(164px)까지 올렸다가 되돌렸다 — 표지 가운데를 그림이 차지해
+          대제목보다 먼저 읽혔다. 라벨 줄에 닿지는 않는다. */
+    width: 28cqw; height: auto; object-fit: contain;
   }
   /* 가운데 놓는 자리(글 머리 표지와 같은 값). */
   /* 전면 — 칸을 통째로 채우는 표지 그래픽(모서리 아이콘 · 가운데 그림과 다른 쓰임이다).
