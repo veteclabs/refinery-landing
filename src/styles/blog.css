@@ -487,7 +487,10 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 /* 태그 줄 — 왼쪽은 태그, 오른쪽 끝은 링크 복사 버튼. 태그가 없는 글에서도
    버튼은 같은 자리에 선다(.post-copy 의 margin-left: auto).
    좁은 면에서 태그가 여러 줄이 되면 버튼은 첫 줄 오른쪽에 그대로 남는다. */
-.post-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+/* 날짜 줄 → 태그 줄 16 -> 28px. 머리말은 위에서 아래로 사이가 넓어진다 —
+   대제목 16 · 소제목 22 · 태그 28px. 태그는 글이 아니라 딸린 것이라 한 칸 더
+   떨어져야 날짜 줄에 붙어 읽히지 않는다. */
+.post-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
 .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; list-style: none; }
 /* 알약 크기는 링크 복사 버튼과 같다 — 글자 13px · 안여백 4/10px · 둥글기 999px.
    ⚠️ 버튼에는 테두리가 1px 있어 상자가 2px 높다. 태그에도 같은 두께의 투명

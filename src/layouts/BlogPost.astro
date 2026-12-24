@@ -174,7 +174,11 @@ const jsonLd = {
           <div class="post-meta">
             <time datetime={pubDate.toISOString()}>{fmt(pubDate)}</time>
             {category && <><span class="post-bar" aria-hidden="true"></span><span>{category}</span></>}
-            {author && <><span class="post-bar" aria-hidden="true"></span><span>{author}</span></>}
+            {/* ⚠️ 작성자(author)는 화면에 적지 않는다. 다섯 편이 전부 같은 값
+                (「Refinery팀」 · 「Refinery Team」)이라 글을 구별해 주지 못하고,
+                날짜 줄만 네 칸으로 끊겼다. 글쓴이가 여럿이 되면 되살린다.
+                값 자체는 프런트매터에 그대로 있고, 아래 JSON-LD 의 author 가
+                계속 쓴다 — 검색엔진에는 그대로 보인다. */}
             {minutes && <><span class="post-bar" aria-hidden="true"></span><span>{T.min(minutes)}</span></>}
           </div>
           {/* 태그와 링크 복사는 한 줄이다 — 태그는 왼쪽, 버튼은 오른쪽 끝.
