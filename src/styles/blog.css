@@ -464,17 +464,25 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 1280px) { .post-toc-fold { display: none; } }
 
 /* 아이콘이 아직 없는 표지(가이드)는 면이 민짜라 비어 보인다 — 그래픽 대신
-   밑색(#4A5059)을 밝히고 어둡히는 것만으로 깊이를 준다 — 색을 더하지 않으므로
-   하늘색을 섞었을 때처럼 면에 푸른 기가 돌지 않는다.
+   밑색(#DCE8F5)을 밝히고
+   그늘지게 하는 것만으로 깊이를 준다.
    ⚠️ 원 하나가 아니라 크기 · 자리 · 세기가 다른 타원 넷을 겹친다. 하나면 가운데가
       또렷한 동그라미로 읽혀 「덜 그린 그래픽」처럼 보인다 — 겹쳐야 형태가 불규칙해진다.
    ⚠️ 밑색을 깔던 규칙이 background 단축 속성이라 background-image 를 지운다 —
       같은 무게로 그 뒤에 적어야 먹는다. */
-.post-thumb:has(.res-cover-slot) {
+/* ⚠️ 밑색 규칙(.post-thumb…[style*="--cover-bg"])의 선택자를 그대로 이어 받고
+   :has() 를 더한다. 짧게 .post-thumb:has(…) 로 적으면 밑색 쪽이 더 구체적이라
+   그 background 단축이 여기 background-image 를 지운다 — 목록 쪽(blog-card.css)이
+   같은 이유로 선택자를 통째로 반복한다. */
+.post-thumb:not(:has(img:not(.thumb-icon):not(.thumb-texture)))[style*="--cover-bg"]:has(.res-cover-slot) {
   background-image:
-    radial-gradient(44% 60% at 86% 10%, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(32% 42% at 58% 2%,  rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, 0) 74%),
-    radial-gradient(26% 40% at 106% 44%, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, 0) 66%),
-    radial-gradient(58% 40% at 10% 100%, rgba(20, 24, 29, .22) 0%, rgba(20, 24, 29, 0) 72%),
-    linear-gradient(145deg in oklab, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, 0) 52%);
+    /* 밝은 쪽 — 오른쪽 위에서 흰빛이 들어온다. 어두운 면에서 쓰던 .16 / .09 / .12 로는
+       밑색과 구별되지 않아 세기를 올렸다(밝은 면 위에서 흰색은 덜 드러난다). */
+    radial-gradient(44% 60% at 86% 10%, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(32% 42% at 58% 2%,  rgba(255, 255, 255, .40) 0%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(26% 40% at 106% 44%, rgba(255, 255, 255, .46) 0%, rgba(255, 255, 255, 0) 66%),
+    /* 그늘 쪽 — 왼쪽 아래. 먹색을 깔면 밝은 면이 탁해져, 밑색과 같은 계열인
+       브랜드색(#76A6D7)을 옅게 얹어 깊이만 준다. */
+    radial-gradient(58% 40% at 10% 100%, rgba(118, 166, 215, .30) 0%, rgba(118, 166, 215, 0) 72%),
+    linear-gradient(145deg in oklab, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 60%);
 }

@@ -7,7 +7,7 @@ author: "Refinery Team"
 tags: ["best practices", "data", "ontology"]
 hideCoverMeta: true
 category: "Guide"
-coverColor: "#4A5059"
+coverColor: "#DCE8F5"
 # 표지 아이콘은 비워 둔다 — 자리 표시만 뜬다(.res-cover-slot).
 coverIconSlot: true
 coverFoot: "Guide"
