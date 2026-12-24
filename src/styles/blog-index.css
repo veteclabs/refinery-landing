@@ -386,3 +386,19 @@
         전체에서 한 가지 모습이어야 해서 900px 아래를 모두 집는다. */
   .bi-rss { display: none; }
 }
+
+/* ───────── 좁은 면의 영문 격자 표지 ─────────
+   영문에는 큰 표지(상세 731px · 대표 342px)를 겨냥한 규칙 둘이 res-card.css 에 있다.
+     ① html[lang="en"] .res-cover-line { font-size: max(16px, 4.3cqw) }
+     ② html[lang="en"] .res-thumb:has(.thumb-icon.is-full) .res-cover { padding-right: 58cqw }
+   둘 다 161px 짜리 격자 표지에서 어긋난다 — ①은 4.3cqw 가 6.9px 이라 바닥값 16px 이
+   그대로 서고, ②는 글 칸을 56px(국문 137px)로 조인다. 그래서 제목이 예닐곱 줄이 되어
+   쓸 수 있는 높이 80px 을 134 · 157px 로 넘쳤다(국문은 38px).
+   ⚠️ ①은 .blog-list .res-cover-line(클래스 둘)보다 특정도가 높아(html[lang] + 클래스)
+      국문용 ≤900 규칙이 아예 밀려 있었다. 그래서 여기서도 선택자를 더 길게 쓴다.
+   ⚠️ 격자(.bi-cat)에만 건다. 대표 자리(342px)는 지금도 두 줄로 잘 들어가고, 거기서
+      안여백을 풀면 글이 전면 그래픽 위로 올라간다. */
+@media (max-width: 900px) {
+  html[lang="en"] .bi-cat .res-cover-line { font-size: max(9px, 4.3cqw); }
+  html[lang="en"] .bi-cat .res-thumb:has(.thumb-icon.is-full) .res-cover { padding-right: 7.8cqw; }
+}
