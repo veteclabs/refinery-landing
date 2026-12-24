@@ -463,13 +463,15 @@
         촘촘하게 했다.
      ⚠️ 점 색은 브랜드색이 아니라 회색이다(잉크 14%). 브랜드색 55% 로 두었더니
         그래픽 속 하늘색 연결선과 같은 색이라 배경과 그림이 섞여 보였다.
-     ⚠️ background-position 을 0 0 으로 두면 격자가 칸 왼쪽 위에서 시작해, 칸을
-        줄이거나 늘릴 때 점이 테두리에 걸쳐 잘린다. 반 칸(1.55cqw)을 밀어 띄운다. */
+     ⚠️ background-position 은 center 다. 0 0 이면 격자가 칸 왼쪽 위에서 시작해
+        오른쪽 · 아래 끝에서만 점이 테두리에 걸쳐 잘린다 — 한쪽으로 쏠려 보였다.
+        center 면 칸 한가운데에 점이 하나 서고 격자가 그 둘레로 고르게 퍼져,
+        네 변에 남는 여백이 좌우 · 위아래로 같아진다. */
   .res-thumb:has(.res-cover-graphic)::before {
     content: ''; position: absolute; z-index: 1; inset: 4.2cqw 4.2cqw 13.2cqw 42cqw; pointer-events: none;
     background-image: radial-gradient(circle, rgba(22, 32, 44, .14) 0 .14cqw, transparent .14cqw);
     background-size: 2.1cqw 2.1cqw;
-    background-position: 1.05cqw 1.05cqw;
+    background-position: center;
   }
 
   /* 글과 그래픽 사이 세로 구분선. 인사이트 표지의 브랜드색 면이 끝나는 자리(46cqw)와
