@@ -167,8 +167,10 @@ img { max-width: 100%; height: auto; }
 .post-cover-topic {
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.25; letter-spacing: -.2px;
   white-space: nowrap; align-self: flex-start;
-  color: #16202C; background: #fff;
-  padding: 0.8cqw 2.1cqw; border-radius: 6px;
+  /* 면 없이 테두리만 — 목록 카드(.res-cover-topic)와 같은 규칙이다. */
+  color: #151B23; background: transparent;
+  border: 1px solid #151B23;
+  padding: calc(0.8cqw - 1px) calc(2.1cqw - 1px); border-radius: 6px;
 }
 /* 글이 놓이는 왼쪽에 브랜드색 면 — 목록 카드(.res-cover::after)와 같은 값이다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover::after {
@@ -197,15 +199,18 @@ img { max-width: 100%; height: auto; }
   padding: 0.8cqw 2.1cqw; border-radius: 6px;
   /* 면은 목록 카드와 같은 규칙이다 — 종류는 늘 먹색 면에 흰 글자다.
      반투명 유리는 뒤의 표지가 비쳐 글자와 섞였다. */
-  color: #fff; background: #151B23; border: none;
+  /* 투명 테두리 1px — 옆의 주제와 높이를 맞춘다(목록 카드와 같다). */
+  color: #fff; background: #151B23;
+  border: 1px solid transparent;
+  padding: calc(0.8cqw - 1px) calc(2.1cqw - 1px);
 }
 /* 표지 오른쪽 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 자리다. */
 .post-cover-mark {
   position: absolute; top: 6.497cqw; right: 6.497cqw;
   width: max(14px, 3.944cqw); height: auto; color: #fff;
 }
-/* 행간은 목록 카드(.res-cover-line)와 같은 1.7 이다. */
-.post-cover-line { font-size: max(19px, 5.568cqw); font-weight: 700; line-height: 1.7; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
+/* 행간은 목록 카드(.res-cover-line)와 같은 1.4 다. */
+.post-cover-line { font-size: max(19px, 5.568cqw); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #16202C; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
 /* 카드와 같이 아래로 밀어 붙인다. */
 .post-cover-foot { margin-top: auto; font-size: max(11px, 3.016cqw); font-weight: 400; letter-spacing: -0.2px; color: #16202C; }
 /* ⚠️ :has(img)만으로는 안 된다 — 표지 오른쪽 아래 아이콘(.thumb-icon)도 img라

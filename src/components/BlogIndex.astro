@@ -85,19 +85,14 @@ const [featuredRes, ...restRes] = RESOURCES[lang];
       <section class="bi-featured" aria-label={t.latest}>
         <div class="ind-container">
           <div class="ind-grid bi-feature-grid">
-            {/* 두 자리의 이름은 카드 안으로 들어간다 — 평소에는 보이지 않고,
-                마우스를 올렸을 때 막 위로 대제목 · 날짜와 함께 떠오른다. */}
+            {/* 두 자리의 이름(최신 소식 · 추천)은 카드 안, 표지와 대제목 사이에 선다 —
+                카드가 쥔 eyebrow prop 으로 넘긴다. 한때 카드 바깥 맨 위에 두었는데,
+                표지보다 먼저 읽혀 자리 이름이 글의 머리처럼 보였다. */}
             {featured && (
-              <div class="bi-slot">
-                <p class="bi-slot-label">{t.slotNew}</p>
-                <BlogCard post={featured} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
-              </div>
+              <BlogCard post={featured} eyebrow={t.slotNew} eager sizes="(max-width: 900px) calc(100vw - 48px), 680px" />
             )}
             {featuredRes && (
-              <div class="bi-slot">
-                <p class="bi-slot-label">{t.slotPick}</p>
-                <ResourceCard item={featuredRes} lang={lang} eager />
-              </div>
+              <ResourceCard item={featuredRes} lang={lang} eyebrow={t.slotPick} eager />
             )}
           </div>
         </div>
