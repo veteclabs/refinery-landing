@@ -335,8 +335,13 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
 .mm-topics { display: flex; flex-direction: column; gap: 12px; }
 .mm-col--cards a { padding: 0; border-radius: 12px; }
 .mm-col--cards a:hover { background: none; }
+/* 면 높이 96 -> 66px. 카드 셋이 쌓여 창 높이를 혼자 정하는 바람에, 글 목록인
+   왼쪽 두 칸 아래에 170 · 121px 이 비어 있었다. 세 칸이 같은 줄에서 끝나도록
+   낮춘 값이다(과제별 칸의 아래끝에 맞춘다).
+   ⚠️ 면 안에 들어갈 그림은 아직 미정이다. 그림이 정해지면 이 높이부터 다시 본다 —
+      66px 은 그림을 담기에 낮다. */
 .mm-topic-face {
-  display: block; height: 96px; border-radius: 12px;
+  display: block; height: 66px; border-radius: 12px;
   background: var(--ink-100); border: 1px solid var(--ink-200);
   transition: background .15s, border-color .15s;
 }
