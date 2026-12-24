@@ -569,7 +569,7 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    ⚠️ 버튼에는 테두리가 1px 있어 상자가 2px 높다. 태그에도 같은 두께의 투명
       테두리를 둘러 두 알약의 높이를 맞춘다(면 색은 그대로 회색).
    ⚠️ 행간도 버튼과 같은 1.65 다. 1.4 로 두면 글자가 같아도 상자가 3px 낮다. */
-.post-tags a {
+.post-tags li {
   /* 양옆 10 -> 16 -> 13px. 10px 은 알약이 글자에 끼어 보였고 16px 은 반대로
      헐거웠다. 위아래 4px 은 그대로다 — 높이는 링크 복사 버튼과 같은 31px 이다.
      ⚠️ 가로만 버튼(10px)과 달라진다. 높이를 맞춘 것이지 상자를 맞춘 것이 아니다. */
@@ -583,9 +583,10 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
         #7E8A98)은 이 면에서 3.17:1 이라 13px 글자 기준(4.5:1)에 못 미친다 —
         디자인 시스템 안에서 고를 수 있는 것은 --text 뿐이다. */
   border-radius: 999px; background: var(--bg-card); color: var(--text);
-  font-size: 13px; line-height: 1.65; transition: background .15s;
+  font-size: 13px; line-height: 1.65;
 }
-.post-tags a:hover { background: var(--bg-card2); }
+/* ⚠️ 올렸을 때 면은 두지 않는다 — 링크가 아니라 라벨이라 누를 것이 없다.
+   (var(--bg-card2) 를 쓰던 규칙을 걷었다.) */
 
 /* 목차 — 자료 상세(.wp-toc-col)와 같은 자리 · 같은 폭 · 같은 모양이다.
    본문 기둥은 가운데 그대로 두고 오른쪽 여백에만 붙는다. 기둥의 오른쪽 끝이
