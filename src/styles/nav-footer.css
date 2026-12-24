@@ -287,9 +287,11 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
   opacity: 0; visibility: hidden; transform: translateY(-8px);
   transition: opacity .18s ease, transform .18s ease, visibility .18s;
   background: #fff;
-  /* 헤더 바에 딱 붙으므로 위쪽은 테두리도 둥근 귀도 두지 않는다 — 창과 바가 한 몸으로 읽힌다.
-     틈이 없으니 메뉴에서 창으로 내려갈 때 :hover 도 끊기지 않는다(다리가 필요 없다). */
-  border: 1px solid var(--ink-200); border-top: 0; border-radius: 0 0 16px 16px;
+  /* 네 귀가 모두 16px 인 한 장의 카드다. 위쪽만 각지게 두었더니(0 0 16 16 · border-top: 0)
+     흰 헤더 바와 만나는 자리에서 옆 테두리가 뚝 끊겨, 창이 위에서 잘린 것처럼 보였다.
+     ⚠️ 창은 헤더의 안쪽 상자 아래끝(69px)에 붙는다 — 둥근 귀 두 곳으로 뒤 바탕이
+        비치지만, 바 바로 밑이라 카드가 바에서 내려온 것으로 읽힌다. */
+  border: 1px solid var(--ink-200); border-radius: 16px;
   box-shadow: 0 18px 48px rgba(22, 32, 44, .14);
   overflow: hidden;
 }
