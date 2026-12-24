@@ -92,21 +92,6 @@
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
 }
-/* 종류 한 마디 — 솔루션 히어로의 태그라인(.ind-hero-bg .ind-eyebrow) · 리소스
-   목록의 자리 이름(.res-card-eyebrow)과 같은 글자값이다. 대제목 위 한 줄이라는
-   자리도 같다.
-   전에는 「리소스 / 자료」로 갈라 둘 다 링크였다(.wp-crumb). 목록의 종류 탭이
-   없어진 뒤로 갈 곳이 사라져, 구분선도 링크도 걷고 라벨만 남겼다.
-   ⚠️ 공통 .ind-eyebrow(12px 대문자 브랜드색)가 아니다. 과제별 · 산업별 페이지는
-      .ind-hero-bg 로 한 번 더 덮어써서 20px / 600 회색 문장체를 쓴다 —
-      화면에 그려지는 값은 이쪽이다.
-   ⚠️ 행간 1 로 눌러 상자를 글자에 맞춘다. 그래야 margin-bottom 43px 이 실제
-      글줄 사이(44px)를 말한다. */
-.wp-kind {
-  margin: 0 0 43px;
-  font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: -0.2px;
-  line-height: 1; text-transform: none; color: var(--text-muted);
-}
 /* 대제목 — 솔루션 히어로(.ind-hero-bg h1)와 같은 값이다.
    45 -> 54px 로 한 단 커지고 굵기는 700 -> 600 으로 내린다.
    ⚠️ 자간은 px 가 아니라 em 이다(-0.8px -> -0.03em). px 로 박으면 좁은 폭에서
@@ -170,11 +155,18 @@
    요약 카드는 두 백서가 함께 쓴다.
    값은 사이트 공통 카드(.ind-card)와 같다 — 테두리 #e3e7ec, 라운드 12px. */
 .wp-article .wp-summary {
-  background: #f6f8fa; border: none; border-radius: var(--radius, 12px);
+  /* 면을 깔지 않는다 — 본문과 같은 바탕 위에 글만 선다. 테두리 · 라운드도
+     함께 뺀다(면이 없으면 라운드는 그릴 데가 없고, 테두리만 남으면 카드가
+     다시 생긴다). 안여백은 그대로 두어 위아래 숨과 들여쓰기를 지킨다. */
+  background: none; border: none; border-radius: 0;
   /* 눈에 보이는 위아래 숨을 절 머리 띠와 같게 맞춘다(위 28 · 아래 26).
      안여백을 같은 25px으로 두면 줄 간격 2가 만드는 여유(위아래 6px 안팎)
      때문에 이 카드만 더 벌어져 보였다 — 그만큼 빼서 22 / 20으로 둔다. */
-  padding: 22px 30px 20px; margin: 0;
+  /* 양옆 안여백은 0 이다 — 면이 없어진 뒤로는 30px 이 「카드 안쪽」이 아니라
+     그냥 들여쓰기로 보여, 요약만 본문보다 안으로 들어가 있었다.
+     가운뎃점이 본문 목록(.wp-md li::before)과 같은 왼쪽 끝에 선다.
+     위아래는 그대로 둔다 — 앞뒤 글과의 숨이다. */
+  padding: 22px 0 20px; margin: 0;
 }
 /* 글자값은 /why-refinery 흐름 카드(.wr-story li)와 같게 맞춘다 —
    15px / 행간 1.7 / #7E8A98, 점 3px 하늘색, 점과 글 사이 8px(15px 본문에서
@@ -183,12 +175,27 @@
   /* 줄 간격만 흐름 카드(1.7)보다 넓은 2다 — 네 항목이 gap 없이 붙어 있어
      여기서는 더 벌려야 한 덩어리로 뭉치지 않는다. */
   font-size: 15px; line-height: 2; color: #7e8a98;
-  padding-left: 12px;
+  /* 점 → 글 사이는 문서 사이트와 같은 14px 이다(전 12px). */
+  padding-left: 14px;
 }
-/* 점은 첫 줄 글자의 세로 가운데에 놓는다. 줄 간격을 1.7에서 2로 넓히면서
-   고정값(11px)이 위로 떠 보였다 — 줄 높이의 절반(0.5lh)에 점 반지름을 뺀다. */
+/* 가운뎃점은 사용자 문서 사이트(/docs/*)의 본문 목록과 같은 한 벌이다 —
+   그려 넣은 동그라미가 아니라 글자 「•」다. 값은 그쪽 원본 그대로:
+     content "•" · Roboto · 1.25em · 400 · line-height 1lh · currentColor
+     left calc(2.5px - 0.1675em) · top 0
+   ⚠️ left 의 em 은 ::before 자신의 글자 크기(1.25em)에 걸린다 — 15px 본문에서
+      1.25em = 18.75px 이라 left 는 약 -0.64px 이 된다. 글자 「•」의 왼쪽
+      여백(side bearing)을 되물려 잉크가 0 에서 시작하게 하는 값이다.
+   ⚠️ 색은 글과 같은 currentColor 다. 전에는 하늘색 3px 동그라미였다.
+   ⚠️ 글 시작은 li 의 padding-left 14px — 문서 사이트와 같다(전 12px).
+   ⚠️ 문서 사이트는 ul 에 padding-left 10px 을 더 주어 목록 전체를 들여쓴다.
+      여기서는 넣지 않는다 — 요약은 본문 기둥 왼쪽 끝에 맞아야 한다. */
 .wp-article .wp-summary li::before {
-  left: 1px; top: calc(0.5lh - 1.5px); width: 3px; height: 3px; background: #76a6d7;
+  content: "•";
+  left: calc(2.5px - 0.1675em); top: 0;
+  width: auto; height: auto; background: none; border-radius: 0;
+  font-family: "Roboto", sans-serif;
+  font-size: 1.25em; font-weight: 400; line-height: 1lh;
+  color: currentColor;
 }
 /* 굵기만 다르고 색은 본문과 같게 둔다 — 강조가 색까지 바뀌면 목록 안에서
    두 가지 글자색이 섞여 흐름 카드와 달라 보인다.
@@ -247,21 +254,24 @@
      맞췄는데, 솔루션은 절마다 그림 · 카드가 들어차 그 공백이 쉼으로 읽히지만
      자료는 글만 이어져 끊긴 것처럼 보였다. 글 문서의 간격으로 되돌린다. */
   margin-top: 88px; scroll-margin-top: 88px;
-  /* 제목 아래 구분선. 선은 제목 쪽에 붙여(28px) 아래 글과는 벌린다(44px) —
-     위아래를 같게 두면 선이 어느 쪽 것인지 흐려진다.
-     ⚠️ 블로그 글(.post-body h2)은 선을 제목 '위'에 긋는다(border-top).
-        여기는 번호 배지가 절의 시작을 이미 알리므로 선을 아래에 둬서
-        제목 한 벌(배지 + 제목)을 묶는 쪽으로 쓴다. */
-  padding-bottom: 28px; border-bottom: 1px solid var(--border);
-  /* 선과 첫 문단 사이 44px — .ind-head 의 margin-bottom 과 같다. */
-  margin-bottom: 44px;
+  /* 제목 아래 구분선은 긋지 않는다. 절의 시작은 번호 배지가 이미 알리고,
+     절 사이 88px 의 공백이 경계 노릇을 한다.
+     ⚠️ 선이 있을 때의 28(선까지) + 44(선에서 글까지) = 72px 을 그대로 두면
+        제목만 허공에 뜬다. 한 값 32px 으로 합친다 — 제목 → 첫 문단. */
+  padding-bottom: 0; border-bottom: none;
+  margin-bottom: 32px;
   /* 번호를 제목 위에 올린다. 솔루션 섹션 머리도 번호가 제목 위에 선다. */
   display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
   /* 글자값은 솔루션의 섹션 제목(.ind-page .ind-head h2) 그대로다.
      ⚠️ industry.css 의 바탕값(.ind-head h2, 38px)이 아니라 솔루션 페이지가
         덮어쓰는 쪽을 본다 — 화면에 보이는 건 45px 이다.
      ⚠️ 자간은 em 이 아니라 px 다. 저쪽이 px 로 박아 두었으므로 같이 간다. */
-  font-size: clamp(28px, 4vw, 45px); font-weight: 600;
+  /* 45 -> 36px. 45px 은 쪽 대제목(.wp-title 54px)과 거의 맞먹어, 절이 열릴
+     때마다 제목이 한 번 더 서는 것처럼 보였다. 이제 54 - 36 - 18(h3) 로
+     세 단이 또렷하게 내려간다.
+     ⚠️ clamp 의 가운뎃값도 함께 내린다(4vw -> 3.2vw) — 그대로 두면 1125px
+        부터 윗값에 닿아, 그 아래 폭에서는 전혀 줄지 않은 것처럼 보인다. */
+  font-size: clamp(26px, 3.2vw, 36px); font-weight: 600;
   letter-spacing: -0.8px; line-height: 1.3; color: var(--text);
 }
 /* 번호 배지 — .ind-sec-label 과 같은 값이다.
@@ -269,8 +279,10 @@
    선은 브랜드색 45% — 꽉 찬 선을 쓰면 글자보다 테가 먼저 보인다. */
 .wp-md h2::before {
   content: counter(wp-sec, decimal-leading-zero);
-  display: inline-block; padding: 7px 16px;
-  font-size: 18px; font-weight: 400; letter-spacing: .08em; line-height: 1;
+  /* 18 -> 15px. 안여백도 같은 비율로 줄인다(7/18 · 16/18 -> 6 · 13) —
+     글자만 줄이면 배지가 혼자 헐렁해진다. */
+  display: inline-block; padding: 6px 13px;
+  font-size: 15px; font-weight: 400; letter-spacing: .08em; line-height: 1;
   color: #3F76AE;
   border: 1px solid rgba(118, 166, 215, 0.45); border-radius: 6px;
 }
