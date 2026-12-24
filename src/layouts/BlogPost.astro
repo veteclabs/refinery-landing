@@ -170,11 +170,10 @@ const jsonLd = {
           {/* 표지에 제목이 올라간 글도 여기 제목을 그대로 보인다. 표지의 글자는
               그림에 가깝고, 글의 대제목은 본문이 시작되는 자리를 알리는 역할이라
               둘은 하는 일이 다르다. (한때 중복으로 보고 감췄다가 되살렸다.) */}
-          {/* 위치 표시 — 블로그 / 글 종류. 종류는 목록의 그 탭으로 바로 간다(#insight 등). */}
-          <nav class="post-crumb" aria-label={lang === 'ko' ? '위치' : 'Breadcrumb'}>
-            <a href={T.base}>{T.blog}</a>
-            {category && <><span aria-hidden="true">/</span>{catSlug ? <a href={`${T.base}#${catSlug}`}>{category}</a> : <span>{category}</span>}</>}
-          </nav>
+          {/* 종류 한 마디만 둔다 — 자료 상세(.wp-kind)와 같은 자리 · 같은 꼴이다.
+              전에는 「블로그 / 인사이트」로 갈라 둘 다 링크였는데, 목록의 종류 탭이
+              없어진 뒤로 갈 곳이 사라졌다. */}
+          {category && <p class="post-kind">{category}</p>}
           <h1>{title}</h1>
           <p class="post-desc">{description}</p>
           <div class="post-meta">

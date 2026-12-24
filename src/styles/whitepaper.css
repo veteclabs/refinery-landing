@@ -90,22 +90,21 @@
 @media (max-width: 900px) {
   .wp-header { padding-top: 118px; }           /* .ind-hero 의 좁은 화면 값과 같다 */
 }
-/* 위치 표시 — 리소스 / 종류. 솔루션 히어로의 태그라인(.ind-hero-bg .ind-eyebrow)과
-   같은 글자값이다. 거기는 라벨 하나고 여기는 링크 둘이지만, 대제목 위 한 줄이라는
-   자리가 같다.
+/* 종류 한 마디 — 솔루션 히어로의 태그라인(.ind-hero-bg .ind-eyebrow) · 리소스
+   목록의 자리 이름(.res-card-eyebrow)과 같은 글자값이다. 대제목 위 한 줄이라는
+   자리도 같다.
+   전에는 「리소스 / 자료」로 갈라 둘 다 링크였다(.wp-crumb). 목록의 종류 탭이
+   없어진 뒤로 갈 곳이 사라져, 구분선도 링크도 걷고 라벨만 남겼다.
    ⚠️ 공통 .ind-eyebrow(12px 대문자 브랜드색)가 아니다. 과제별 · 산업별 페이지는
       .ind-hero-bg 로 한 번 더 덮어써서 20px / 600 회색 문장체를 쓴다 —
       화면에 그려지는 값은 이쪽이다.
    ⚠️ 행간 1 로 눌러 상자를 글자에 맞춘다. 그래야 margin-bottom 43px 이 실제
       글줄 사이(44px)를 말한다. */
-.wp-crumb {
-  display: flex; align-items: center; gap: 8px; margin-bottom: 43px;
+.wp-kind {
+  margin: 0 0 43px;
   font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: -0.2px;
   line-height: 1; text-transform: none; color: var(--text-muted);
 }
-.wp-crumb a { transition: color .15s; }
-.wp-crumb a:hover { color: var(--text); }
-.wp-crumb span[aria-hidden] { opacity: .5; }
 /* 대제목 — 솔루션 히어로(.ind-hero-bg h1)와 같은 값이다.
    45 -> 54px 로 한 단 커지고 굵기는 700 -> 600 으로 내린다.
    ⚠️ 자간은 px 가 아니라 em 이다(-0.8px -> -0.03em). px 로 박으면 좁은 폭에서

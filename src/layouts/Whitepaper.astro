@@ -84,12 +84,10 @@ const hasToc = toc.length >= 3;
                 풀어 두면 표지 상자가 넉 줄에 걸쳐(grid-row 1 / -1) 제 높이를
                 줄마다 나눠 주어, 눈썹과 대제목 사이가 벌어진다. */}
             <div class="wp-header-main">
-              {/* 위치 표시 — 리소스 / 종류. 종류는 목록의 그 탭으로 바로 간다. */}
-              <nav class="wp-crumb" aria-label={ko ? '위치' : 'Breadcrumb'}>
-                <a href={blogBase(lang)}>{T.home}</a>
-                <span aria-hidden="true">/</span>
-                <a href={`${blogBase(lang)}#resource`}>{d.kind}</a>
-              </nav>
+              {/* 종류 한 마디만 둔다. 전에는 「리소스 / 자료」로 갈라 둘 다 링크였는데,
+                  목록의 종류 탭이 없어진 뒤로 갈 곳이 사라졌다 — 구분선도 링크도
+                  걷고 라벨만 남긴다. */}
+              <p class="wp-kind">{d.kind}</p>
               <h1 class="wp-title" set:html={d.title}></h1>
             {/* 머리말의 아랫단 — 부제 · 날짜 줄을 위아래 선이 감싼다.
                 두 선 모두 본문 기둥의 세로선에서 시작해 칸 끝까지 간다. */}

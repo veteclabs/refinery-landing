@@ -411,11 +411,14 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 
 /* ── 2026-10 개편: 위치 표시 · 태그 · 목차 · 다른 글 (sionic.ai/blog 글 상세 구성을 참고) ── */
 
-/* 위치 표시 — 블로그 / 글 종류. 대제목 위 한 줄. */
-.post-crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; color: var(--text-muted); }
-.post-crumb a { transition: color .15s; }
-.post-crumb a:hover { color: var(--text); }
-.post-crumb span[aria-hidden] { opacity: .5; }
+/* 종류 한 마디 — 자료 상세(.wp-kind)와 같은 자리 · 같은 꼴이다.
+   전에는 「블로그 / 인사이트」로 갈라 둘 다 링크였다(.post-crumb). */
+.post-kind {
+  margin: 0 0 16px;
+  font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; letter-spacing: -0.2px;
+  line-height: 1; color: var(--text-muted);
+}
+
 
 /* 태그 — 날짜 줄 아래. 누르면 목록 검색(#q=태그)으로 간다. */
 .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; list-style: none; }
