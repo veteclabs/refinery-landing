@@ -41,9 +41,25 @@ const home = lang === 'en' ? '/en' : '/';
                       <div class="mm-col mm-col--cards">
                         <div class="mm-col-title">{g.title}</div>
                         <div class="mm-topics">
-                          {g.items.map((it) => (
-                            <a class="mm-topic" href={it.href}>{it.label}</a>
-                          ))}
+                          {g.items.map((it) => {
+                            /* 표지 그림 — public/nav-topics/topic-<슬러그>-light.svg.
+                               슬러그는 주소의 마지막 칸이다(/industrial-ai · /en/industrial-ai
+                               둘 다 industrial-ai). 셋뿐이라 목록으로 못 박는다 —
+                               주소가 바뀌면 그림이 조용히 사라지는 대신 여기서 걸린다.
+                               ⚠️ light 를 쓴다. 테마는 OS 설정이 아니라 놓이는 면의 밝기로
+                                  고른다 — 카드 면이 흰색이다. */
+                            const slug = (it.href || '').split('/').filter(Boolean).pop();
+                            const hasArt = ['industrial-ai', 'energy-management', 'production-management'].includes(slug);
+                            return (
+                              <a class="mm-topic" href={it.href}>
+                                {hasArt && (
+                                  <img class="mm-topic-art" src={`/nav-topics/topic-${slug}-light.svg`}
+                                       width="468" height="132" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                                )}
+                                <span class="mm-topic-name">{it.label}</span>
+                              </a>
+                            );
+                          })}
                         </div>
                       </div>
                     ) : !g.items.some((it) => it.icon) ? (
