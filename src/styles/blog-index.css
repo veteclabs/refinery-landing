@@ -357,4 +357,10 @@
      가운데 걸치기는 포기한다(잘려서 0.5px 만 남는 것보다 낫다). */
   .bi-tabs { overflow-x: auto; scrollbar-width: none; }
   .bi-tab.is-active::after { bottom: 0; }
+  /* RSS 는 내지 않는다. 390px 화면에서 탭 줄이 49px 넘쳐 「RSS 구독」이 25px
+     잘려 보였다 — 가로로 스크롤하면 나오지만 첫 화면에서 반쯤 잘린 글자가
+     먼저 눈에 든다. 빼고 나면 다섯 탭이 한 줄에 들어간다.
+     ⚠️ 피드 주소(/rss.xml)는 그대로다. 430px 부터는 잘리지 않지만, 좁은 면
+        전체에서 한 가지 모습이어야 해서 900px 아래를 모두 집는다. */
+  .bi-rss { display: none; }
 }
