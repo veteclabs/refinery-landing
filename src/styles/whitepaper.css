@@ -57,7 +57,13 @@
    맞춰 뒀으나 머리말과 본문이 끊겨 보여 110px 로 좁혔다. */
 /* 아래 110 -> 80px. 대제목에서 구분선까지가 80px 이라 같은 값으로 맞춘다 —
    머리 블록 안팎이 같은 숨을 쉰다. */
-.wp-header { padding: 180px 0 0; margin-bottom: 80px; }
+/* 위 180px 에 63px 을 더해 대제목을 리소스 목록(/blog)의 대제목과 같은 높이에
+   세운다. 그쪽은 같은 180px 위에 눈썹 한 줄(.ind-eyebrow)을 얹고 있어
+   — 글자 clamp(15px, 1.4vw, 20px) · 행간 1 · 아래 43px — 대제목이 그만큼
+   내려와 있다. 여기는 그 한 줄을 두지 않으므로 자리만 그대로 비워 둔다.
+   ⚠️ 눈썹 글자가 폭을 따라 줄어드니 고정 63px 이 아니라 같은 clamp 을 쓴다.
+      1600px 에서 20 + 43 = 63px, 900px 아래에서는 15 + 43 = 58px 이다. */
+.wp-header { padding: calc(180px + clamp(15px, 1.4vw, 20px) + 43px) 0 0; margin-bottom: 80px; }
 /* 머리말 — 한 줄로 쌓는다.
    눈썹 · 대제목은 칸의 왼쪽 선(헤더 로고와 같은 선)에서,
    부제 · 날짜 줄 · 구분선은 본문 기둥과 같은 세로선(25% + 7px)에서 시작한다.
@@ -128,15 +134,29 @@
      (100% - 28px) / 2 를 가운데에 둔다. 1600px 칸에서 738px, 왼쪽 끝도 본문과
      같은 선이다. 표지가 머리말 안에 있어도 본문 기둥 위에 바로 얹힌 것처럼 선다. */
   max-width: calc((100% - 28px) / 2); margin: 56px auto 0;
+  /* 아래 구분선 — 본문 기둥과 같은 폭이다. 그래서 머리 칸(칸 끝까지 가는
+     부제 줄 위 선)이 아니라 표지 자신에게 긋는다. 선까지의 숨은 표지 위
+     여백(56px)과 같게 둔다. */
+  padding-bottom: 56px; border-bottom: 1px solid var(--border);
 }
-@media (max-width: 900px) { .wp-cover { max-width: none; margin-top: 40px; } }
+/* 선 아래 숨도 같은 56px — 그러려면 머리말 아래 여백(80px)을 줄여야 한다.
+   표지가 있는 자료에만 건다. 표지가 없는 자료는 부제 · 날짜 줄이 머리말의
+   끝이라 80px 그대로다. */
+.wp-header:has(.wp-cover) { margin-bottom: 56px; }
+/* 좁은 면에서는 세 간격이 모두 40px 이다(부제 → 표지 · 표지 → 선 · 선 → 본문). */
+@media (max-width: 900px) {
+  .wp-cover { max-width: none; margin-top: 40px; padding-bottom: 40px; }
+  .wp-header:has(.wp-cover) { margin-bottom: 40px; }
+}
 
 /* ───────── 목차 — 오른쪽 여백 ─────────
    본문 기둥은 가운데 그대로 두고 남는 오른쪽 여백에만 붙는다.
    기둥 폭이 (100% - 28)/2 이고 가운데 정렬이라 기둥의 오른쪽 끝은 75% - 7px 다.
-   거기서 88px 띄워 75% + 81px 에서 시작한다(32 · 64px 일 때는 본문에 붙어 보였다).
-   폭은 남는 자리(100% - (75% + 81px) = 25% - 81px)를 넘지 않는다 — 1600px 칸에서
-   319px 이라 260px 상한이 그대로 산다. */
+   거기서 117px 띄워 75% + 110px 에서 시작한다(32 · 64 · 88px 일 때는 본문에
+   붙어 보였다).
+   폭은 남는 자리(100% - (75% + 110px) = 25% - 110px)를 넘지 않는다 — 1600px
+   칸에서 266px 이라 260px 상한이 아직 산다. 더 벌리면 목차가 좁아지기
+   시작하고(116px 부터), 지금도 영문은 일곱 중 넷이 두 줄이다. */
 .wp-toc-col { display: none; }
 @media (min-width: 1280px) {
   /* 기준 상자는 머리말 아래의 .wp-body 다 — 셸에 매달면 목차가 머리말 옆으로 올라간다. */
@@ -146,7 +166,7 @@
     /* 폭 200 -> 260px. 긴 항목(「데이터에 의미를 부여하는 온톨로지」)이 두 줄로
        감겨 번호 없는 목록이 읽기 어려웠다. 남는 자리(25% - 57px = 1600px 칸에서
        343px)를 넘지 않으므로 본문에 닿지 않는다. */
-    left: calc(75% + 81px); width: min(260px, calc(25% - 81px));
+    left: calc(75% + 110px); width: min(260px, calc(25% - 110px));
   }
   .wp-toc-inner { position: sticky; top: 110px; }
 }
@@ -296,17 +316,24 @@
 /* 문단 사이 29px = 본문 한 줄 높이. 15px일 때는 줄 간격(29px)보다 좁아
    문단이 바뀌어도 줄바꿈처럼 보였다. 빈 줄 하나만큼 벌린다. */
 .wp-md p { margin-top: 29px; font-size: 16px; line-height: 1.82; color: #22303F; }
-/* 표식만 요약 카드와 같은 하늘색 점으로 바꾼다 — 글자값(16px · 행간 1.7 · #22303F)은
-   본문 그대로 둔다. 기본 disc를 끄고 같은 방식으로 직접 그린다. */
+/* 표식은 사용자 문서 사이트(/docs/*)의 본문 목록과 같은 한 벌이다 — 요약과도
+   같다. 그려 넣은 하늘색 동그라미가 아니라 글자 「•」이고, 색은 글과 같다.
+   글자값(16px · 행간 1.7 · #22303F)은 본문 그대로다.
+   ⚠️ left 의 em 은 ::before 자신의 글자 크기(1.25em = 20px)에 걸린다 —
+      16px 본문에서 약 -0.85px 이 된다. 글자 「•」의 왼쪽 여백을 되물려
+      잉크가 0 에서 시작하게 하는 값이다. */
 .wp-md ul { margin-top: 14px; padding-left: 0; list-style: none; }
 .wp-md li {
-  position: relative; padding-left: 12px;
+  /* 점 → 글 사이 14px — 문서 사이트와 같다(전 12px). */
+  position: relative; padding-left: 14px;
   font-size: 16px; line-height: 1.7; color: #22303F; margin-top: 7px;
 }
 .wp-md li::before {
-  content: ''; position: absolute;
-  left: 1px; top: calc(0.5lh - 1.5px);
-  width: 3px; height: 3px; border-radius: 50%; background: #76a6d7;
+  content: "•"; position: absolute;
+  left: calc(2.5px - 0.1675em); top: 0;
+  font-family: "Roboto", sans-serif;
+  font-size: 1.25em; font-weight: 400; line-height: 1lh;
+  color: currentColor;
 }
 /* 본문 강조도 요약 카드와 같은 형광펜 면을 깐다 — 값이 모두 같다.
    색은 본문과 같게 두고 굵기(600)와 면으로만 구분한다. 안여백이 0이라
