@@ -343,11 +343,17 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    밑줄 굵기 · 자리는 Pretendard 400 의 값을 직접 적은 것이다(문서 쪽 주석 참고) —
       auto 로 두면 첫 글꼴에 따라 두께와 높이가 달라진다. */
 .post-body a {
-  color: #3F76AE; font-weight: 400;
+  /* 브랜드 하늘색 #76A6D7 이다(문서 사이트는 한 단 짙은 #3F76AE 를 쓴다 —
+     거기는 링크가 많아 색만으로도 무거워지는 쪽이었다).
+     ⚠️ 흰 면에서 2.56:1 이라 색만으로는 링크인 줄 알기 어렵다 — 그 몫은
+        밑줄이 맡는다. 밑줄을 걷으려면 색부터 다시 봐야 한다.
+     올리면 한 단 짙어진다(#5A8FC5 — 흰 면에서 3.72:1). 굵기는 그대로 400 이다. */
+  color: #76A6D7; font-weight: 400;
   text-decoration-line: underline; text-decoration-color: currentColor;
   text-decoration-thickness: 0.068em; text-underline-offset: 0.178em;
+  transition: color .15s;
 }
-.post-body a:hover { color: #3F76AE; font-weight: 600; }
+.post-body a:hover { color: #5A8FC5; }
 /* 목록 — 사용자 문서 사이트(/docs/*)와 같은 한 벌이다. 표식은 그려 넣은
    하늘색 3px 동그라미가 아니라 글자 「•」이고, 색은 글과 같다.
    목록 전체를 10px 들여쓰고(문단은 기둥 왼쪽 끝에 그대로 선다), 점 → 글은
@@ -358,7 +364,10 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
       0 에서 시작하게 하는 값이다. */
 .post-body ul { margin-top: 16px; padding-left: 10px; list-style: none; }
 .post-body ol { margin-top: 16px; padding-left: 24px; }
-.post-body li { font-size: 16px; line-height: 1.7; color: #22303F; margin-top: 7px; }
+/* ⚠️ 항목 사이 7px 은 li + li 에 건다 — 모든 li 에 걸면 첫 항목에도 붙어
+   문단에서 목록까지가 16 + 7 = 23px 이 된다(문서 사이트는 16px 이다). */
+.post-body li { font-size: 16px; line-height: 1.7; color: #22303F; }
+.post-body li + li { margin-top: 7px; }
 .post-body ul > li { position: relative; padding-left: 14px; }
 .post-body ul > li::before {
   content: "•"; position: absolute;
@@ -508,6 +517,10 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 .post-toc nav, .post-toc { border: none; }
 .post-toc ol { display: grid; gap: 2px; margin: 0; padding-left: 0; list-style: none; }
 .post-toc li { font-size: 14.5px; line-height: 1.5; }
+/* ⚠️ margin-top 을 0 으로 못 박는다. 목차가 .post-body 안에 있어 본문 목록의
+   항목 사이(7px)를 물려받으면 ol 의 gap 2px 에 더해져 9px 이 된다.
+   .post-body li + li(클래스 1 · 요소 2)를 이기려면 클래스가 둘이어야 한다. */
+.post-body .post-toc li { margin-top: 0; }
 .post-toc a {
   display: block; position: relative; padding: 7px 0 7px 14px;
   color: #494F57; word-break: keep-all; text-decoration: none; transition: color .15s;
