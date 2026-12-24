@@ -133,6 +133,19 @@
 /* 구분 막대 — 리소스 목록(.blog-meta-bar)과 같은 13px 다. 줄이 center 라 보정이 없다. */
 .wp-bar { width: 1px; height: 13px; background: currentColor; opacity: .35; display: inline-block; flex: none; }
 
+/* 표지 — 부제 · 날짜 줄 밑, 본문 위. 마크업 · 클래스는 리소스 목록의 자료 카드
+   (ResourceCard)를 그대로 가져왔고, 비율 · 둥글기 · 표지 안 글자는 res-card.css
+   가 쥔다. 칸이 넓어진 만큼 cqw 로 잡힌 값들이 함께 커진다.
+   ⚠️ 위아래 여백만 여기서 잡는다 — 목록에서는 .res-thumb 에 margin-bottom 28px
+      이 붙어 있는데, 여기서는 아래를 머리말의 margin-bottom 80px 이 맡는다. */
+.wp-cover {
+  /* 폭 · 자리는 본문 기둥(.wp-body .wp-article)과 같은 식이다 — 글 상자 안에서
+     (100% - 28px) / 2 를 가운데에 둔다. 1600px 칸에서 738px, 왼쪽 끝도 본문과
+     같은 선이다. 표지가 머리말 안에 있어도 본문 기둥 위에 바로 얹힌 것처럼 선다. */
+  max-width: calc((100% - 28px) / 2); margin: 56px auto 0;
+}
+@media (max-width: 900px) { .wp-cover { max-width: none; margin-top: 40px; } }
+
 /* ───────── 목차 — 오른쪽 여백 ─────────
    본문 기둥은 가운데 그대로 두고 남는 오른쪽 여백에만 붙는다.
    기둥 폭이 (100% - 28)/2 이고 가운데 정렬이라 기둥의 오른쪽 끝은 75% - 7px 다.

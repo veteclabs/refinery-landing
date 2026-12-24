@@ -22,8 +22,15 @@ import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { blogBase, readingMinutes } from '../utils/blog';
+import { coverTone } from '../utils/cover-tone';
+import BrandLogo from '../components/BrandLogo.astro';
 import { formatDateKo } from '../utils/date';
 import '../styles/industry.css';
+/* 표지는 리소스 목록의 자료 카드와 같은 규칙을 쓴다 — 감싸개에 .res-page.blog-list
+   를 함께 주어 그쪽 스코프의 규칙(밝은 표지의 글자색 · 그래픽 자리 등)까지 걸리게
+   한다. 두 파일을 다 들여온다. */
+import '../styles/res-card.css';
+import '../styles/blog-card.css';
 import '../styles/whitepaper.css';
 
 interface Props { entry: CollectionEntry<'whitepapers'>; headings: MarkdownHeading[] }
@@ -106,6 +113,29 @@ const hasToc = toc.length >= 3;
                   <i class="ph ph-link" aria-hidden="true"></i><span>{T.copy}</span>
                 </button>
             </div>
+            {/* 표지 — 부제 · 날짜 줄 밑, 본문 위. 목록 카드(ResourceCard)의 자료
+                표지와 같은 마크업 · 같은 클래스다. 칸이 넓어진 만큼 표지 안 글자 ·
+                여백이 함께 커진다(res-card.css 가 전부 cqw 로 잡는다).
+                ⚠️ .res-page.blog-list 바깥이라 blog-card.css 는 걸리지 않는다 —
+                   표지 모양은 res-card.css 한 곳이 쥔다. */}
+            {d.coverGraphic && (
+              <div class="wp-cover res-page blog-list">
+              <div class="res-thumb is-empty" data-tone={coverTone(d.coverColor)} style={`--cover-bg: ${d.coverColor}`}>
+                <img class="res-cover-graphic" src={d.coverGraphic} alt="" aria-hidden="true" draggable={false}
+                     width="1400" height="875"
+                     style={`--g-w: ${d.coverGraphicW ?? 100}cqw; --g-x: ${d.coverGraphicX ?? 0}cqw; --g-cy: ${d.coverGraphicCy ?? 0.5}`}
+                     loading="eager" fetchpriority="high" decoding="async" />
+                <div class="res-cover">
+                  <strong class="res-cover-line" set:html={d.coverTitle}></strong>
+                  <span class="res-cover-meta"><span class="res-cover-kind">{d.kind}</span></span>
+                </div>
+                <div class="res-cover-foot-box">
+                  <span class="res-foot-cell"><BrandLogo class="res-foot-logo" /></span>
+                  <span class="res-foot-cell res-foot-topic">{d.topic}</span>
+                </div>
+              </div>
+              </div>
+            )}
             </div>
           </div>
         </header>
