@@ -41,7 +41,7 @@
 /* 글은 격자 카드보다 한 단 크다 — 칸이 738px 로 넓어 같은 크기면 작아 보인다. */
 .blog-list .bi-feature-grid .res-card h3 { font-size: clamp(19px, 1.9vw, 24px); font-weight: 600; }
 .blog-list .bi-feature-grid .res-card > p { font-size: 16px; max-width: 85%; }
-.blog-list .bi-feature-grid .blog-meta { font-size: 16px; margin-top: 14px; gap: 12px; }
+.blog-list .bi-feature-grid .blog-meta { font-size: 17px; font-weight: 300; margin-top: 22px; gap: 12px; }
 .blog-list .bi-feature-grid .blog-meta-bar { height: 13px; }
 @media (max-width: 900px) {
   .bi-featured { padding-top: 40px; }
@@ -104,14 +104,20 @@
       이 값보다 넓다. 바탕값 10px 에서 4px 으로 내렸다. */
 /* 날짜 · 구분 막대 · 종류 사이를 벌린다 — 바탕값 6px 은 글자가 커진 뒤로
    셋이 한 덩어리로 붙어 보였다. 양쪽 6px 씩이라 막대 좌우가 12px 이다.
-   소제목과의 사이도 4 -> 14px 으로 벌린다 — 둘 다 15px 이라 붙여 두면
-   날짜 줄이 소제목의 셋째 줄처럼 읽힌다.
+   소제목과의 사이도 4 -> 14 -> 22px 으로 벌린다 — 둘 다 16px 이라 붙여 두면
+   날짜 줄이 소제목의 다음 줄처럼 읽힌다. 소제목이 한 줄로 끊긴 뒤로 둘이
+   더 가까워 보여 한 번 더 벌렸다.
    ⚠️ 소제목의 행간(1.7)이 글자 아래로 빈칸을 남기므로 눈에 보이는 사이는
       이 값보다 넓다. */
-.blog-list .bi-cat .blog-meta { font-size: 16px; margin-top: 14px; gap: 12px; }
+.blog-list .bi-cat .blog-meta { font-size: 17px; font-weight: 300; margin-top: 22px; gap: 12px; }
 .blog-list .bi-cat .blog-meta-bar { height: 13px; }
 
 
+/* 대제목에서 소제목까지. 공통값 5px(res-card.css 의 h3 margin-bottom)에서 0 으로.
+   ⚠️ 0 이어도 눈에 보이는 사이는 남는다 — 대제목 행간(1.65)이 글자 아래로
+      약 7px, 소제목 행간(1.5)이 글자 위로 약 4px 의 빈칸을 두기 때문이다.
+   ⚠️ .blog-list 안에서만 바꾼다 — 공통값은 자료실 카드가 함께 쓴다. */
+.blog-list .res-card h3 { margin-bottom: 0; }
 /* 표지에서 대제목까지. 공통값 18px 에서 넓힌다(res-card.css 의 .res-thumb).
    ⚠️ .blog-list 안에서만 바꾼다 — 공통 규칙은 자료실 카드가 함께 쓴다.
       대표 자리 · 격자가 같은 값이라 한 줄로 족하다. */
