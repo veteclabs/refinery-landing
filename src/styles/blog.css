@@ -399,7 +399,6 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    ⚠️ 900px 아래에서는 대표 격자가 한 줄로 접혀 카드가 칸을 다 쓴다.
       기둥도 함께 폭 제한을 푼다. */
 .post-shell .post { min-width: 0; max-width: calc((100% - 28px) / 2); margin: 0 auto; }
-@media (max-width: 900px) { .post-shell .post { max-width: none; } }
 /* 링크로 절에 바로 들어올 때 고정 헤더에 가려지지 않게 한다. */
 .post-body h2, .post-body h3 { scroll-margin-top: 90px; }
 
@@ -408,6 +407,12 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
   .post-shell { grid-template-columns: 1fr; gap: 0; }
   .post-shell .post { max-width: calc((100% - 28px) / 2); margin: 0 auto; }
 }
+/* ⚠️ 이 줄은 위 1040px 블록보다 '뒤'에 있어야 한다. 미디어 쿼리는 특정도를
+   올리지 않아, 앞에 두면 1040px 블록이 폭 제한을 다시 걸어 이긴다 — 390px
+   화면에서 본문 기둥이 157px(칸의 절반에서 또 절반)으로 눌리고 오른쪽으로
+   밀려 있었다. 자료 쪽(.wp-body .wp-article)은 같은 구조인데 순서가 맞아
+   멀쩡했다. */
+@media (max-width: 900px) { .post-shell .post { max-width: none; } }
 
 /* ── 2026-10 개편: 위치 표시 · 태그 · 목차 · 다른 글 (sionic.ai/blog 글 상세 구성을 참고) ── */
 
