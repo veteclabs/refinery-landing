@@ -195,13 +195,22 @@ img { max-width: 100%; height: auto; }
   white-space: nowrap;
   /* 면 없이 테두리만 — 목록 카드와 같은 규칙이다(선은 글자색과 같다). */
   color: #fff; background: none;
-  border: 1px solid currentColor; border-radius: .4286em;
+  /* 테두리는 border 가 아니라 안쪽 그림자로 그린다.
+     ⚠️ border-width 는 0 이 아닌 값을 1px 밑으로 그리지 않는다 — 비례값
+        0.107em(390px 화면에서 0.34px)을 줘도 1px 로 올려 그린다. 글자가
+        3.2px 까지 줄어든 좁은 면에서 선만 남아 굵어 보였다(11% -> 31%).
+        inset box-shadow 는 그 올림을 받지 않아 소수점 두께로 그려진다.
+     ⚠️ 그림자는 자리를 먹지 않으므로 안여백에서 빼지 않는다 — border 를
+        쓰던 시절의 'calc(… - 1px)' 가 없다. 보이는 상자 크기는 같다. */
+  --lb-bw: .107em;
+  border: none; border-radius: .4286em;
+  box-shadow: inset 0 0 0 var(--lb-bw) currentColor;
   /* ⚠️ 위아래 안여백이 0.057em 씩 어긋나 있다 — 보정값이다. 한글 글자는
      글줄 상자 안에서 위로 치우쳐 앉아, 위아래를 같게 두면 글자가
      상자 가운데보다 0.5px 쯤 위에 선다(9.4px 글자 · 23px 상자에서 실측
      -0.54px). 그만큼을 위에 더하고 아래에서 뺀다 — 상자 높이는 그대로다.
      em 이라 라벨이 커지고 작아져도 비율이 따라온다. */
-  padding: calc(0.5em - 1px + 0.057em) calc(1.0em - 1px) calc(0.5em - 1px - 0.057em);
+  padding: calc(0.5em + 0.057em) 1.0em calc(0.5em - 0.057em);
 }
 .post-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .post-cover-meta {
   position: absolute; left: 6.961cqw; bottom: 6.497cqw;
@@ -263,7 +272,8 @@ img { max-width: 100%; height: auto; }
 /* 표지 오른쪽 위 리파이너리 심볼 — 목록 카드(.res-cover-mark)와 같은 자리다. */
 .post-cover-mark {
   position: absolute; top: 6.497cqw; right: 6.497cqw;
-  width: max(14px, 3.944cqw); height: auto; color: #fff;
+  /* 바닥값 없이 비율만 — 목록 카드(.res-cover-mark)와 같다. */
+  width: 3.944cqw; height: auto; color: #fff;
 }
 /* 행간은 목록 카드(.res-cover-line)와 같은 1.4 다. */
 /* 대제목 600 — 목록 카드와 같다(한때 700 이었다). */
@@ -684,7 +694,13 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 .post-toc-fold ol { padding: 0 18px 14px 36px; }
 .post-toc-fold li { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 .post-toc-fold a:hover { color: var(--text); }
+/* 접는 목차는 1280px 아래에서만 나온다 — 그 위에서는 본문 오른쪽 목차가 있다. */
 @media (min-width: 1280px) { .post-toc-fold { display: none; } }
+/* ⚠️ 좁은 면에서는 아예 내지 않는다. 글 한 편의 절이 네댓이라 목차가 하는
+   일이 적은데, 접힌 채로도 머리말과 본문 사이에 한 줄을 더 밀어 넣었다.
+   901~1279px(태블릿 · 작은 노트북)에서는 그대로 둔다 — 거기는 오른쪽 목차가
+   들어갈 자리가 없다. */
+@media (max-width: 900px) { .post-toc-fold { display: none; } }
 
 /* 밝은 밑색 표지(가이드)는 면이 민짜라 비어 보인다 — 그래픽 대신
    밑색(#DCE8F5)을 밝히고

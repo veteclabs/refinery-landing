@@ -223,10 +223,11 @@
      바닥(9px)에 걸려 있었다 — 161px 표지에서 2.00 -> 5.59cqw 로 비율이 거의
      세 배였다. 2cqw x 161 = 3.2px 이라 바닥 5px 도 아직 비율보다 크지만,
      그 아래로는 글자가 뭉개진다. */
-  .blog-list .res-cover-kind,
-  /* ⚠️ 주제는 선택자를 바탕값(res-card.css 의 .res-thumb:has(.thumb-icon)
-     .res-cover-topic — 클래스 넷 몫)보다 길게 적어야 한다. 짧게 쓰면 밀려서
-     바닥 9px 이 그대로 남는다(실제로 그랬다). */
+  /* ⚠️ 종류 · 주제 둘 다 선택자를 바탕값(res-card.css 의
+     .res-thumb:has(.thumb-icon) .res-cover-… — 클래스 넷 몫)보다 길게 적어야
+     한다. 짧게 쓰면 밀려서 바탕값의 바닥(종류 11px · 주제 9px)이 그대로
+     남는다 — 종류(「가이드」)가 실제로 그랬다. */
+  .blog-list .res-thumb:has(.thumb-icon) .res-cover-kind,
   .blog-list .res-thumb:has(.thumb-icon) .res-cover-topic {
     /* 바닥값 없이 비율만 쓴다 — 넓은 화면과 같은 2.00cqw 다(161px 표지에서
        3.2px). max(5px, …) 로 두면 바닥이 걸려 3.11cqw 가 됐다.
@@ -234,15 +235,28 @@
           비율을 지키라는 쪽을 골라 바닥을 걷었다. 안여백 · 둥글기는 em 이라
           글자를 따라 함께 줄어든다. */
     font-size: 2cqw;
-    padding: calc(0.5em - 1px) calc(0.7em - 1px);
+    padding: 0.5em 0.7em;
   }
+  /* 종류는 제 비율(2.6cqw)을 쓴다 — 주제보다 한 단 크다(넓은 화면과 같다). */
+  .blog-list .res-thumb:has(.thumb-icon) .res-cover-kind { font-size: 2.6cqw; }
   /* 자료 표지 하단 주제도 같은 식이다 — 바닥 없이 비율만. */
   .blog-list .res-foot-topic { font-size: 2.3cqw; }
   /* 카드 아래 글 사이도 좁힌다. 표지 → 대제목 28 -> 14px · 소제목 → 날짜
      22 -> 12px. 둘 다 고정값이라 161px 짜리 카드에서는 표지 폭의 17 · 14% 를
      먹어, 넓은 화면(6 · 5%)보다 세 배 가까이 벌어져 보였다. */
+  /* 카드 대제목도 한 줄로 끊고 넘치면 ... 을 붙인다 — 소제목과 같은 규칙이다.
+     161px 칸에서 두 줄 · 세 줄이 되면 카드마다 높이가 달라져 격자가 들쭉날쭉했다.
+     ⚠️ nowrap 은 칸의 min-content 를 밀어 올린다 — 위의 .res-card { min-width: 0 }
+        이 그것을 막고 있다. 그 줄을 지우면 격자가 가로로 터진다. */
+  .blog-list .bi-cat .res-card h3 {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .blog-list .res-thumb { margin-bottom: 14px; }
-  .blog-list .bi-cat .blog-meta { margin-top: 12px; }
+  /* 대표 자리(최신 소식 · 추천)도 같은 값이다 — 좁은 면에서는 대표 카드도
+     한 열이라 격자 카드와 같은 숨을 쉬어야 한다. 전에는 격자만 집어 대표만
+     22px 로 남아 있었다. */
+  .blog-list .bi-cat .blog-meta,
+  .blog-list .bi-feature-grid .blog-meta { margin-top: 12px; }
 }
 /* 대제목 아래 가로 구분선 — 히어로와 대표 카드를 가른다.
    ⚠️ 선은 섹션(.ind-hero)에도 h1 에도 걸지 않고 히어로 칸(.ind-container)의
@@ -264,9 +278,17 @@
    ⚠️ 막대는 탭 줄의 아래 모서리에서 -1px 에 둔다. 줄 바로 밑이 구분선(1px)이라
       그 선을 정확히 가린다. */
 .bi-tabs {
-  display: flex; align-items: center; gap: 28px;
+  /* ⚠️ align-items 는 center 가 아니라 flex-end 다. 줄 안에서 RSS 링크가
+     아이콘(16px) 때문에 탭보다 0.7px 높은데, center 로 두면 탭이 그만큼 위로
+     떠서 고른 탭의 막대가 구분선 위로 0.7px 어긋났다(실측). flex-end 면
+     모두 같은 아래 선에 서고, 막대는 바로 그 선 밑의 구분선에 얹힌다. */
+  display: flex; align-items: flex-end; gap: 28px;
   margin-top: 80px;
-  overflow-x: auto; scrollbar-width: none;
+  /* ⚠️ overflow 는 visible 이다. overflow-x: auto 로 두면 줄 밖으로 나가는 것이
+     전부 잘린다 — 고른 탭의 막대가 구분선에 걸치려고 아래로 1.5px 나가 있어
+     그 부분이 통째로 잘렸고, 선 위에 0.5px 만 남아 둘이 어긋나 보였다.
+     탭이 넘치는 좁은 면에서만 아래에서 다시 auto 로 돌린다. */
+  overflow: visible;
 }
 .bi-tabs::-webkit-scrollbar { display: none; }
 .bi-tab {
@@ -318,7 +340,21 @@
 /* 고른 종류에 글이 하나도 없을 때. 지금 데이터에서는 나오지 않는다. */
 .bi-empty { margin: 0; padding: 40px 0; font-size: 16px; color: var(--text-muted); }
 
-/* 좁은 화면 히어로 아래 여백. 자료실 값(72px)을 그대로 두면 소개 문장과 검색 칸 사이가 비어 보인다. */
 @media (max-width: 900px) {
-  .blog-list.res-page .ind-hero { padding-bottom: 32px; }
+  /* ⚠️ 히어로 아래 안여백은 0 이다. 검색 칸이 있던 시절의 32px 이 남아 있었는데,
+     그 32px 이 대표 자리의 위 여백(40px)에 더해져 구분선에서 첫 표지까지가
+     72px 이 됐다 — 넓은 화면(56px)보다 오히려 넓었다. 이제 40px 이다. */
+  .blog-list.res-page .ind-hero { padding-bottom: 0; }
+
+  /* ⚠️ 아래 세 줄은 반드시 .bi-tabs 바탕값보다 '뒤'에 있어야 한다. 미디어
+     쿼리는 특정도를 올리지 않아, 앞에 두면 바탕값이 이긴다 — 실제로 그래서
+     탭 줄이 390px 화면에서 49px 넘친 채로 스크롤이 걸리지 않았다. */
+  /* 대제목 → 탭 80 -> 40px. 고정값이라 좁은 면에서 한 화면의 절반 가까이를
+     먹었다(히어로 다른 간격도 좁은 면에서는 절반쯤으로 줄어든다). */
+  .bi-tabs { margin-top: 40px; }
+  /* 탭이 한 줄에 다 들어가지 않으니 가로로 스크롤한다. 그러면 줄 밖으로 나간
+     것이 잘리므로, 막대를 줄 안에 들여 구분선 바로 위에 얹는다 —
+     가운데 걸치기는 포기한다(잘려서 0.5px 만 남는 것보다 낫다). */
+  .bi-tabs { overflow-x: auto; scrollbar-width: none; }
+  .bi-tab.is-active::after { bottom: 0; }
 }
