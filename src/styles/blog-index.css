@@ -63,11 +63,13 @@
 .blog-list .bi-feature-grid .blog-meta-bar { height: 13px; }
 @media (max-width: 900px) {
   .bi-featured { padding-top: 40px; }
-  /* 두 대표 카드 사이 40 -> 28 -> 56px. 좁은 면에서 카드가 모두 한 열로 서므로
-     「날짜 줄 → 아래 표지」가 어디서나 같아야 한다 — 격자의 줄 사이(56px)에
-     맞춘다. 28px 로 좁혔다가 되돌린 값이다. */
+  /* 두 대표 카드 사이 40 -> 28px. 좁은 면에서는 둘이 위아래로 서는데, 그 둘은
+     「최신 소식 · 추천」이라는 한 묶음이다 — 아래 격자와 가르는 사이(56px)보다
+     좁아야 묶음으로 읽힌다.
+     ⚠️ 56px 로 올렸다가 되돌린 값이다. 쪽 안의 다른 「날짜 줄 → 아래 표지」
+        (대표 → 격자 · 격자 줄 사이)는 56px 그대로다 — 여기만 예외다. */
   .bi-feature-grid {
-    grid-template-columns: minmax(0, 1fr); gap: 56px;
+    grid-template-columns: minmax(0, 1fr); gap: 28px;
     /* ⚠️ 행 높이를 같게 맞추던 grid-auto-rows: 1fr 을 푼다. 한 열로 서면 두 행이
        모두 '큰 카드'의 높이가 되어, 짧은 쪽 아래로 빈 자리가 남는다 — gap 을
        28px 로 줄여도 눈에 보이는 사이는 64px 이었다. auto 면 각 행이 제 카드
@@ -79,7 +81,7 @@
   /* ⚠️ 선택자를 한 단 길게 적어야 한다. res-card.css 의 .res-page .ind-grid
      (클래스 둘)가 grid-auto-rows: 1fr 을 쥐고 있어, .bi-feature-grid 한 줄로는
      밀린다 — 실제로 그래서 사이가 28px 이 아니라 64px 로 남았다. */
-  .res-page .bi-feature-grid { grid-auto-rows: auto; gap: 56px; }
+  .res-page .bi-feature-grid { grid-auto-rows: auto; gap: 28px; }
 }
 
 /* 마우스를 올리면 카드는 제자리에 있고 표지 안의 그림만 커진다 — 사진 ·
