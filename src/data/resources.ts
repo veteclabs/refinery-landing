@@ -92,7 +92,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphicCy: 0.536,
     coverGraphicW: 74.1,
     coverGraphicX: 17.8,
-      cover: 'Scattered data into<br>one body of knowledge',
+      cover: 'Scattered data into one body of knowledge',
       coverTopic: 'Data Integration',
     },
     {
@@ -106,7 +106,7 @@ export const RESOURCES: Record<Lang, ResItem[]> = {
     coverGraphicCy: 0.546,
     coverGraphicW: 74.1,
     coverGraphicX: 17.8,
-      cover: 'AI that helps you decide,<br>with the evidence shown',
+      cover: 'AI that helps you decide, with the evidence shown',
       coverTopic: 'AI Agent',
     },
   ],

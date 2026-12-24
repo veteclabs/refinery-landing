@@ -406,6 +406,17 @@
      (아래끝에서 4.2cqw)의 가운데와도 더 맞는다. */
   .res-thumb:has(.res-cover-graphic) .res-cover { padding: 7.3cqw 63cqw 6.497cqw 7.8cqw; }
   .res-thumb:has(.res-cover-graphic) .res-cover-line { font-size: max(13px, 3.6cqw); }
+  /* 영문 표지 제목은 한 단 작다. 글 칸이 좁은데(전면 그래픽 표지에서 37cqw ·
+     격자 카드 143px) 영어는 낱말이 길어, 국문과 같은 5.568cqw 로는 넉 줄 ·
+     다섯 줄로 흩어졌다(「What predictive maintenance actually predicts」가 5줄).
+     ⚠️ 칸을 넓히지 않고 글자만 줄인다 — 오른쪽 안여백 63cqw 는 전면 그래픽이
+        50cqw 에서 시작하는 자리에 맞춰 둔 값이라, 줄이면 글이 그림에 닿는다. */
+  html[lang="en"] .res-cover-line { font-size: max(16px, 4.3cqw); }
+  /* 영문은 글 칸도 조금 넓힌다 — 오른쪽 안여백 63 -> 58cqw 로, 글이 37 -> 42cqw
+     에서 끊긴다. 42cqw 는 표지 구분선(46%)과 전면 그래픽(50%)보다 왼쪽이라
+     그림에 닿지 않는다. 국문은 63cqw 그대로다 — 거기서는 이미 두세 줄이다. */
+  html[lang="en"] .res-thumb:has(.thumb-icon.is-full) .res-cover { padding-right: 58cqw; }
+
 
   /* 종류 라벨과 주제를 한 줄에 둔다 — 「인사이트  에너지」. */
   .res-cover-meta {
