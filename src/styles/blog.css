@@ -586,14 +586,22 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
       묶음과 같은 무게로 서서, 딸린 것으로 읽히지 않았다.
    머리말 간격은 58 / 16 / 22 / 58 / [선] / 48 이 된다. */
 .post-foot {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  display: flex; align-items: flex-start; flex-wrap: nowrap; gap: 10px;
   /* 태그 묶음과 링크 복사 버튼 사이도 같은 10px 이다(버튼은 오른쪽 끝으로
-     밀리므로, 좁은 면에서 줄이 접힐 때만 이 값이 보인다). */
+     밀리므로, 좁은 면에서 줄이 접힐 때만 이 값이 보인다).
+     ⚠️ 줄바꿈은 이 줄이 아니라 태그 묶음 '안'에서 일어난다(.post-tags 의 wrap).
+        여기서 wrap 을 쓰면 좁은 면에서 버튼이 통째로 다음 줄로 떨어졌다.
+     ⚠️ align-items 는 flex-start 다. center 로 두면 태그가 두 줄이 될 때 묶음이
+        가운데에 서서 버튼이 두 줄 사이에 끼었다. 이제 태그 첫 줄과 버튼 윗면이
+        같은 선에 서고, 둘째 줄만 아래로 흐른다(자료 상세 머리말과 같은 처리다). */
   margin-top: 58px; padding-top: 48px; border-top: 1px solid var(--border);
 }
 /* 알약 사이 6 -> 10px. 양옆 안여백을 16px 로 넓힌 뒤로는 6px 이 좁아, 알약
    둘이 한 덩이로 붙어 보였다. */
-.post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; list-style: none; }
+/* 남는 폭을 다 쓰고 그 안에서 접힌다. min-width: 0 이 없으면 알약 묶음의
+   최소 폭이 버튼을 밀어내 가로가 넘친다. */
+.post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; list-style: none;
+  flex: 1 1 auto; min-width: 0; }
 /* 알약 크기는 링크 복사 버튼과 같다 — 글자 13px · 안여백 4/10px · 둥글기 999px.
    ⚠️ 버튼에는 테두리가 1px 있어 상자가 2px 높다. 태그에도 같은 두께의 투명
       테두리를 둘러 두 알약의 높이를 맞춘다(면 색은 그대로 회색).
@@ -680,6 +688,9 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 .post-meta { flex-wrap: wrap; }
 .post-copy {
   display: inline-flex; align-items: center; gap: 5px; margin-left: auto;
+  /* 태그 묶음이 남는 폭을 다 가져가므로 버튼은 제 폭을 못 박는다 — 그러지 않으면
+     좁은 면에서 글자가 「Copy / link」로 접혔다. */
+  flex: none; white-space: nowrap;
   padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff;
   /* ⚠️ font: inherit 이라 날짜 줄의 굵기 · 행간을 그대로 물려받는다. 날짜가
      300 으로 내려가면서 버튼 글자까지 가늘어졌다 — 자료 상세(.wp-copy)와 같은

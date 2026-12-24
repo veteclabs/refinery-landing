@@ -95,14 +95,18 @@
      ⚠️ 전에는 display: block 에 버튼을 float: right 로 띄웠다. 뜬 버튼은 칸의
         높이에 세어지지 않아 상자 밖으로 28px 삐져나왔고, 머리말 아래 40px 을
         그 몫이 먹어 버튼에서 표지까지가 12px 밖에 남지 않았다. */
+  /* ⚠️ align-items 는 start 다. center 로 두면 날짜 줄이 두 줄이 될 때(영문의
+        「July 31, 2026 | Paper | 4 min read」) 줄 묶음이 통째로 가운데에 서서,
+        첫 줄이 국문의 한 줄보다 위로 올라가고 버튼은 두 줄 사이에 끼었다.
+        start 면 날짜 첫 줄과 버튼 윗면이 같은 선에 서고, 둘째 줄만 아래로 흐른다. */
   .wp-header-foot {
-    display: grid; grid-template-columns: 1fr auto; align-items: center;
+    display: grid; grid-template-columns: 1fr auto; align-items: start;
     row-gap: 28px; column-gap: 16px;
   }
   .wp-header-foot .wp-sub { grid-column: 1 / -1; }
   .wp-header-foot .wp-meta { grid-column: 1; grid-row: 2; margin-top: 0; }
   .wp-header-foot .wp-copy {
-    grid-column: 2; grid-row: 2; justify-self: end; align-self: center;
+    grid-column: 2; grid-row: 2; justify-self: end; align-self: start;
     float: none; margin: 0;
   }
 }
