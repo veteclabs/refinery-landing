@@ -543,20 +543,33 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
    자료 상세가 선에서 내용까지 두는 값과 같다.
    머리말 간격은 58 / 16 / 22 / 58 / [선] / 48 이 된다. */
 .post-foot {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  /* 태그 묶음과 링크 복사 버튼 사이도 같은 10px 이다(버튼은 오른쪽 끝으로
+     밀리므로, 좁은 면에서 줄이 접힐 때만 이 값이 보인다). */
   margin-top: 58px; padding-top: 48px; border-top: 1px solid var(--border);
 }
-.post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; list-style: none; }
+/* 알약 사이 6 -> 10px. 양옆 안여백을 16px 로 넓힌 뒤로는 6px 이 좁아, 알약
+   둘이 한 덩이로 붙어 보였다. */
+.post-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; list-style: none; }
 /* 알약 크기는 링크 복사 버튼과 같다 — 글자 13px · 안여백 4/10px · 둥글기 999px.
    ⚠️ 버튼에는 테두리가 1px 있어 상자가 2px 높다. 태그에도 같은 두께의 투명
       테두리를 둘러 두 알약의 높이를 맞춘다(면 색은 그대로 회색).
    ⚠️ 행간도 버튼과 같은 1.65 다. 1.4 로 두면 글자가 같아도 상자가 3px 낮다. */
 .post-tags a {
-  display: inline-block; padding: 4px 10px; border: 1px solid transparent;
-  border-radius: 999px; background: #F1F4F7; color: #4A5868;
+  /* 양옆 10 -> 16 -> 13px. 10px 은 알약이 글자에 끼어 보였고 16px 은 반대로
+     헐거웠다. 위아래 4px 은 그대로다 — 높이는 링크 복사 버튼과 같은 31px 이다.
+     ⚠️ 가로만 버튼(10px)과 달라진다. 높이를 맞춘 것이지 상자를 맞춘 것이 아니다. */
+  display: inline-block; padding: 4px 13px; border: 1px solid transparent;
+  /* 면 · 올렸을 때 면은 디자인 시스템 토큰이다 — 전에는 #F1F4F7 · #E6EBF0 으로
+     토큰과 한두 단계 어긋난 값을 직접 적고 있었다(--bg-card #EFF2F5 ·
+     --bg-card2 #E3E7EC).
+     ⚠️ 글자색 #4A5868 만 토큰이 아니다. 이 면 위에서 --text-muted(#7E8A98)는
+        3.17:1 로 13px 글자 기준(4.5:1)에 못 미치고, --text(#16202C)는 15:1 로
+        태그가 본문처럼 무겁다. 그 사이 값이라 6.29:1 이다. */
+  border-radius: 999px; background: var(--bg-card); color: #4A5868;
   font-size: 13px; line-height: 1.65; transition: background .15s;
 }
-.post-tags a:hover { background: #E6EBF0; }
+.post-tags a:hover { background: var(--bg-card2); }
 
 /* 목차 — 자료 상세(.wp-toc-col)와 같은 자리 · 같은 폭 · 같은 모양이다.
    본문 기둥은 가운데 그대로 두고 오른쪽 여백에만 붙는다. 기둥의 오른쪽 끝이
