@@ -151,6 +151,12 @@
    같은 값이다. 카드 묶음의 위아래 숨 쉴 자리가 같아진다.
    ⚠️ 900px 아래는 이미 72px 끼리 맞아 있다. */
 .bi-cat { padding-top: 95px; scroll-margin-top: 70px; }
+/* 종류를 고르면 대표 자리가 접힌다 — 그때는 격자가 그 자리의 위 여백(56px)을
+   이어받아야 첫 표지의 윗변이 「전체」일 때와 같은 높이에 선다.
+   전에는 격자 제 값(95px)이 그대로 걸려 카드가 39px 아래에서 시작했다.
+   ⚠️ 두 섹션은 마크업에서 맞붙어 있다 — 그래서 + 로 집는다. 사이에 무엇이
+      들어오면 이 규칙이 조용히 빗나간다. */
+.bi-featured[hidden] + .bi-cat { padding-top: 56px; }
 /* 카드 사이는 공통값(.ind-grid 18px)보다 넓게 둔다 — 표지가 큰 카드라 18px 에서는
    옆 카드의 표지와 이어 붙어 한 덩어리로 보였다. 세로는 카드 아래 글까지 끝난 뒤의
    숨이라 더 크게 잡는다. 이 페이지 안에서만 바꾼다(.ind-grid 는 62쪽이 함께 쓴다). */
@@ -165,6 +171,8 @@
 
 @media (max-width: 900px) {
   .bi-cat { padding-top: 72px; }
+  /* 좁은 면에서는 대표 자리가 40px 이다. */
+  .bi-featured[hidden] + .bi-cat { padding-top: 40px; }
   .bi-cat { padding-bottom: 72px; }
   /* 좁은 면에서는 격자를 2열로 둔다. 대표 자리는 이미 1열 2줄이라, 큰 카드
      둘이 세로로 서고 그 아래 작은 카드가 두 줄씩 붙는 꼴이 된다.
@@ -254,6 +262,19 @@
   height: 2px; background: var(--text);
 }
 .bi-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* RSS — 줄 오른쪽 끝으로 민다. 탭과 같은 크기 · 같은 색이되 굵기만 400 이다
+   (탭은 500) — 거르는 것이 아니라 밖으로 나가는 링크라 한 단 가볍게 둔다.
+   밑줄은 두지 않는다. 탭 줄 안에서 혼자 밑줄이 그이면 고른 탭의 막대와 다툰다. */
+.bi-rss {
+  margin-left: auto; flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 0 14px;
+  font-size: 16px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); text-decoration: none;
+  transition: color .15s;
+}
+.bi-rss:hover { color: var(--text); }
+.bi-rss i { font-size: 16px; }
 
 /* 대표 자리의 사본 — 보일 때는 카드가 곧바로 격자 칸이 되고, 감출 때는 사라진다. */
 .bi-dup { display: contents; }
