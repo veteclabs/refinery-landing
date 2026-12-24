@@ -172,23 +172,26 @@ img { max-width: 100%; height: auto; }
 /* 라벨 줄은 표지 맨 아래로. ⚠️ 라벨이 아니라 감싼 줄에 건다 — res-card.css 와 같다. */
 /* ───────── 표지별 이름표 자리 ─────────
    목록 카드(res-card.css 의 같은 이름 블록)와 같은 규칙이다 — 까닭은 그쪽에 적었다.
-     전면 그래픽(인사이트) : 주제를 오른쪽 아래에 글자로. 종류는 내지 않는다.
-     모서리 아이콘(가이드) : 주제를 대제목 위에 알약으로, 종류는 왼쪽 아래 글자로. */
+     전면 그래픽(인사이트) : 주제를 왼쪽 아래에 선 알약으로. 종류는 내지 않는다.
+     모서리 아이콘(가이드) : 주제를 대제목 위에 선 알약으로, 종류는 왼쪽 아래 글자로. */
 .post-cover-topic { display: none; }
 
 .post-thumb:has(.thumb-icon.is-full) .post-cover-meta { display: none; }
+/* 인사이트의 주제만 흐름에서 빼내 왼쪽 아래 모서리에 둔다 — 모양(선 알약)은
+   가이드와 같고 자리만 다르다. 안여백은 .res-cover 의 값 그대로다. */
 .post-thumb:has(.thumb-icon.is-full) .post-cover-topic {
-  display: block; position: absolute; right: 6.497cqw; bottom: 6.497cqw;
-  font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
-  white-space: nowrap; color: #fff;
+  position: absolute; left: 6.961cqw; bottom: 6.497cqw;
+  order: 1; margin: 0;
 }
-.post-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .post-cover-topic {
+
+.post-thumb:has(.thumb-icon) .post-cover-topic {
   display: inline-block; order: -1; align-self: flex-start;
   margin: 0 0 2.2cqw;
   font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
   white-space: nowrap;
-  color: #fff; background: #151B23;
-  border: 1px solid transparent; border-radius: .4286em;
+  /* 면 없이 테두리만 — 목록 카드와 같은 규칙이다(선은 글자색과 같다). */
+  color: #fff; background: none;
+  border: 1px solid currentColor; border-radius: .4286em;
   padding: calc(0.5em - 1px) calc(1.0em - 1px);
 }
 .post-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .post-cover-meta {
@@ -197,10 +200,19 @@ img { max-width: 100%; height: auto; }
 }
 .post-thumb:has(.thumb-icon) .post-cover-kind {
   background: none; border: none; padding: 0; border-radius: 0;
+  /* 글자는 주제(2cqw)보다 한 단 크고(2.6cqw) 색은 흐리다 — 종류는 읽히되
+     대제목 · 주제보다 뒤로 물러나야 한다. 470px 카드에서 12px, 725px 에서 19px.
+     ⚠️ 색은 아래 data-tone 규칙이 표지 밝기마다 따로 준다. */
+  font-size: max(11px, 2.6cqw);
 }
 /* 글자로 세운 이름표만 표지 밝기를 따른다 — 알약은 제 먹색 면을 깔고 있다. */
-.post-thumb[data-tone="ink"]:has(.thumb-icon) .post-cover-kind,
-.post-thumb[data-tone="ink"]:has(.thumb-icon.is-full) .post-cover-topic { color: #16202C; }
+.post-thumb[data-tone="ink"]:has(.thumb-icon) .post-cover-kind { color: #7E8A98; }
+.post-thumb[data-tone="white"]:has(.thumb-icon) .post-cover-kind { color: rgba(255, 255, 255, .66); }
+/* 주제는 또렷한 색 그대로다 — 아래 한 줄만 쓴다. */
+
+/* ⚠️ 가이드의 주제는 자리 규칙과 똑같은 모양으로 적는다 — 짧게 쓰면 밀린다
+   (목록 카드 쪽 주석 참고). */
+.post-thumb[data-tone="ink"]:has(.thumb-icon) .post-cover-topic { color: #16202C; }
 .post-cover-meta { display: flex; align-items: center; gap: 0; align-self: flex-start; flex: none; }
 /* ⚠️ 여기 있던 주제 라벨(.post-cover-topic)과 종류에 붙여 한 덩이로 만들던
    :has() 규칙을 2026-12-24 에 걷었다 — 목록 카드와 함께 뺐다.

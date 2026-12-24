@@ -289,9 +289,9 @@
      표지 종류마다 무엇을 어디에 세울지가 다르다. 마크업은 셋 다 같고
      (주제 → 종류 → 대제목) 화면의 차례 · 자리만 여기서 가른다.
 
-       전면 그래픽(인사이트) : 주제를 오른쪽 아래에 '글자'로. 종류는 내지 않는다.
-       모서리 아이콘(가이드) : 주제를 대제목 위에 '알약'으로, 종류는 왼쪽 아래 '글자'로.
-       그래픽 표지(자료)      : 종류를 대제목 밑에 '알약'으로. 주제가 없다.
+       전면 그래픽(인사이트) : 주제를 왼쪽 '아래'에 선 알약으로. 종류는 내지 않는다.
+       모서리 아이콘(가이드) : 주제를 대제목 '위'에 선 알약으로, 종류는 왼쪽 아래 글자로.
+       그래픽 표지(자료)      : 종류를 대제목 밑에 꽉 찬 알약으로. 주제가 없다.
 
      ⚠️ 안쪽 여백은 .res-cover 의 값을 그대로 쓴다(왼 6.961 · 아래 6.497cqw).
         오른쪽만 5.104 가 아니라 6.497cqw 다 — 오른쪽 위 심볼(.res-cover-mark)과
@@ -304,24 +304,26 @@
 
   /* ① 전면 그래픽(인사이트) — 주제를 오른쪽 아래에 글자로 */
   .res-thumb:has(.thumb-icon.is-full) .res-cover-meta { display: none; }
+  /* 인사이트의 주제만 흐름에서 빼내 왼쪽 아래 모서리에 둔다 — 모양(선 알약)은
+     가이드와 같고 자리만 다르다. 안여백은 .res-cover 의 값 그대로다. */
   .res-thumb:has(.thumb-icon.is-full) .res-cover-topic {
-    display: block; position: absolute; right: 6.497cqw; bottom: 6.497cqw;
-    font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
-    white-space: nowrap;
-    /* ⚠️ 색을 적어 둬야 한다. 알약이 아니라 글자라 두면 카드 본문 색(#22303F)을
-       물려받아, 어두운 인사이트 표지에서 거의 보이지 않았다. */
-    color: #fff;
+    position: absolute; left: 6.961cqw; bottom: 6.497cqw;
+    order: 1; margin: 0;
   }
 
+
   /* ② 모서리 아이콘(가이드) — 주제는 대제목 위 알약, 종류는 왼쪽 아래 글자 */
-  .res-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .res-cover-topic {
+  .res-thumb:has(.thumb-icon) .res-cover-topic {
     display: inline-block; order: -1; align-self: flex-start;
     margin: 0 0 2.2cqw;
     font-size: max(9px, 2cqw); font-weight: 600; line-height: 1.5; letter-spacing: -0.2px;
     white-space: nowrap;
-    /* 알약은 종류와 같은 값이다 — 먹색 면 · 흰 글자 · 둥글기 0.4286em. */
-    color: #fff; background: #151B23;
-    border: 1px solid transparent; border-radius: .4286em;
+    /* 면을 채우지 않고 테두리만 두른다 — 글자색과 같은 선이다(currentColor).
+       ⚠️ 그래서 색은 아래 data-tone 규칙 하나만 고치면 글자와 선이 함께 따라온다.
+       안여백에서 1px 을 빼 둔 덕에, 테두리가 투명에서 실선이 되어도 상자 크기는
+       그대로다. 둥글기는 종류 알약과 같은 0.4286em. */
+    color: #fff; background: none;
+    border: 1px solid currentColor; border-radius: .4286em;
     padding: calc(0.5em - 1px) calc(1.0em - 1px);
   }
   .res-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .res-cover-meta {
@@ -331,12 +333,22 @@
   /* 아이콘 표지의 종류는 알약이 아니라 글자다(자료 표지는 알약 그대로다). */
   .res-thumb:has(.thumb-icon) .res-cover-kind {
     background: none; border: none; padding: 0; border-radius: 0;
+    /* 글자는 주제(2cqw)보다 한 단 크고(2.6cqw) 색은 흐리다 — 종류는 읽히되
+       대제목 · 주제보다 뒤로 물러나야 한다. 470px 카드에서 12px, 725px 에서 19px.
+       ⚠️ 색은 아래 data-tone 규칙이 표지 밝기마다 따로 준다. */
+    font-size: max(11px, 2.6cqw);
   }
   /* ⚠️ 글자로 세운 이름표만 표지 밝기를 따른다. 밝은 표지(가이드 #DCE8F5)에서
      흰 글자는 사라진다. 알약(자료 · 가이드의 주제)은 제 먹색 면을 깔고 있어
      여기 해당하지 않는다 — 선택자에 넣지 않는다. */
-  .res-thumb[data-tone="ink"]:has(.thumb-icon) .res-cover-kind,
-  .res-thumb[data-tone="ink"]:has(.thumb-icon.is-full) .res-cover-topic { color: #16202C; }
+  .res-thumb[data-tone="ink"]:has(.thumb-icon) .res-cover-kind { color: #7E8A98; }
+  .res-thumb[data-tone="white"]:has(.thumb-icon) .res-cover-kind { color: rgba(255, 255, 255, .66); }
+  /* 주제는 또렷한 색 그대로다 — 아래 한 줄만 쓴다. */
+
+    /* ⚠️ 가이드의 주제는 선택자를 위의 자리 규칙과 똑같은 모양으로 적어야 한다.
+     :has() · :not(:has()) 가 겹쳐 그쪽이 클래스 다섯 몫이라, 짧게 쓰면
+     밀려서 밝은 표지에 흰 글자 · 흰 테두리가 남는다(거의 안 보였다). */
+  .res-thumb[data-tone="ink"]:has(.thumb-icon) .res-cover-topic { color: #16202C; }
   /* 그래픽 쪽 아래 두 칸 상자 — 왼쪽 로고 · 오른쪽 주제. 둘 다 칸 가운데에 선다.
      자리는 구분선(42cqw)부터 안쪽 테두리 상자의 오른쪽 · 아래(4.2cqw)까지이고 높이는 9cqw 다.
      위 테두리와 가운데 세로선만 긋는다 — 바깥 두 변은 테두리 상자가 이미 그었다. */
@@ -368,15 +380,11 @@
      각진 라벨이 섞였다. 표지 안의 다른 직선(테두리 상자 · 구분선 · 하단 상자)과
      맞추려던 것인데, 라벨끼리의 어긋남이 더 눈에 띄었다. */
 
-  /* ③ 그래픽 표지(자료) — 종류를 대제목 '밑'에 알약으로.
-     ⚠️ 표지 아래끝에 붙이던 margin-top: auto 를 쓰지 않는다. 그 한 줄이 남는
-        자리를 전부 먹어 제목이 짧은 자료에서는 둘 사이가 한 뼘씩 벌어졌다.
-        사이는 2.2cqw(738px 표지에서 16px)다. */
-  .res-thumb:has(.res-cover-graphic) .res-cover-meta { order: 1; margin: 2.2cqw 0 0; }
-  /* 자료 표지의 알약만 직각이다 — 표지 안의 다른 선(안쪽 테두리 상자 · 세로
-     구분선 · 하단 두 칸 상자)이 모두 직각이라 거기에 맞춘다. 아이콘 표지의
-     주제 알약은 둥근 채로 둔다(그쪽 표지에는 직선이 없다). */
-  .res-thumb:has(.res-cover-graphic) .res-cover-kind { border-radius: 0; }
+  /* ③ 그래픽 표지(자료) — 이름표를 내지 않는다. 표지 안에 이미 아래 두 칸
+     상자(로고 · 영문 주제)가 있어 글자가 셋이 되면 그림보다 글이 먼저 읽혔다.
+     ⚠️ 종류는 카드 아래 날짜 줄에 그대로 적힌다 — 표지에서만 빠진다. */
+  .res-thumb:has(.res-cover-graphic) .res-cover-meta { display: none; }
+
   /* 밝은 면(자료 표지)에서는 주제를 잉크색 쪽으로 */
   /* 글이 놓이는 왼쪽에 브랜드색 면을 깐다 — 구분선 하나를 긋던 자리를 대신한다.
      브랜드 기본 하늘색(#76A6D7) 하나를 왼쪽에 깔고 오른쪽으로 갈수록 투명해진다.
