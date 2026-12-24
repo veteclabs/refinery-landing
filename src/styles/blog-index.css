@@ -159,7 +159,10 @@
       border 를 두면 좌우 안여백 48px 만큼 글보다 넓게 뻗는다. */
 .blog-list.res-page .ind-hero h1 { padding-bottom: 0; border-bottom: none; }
 .blog-list.res-page .ind-hero > .ind-container::after {
-  content: ''; display: block; height: 1px; margin-top: 60px; background: var(--border);
+  /* 60 -> 80px. 자료 상세(.wp-header-foot 의 border-top)가 대제목 아래끝에서
+     80px 이라 같은 값으로 맞춘다 — 두 쪽이 같은 히어로로 읽혀야 한다.
+     선 폭도 둘 다 1504px(글 상자)이고 색도 같은 --border 다. */
+  content: ''; display: block; height: 1px; margin-top: 80px; background: var(--border);
 }
 
 /* 좁은 화면 히어로 아래 여백. 자료실 값(72px)을 그대로 두면 소개 문장과 검색 칸 사이가 비어 보인다. */
