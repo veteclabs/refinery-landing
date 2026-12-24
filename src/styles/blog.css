@@ -479,10 +479,14 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 /* '마치며'의 두 줄. 글머리 기호를 단 문단이 그 블록이라 :has()로 집는다 —
    마크다운 문단에 클래스를 달 수 없어서다.
    글은 600, 링크만 한 단계 더 굵은 700이라 눌러 갈 곳이 먼저 읽힌다. */
-/* 들여쓰기 10px — 본문 목록(.post-body ul)과 같은 값이다. 점은 문단 왼쪽
-   끝이 아니라 10px 안에서 시작하고, 글은 거기서 14px 더 들어가 24px 에서
-   시작한다. 목록과 같은 선이라 둘이 한 벌로 읽힌다. */
-.post-body p:has(.lead-dot) { font-weight: 600; padding-left: 10px; }
+/* 들여쓰기 — 점은 문단 왼쪽에서 10px, 글은 24px 에서 시작한다. 본문 목록
+   (.post-body ul)과 같은 선이라 둘이 한 벌로 읽힌다.
+   ⚠️ 안여백을 24px 로 두고 첫 줄만 -14px 내어 쓴다(text-indent). 안여백
+      10px 으로 두면 첫 줄은 맞지만 두 줄째가 점 자리(10px)로 돌아와, 좁은
+      면에서 줄이 넘어갈 때 글이 점 밑으로 파고들었다. 목록은 padding 이
+      모든 줄에 걸려 저절로 맞는데, 여기는 점이 글줄 안에 흐르는 인라인이라
+      내어 쓰기로 같은 모양을 만든다. */
+.post-body p:has(.lead-dot) { font-weight: 600; padding-left: 24px; text-indent: -14px; }
 .post-body p:has(.lead-dot) a { font-weight: 700; }
 /* 「마치며」 줄의 글머리 점 — 본문 목록 · 사용자 문서 사이트(/docs/*)와 같은
    한 벌이다. 그려 넣은 3px 동그라미였는데 글자 「•」로 바꿨다.
