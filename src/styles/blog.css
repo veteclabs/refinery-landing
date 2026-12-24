@@ -459,20 +459,32 @@ html[lang="en"] .post-cover-line { font-size: max(16px, 4.3cqw); }
 /* '마치며'의 두 줄. 글머리 기호를 단 문단이 그 블록이라 :has()로 집는다 —
    마크다운 문단에 클래스를 달 수 없어서다.
    글은 600, 링크만 한 단계 더 굵은 700이라 눌러 갈 곳이 먼저 읽힌다. */
-.post-body p:has(.lead-dot) { font-weight: 600; }
+/* 들여쓰기 10px — 본문 목록(.post-body ul)과 같은 값이다. 점은 문단 왼쪽
+   끝이 아니라 10px 안에서 시작하고, 글은 거기서 14px 더 들어가 24px 에서
+   시작한다. 목록과 같은 선이라 둘이 한 벌로 읽힌다. */
+.post-body p:has(.lead-dot) { font-weight: 600; padding-left: 10px; }
 .post-body p:has(.lead-dot) a { font-weight: 700; }
-/* '마치며' 두 줄의 글머리 표식. 크기와 자리는 본문 목록
-   (.post-body ul > li::before)과 같은 3px 점이다 — 글꼴이 그리는 가운뎃점(•)은
-   크기와 높이가 글꼴에 좌우돼 목록의 점과 달라 보였다. CSS로 같은 점을 그린다.
-   오른쪽 9px + 점 3px = 목록의 글자 시작 위치(padding-left 12px)와 같다.
-   색은 글자를 따른다(currentColor) — 목록 표식은 하늘색이지만 여기서는
-   글머리가 글과 같은 색이던 처음 모습을 지킨다.
-   -2.1px은 실측값이다. vertical-align: middle만으로는 점이 글자 잉크의
-   세로 중심보다 1.12px 아래에 놓였다. */
+/* 「마치며」 줄의 글머리 점 — 본문 목록 · 사용자 문서 사이트(/docs/*)와 같은
+   한 벌이다. 그려 넣은 3px 동그라미였는데 글자 「•」로 바꿨다.
+   ⚠️ 여기는 목록이 아니라 문단 안의 인라인이라, 목록처럼 절대 자리로 띄우지
+      않고 글줄에 흘려 둔다. 그래서 자리는 margin 두 개가 잡는다.
+      왼쪽 calc(2.5px - 0.1675em) — 글자 「•」의 왼쪽 여백을 되물려 잉크가
+        글줄 시작선에서 시작하게 한다(목록의 left 와 같은 식이다).
+      오른쪽 8.1px — 글자의 진폭 6.75px 과 위 되물림(-0.85px)을 더해, 글이
+        점 기준 14px 에서 시작한다. 목록의 「점 → 글 14px」과 같은 자리다.
+   ⚠️ em 은 ::before 자신의 글자 크기(1.25em = 20px)에 걸린다.
+   색은 글자를 따른다(currentColor) — 목록도 같다. */
 .post-body .lead-dot {
-  display: inline-block; width: 3px; height: 3px; border-radius: 50%;
-  background: currentColor; vertical-align: middle;
-  position: relative; top: -2.1px; margin-right: 9px;
+  display: inline; width: auto; height: auto;
+  background: none; border-radius: 0;
+  position: static; top: auto; margin-right: 0;
+}
+.post-body .lead-dot::before {
+  content: "•";
+  font-family: "Roboto", sans-serif;
+  font-size: 1.25em; font-weight: 400; line-height: 1lh;
+  color: currentColor;
+  margin-left: calc(2.5px - 0.1675em); margin-right: 8.1px;
 }
 /* 글이 끝나는 자리는 푸터 위 구분선이 맡는다(아래 .blog-main--post + footer).
    본문 기둥(738px)에 선을 그으면 푸터 칸들과 폭이 어긋나 두 개로 읽혔다.
