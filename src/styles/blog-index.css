@@ -18,7 +18,7 @@
 .bi-slot { display: flex; flex-direction: column; min-width: 0; }
 .bi-slot > :last-child { flex: 1; }
 
-.bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 40px; grid-auto-rows: 1fr; }
+.bi-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px 40px; grid-auto-rows: 1fr; }
 /* 표지 안 글자 · 여백은 res-card.css 가 cqw 로 잡는다 — 칸이 커지면 비율대로
    함께 커지므로 대표 자리 전용 값은 두지 않는다. */
 /* 대표 카드도 아래 격자와 같은 꼴이다 — 표지 아래에 눈썹 · 대제목 · 소제목 ·
@@ -40,7 +40,7 @@
 }
 /* 글은 격자 카드보다 한 단 크다 — 칸이 738px 로 넓어 같은 크기면 작아 보인다. */
 .blog-list .bi-feature-grid .res-card h3 { font-size: clamp(20px, 2vw, 25px); font-weight: 600; }
-.blog-list .bi-feature-grid .res-card > p { font-size: 16px; max-width: 85%; }
+.blog-list .bi-feature-grid .res-card > p { font-size: 16px; max-width: 93%; }
 .blog-list .bi-feature-grid .blog-meta { font-size: 17px; font-weight: 300; margin-top: 22px; gap: 12px; }
 .blog-list .bi-feature-grid .blog-meta-bar { height: 13px; }
 @media (max-width: 900px) {
@@ -85,7 +85,9 @@
    ⚠️ 공통 .ind-grid-3(산업 페이지도 쓴다)을 건드리지 않고 여기서만 막는다. */
 .blog-list .bi-cat .res-card { min-width: 0; }
 .blog-list .bi-cat .res-card h3 { font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; }
-/* 소제목은 칸 끝까지 가지 않는다 — 85% 에서 감긴다(483px 칸에서 410px).
+/* 소제목은 칸 끝까지 가지 않는다 — 93% 에서 끊긴다(475px 칸에서 442px).
+   85% 에서 넓혔다. 한 줄로 끊은 뒤로는 이 값이 「감기는 자리」가 아니라
+   「… 이 붙는 자리」라, 좁을수록 보여 주는 글이 줄어든다.
    ⚠️ px 이 아니라 % 다. 칸이 좁아질 때 같은 비율로 함께 좁아져야,
       어느 폭에서나 오른쪽에 같은 만큼의 숨이 남는다.
    한 줄로 끊고 넘치면 ... 을 붙인다. 다섯 중 넷이 두 줄이었는데, 줄을 먹던
@@ -96,7 +98,7 @@
 .blog-list .bi-cat .res-card > p {
   /* 16px — 대표 자리 소제목 · 날짜 줄과 같은 값이다. 15px 로 두었더니 날짜를
      16px 으로 올린 뒤 소제목이 날짜보다 작아져 차례가 뒤집혔다. */
-  font-size: 16px; max-width: 85%;
+  font-size: 16px; max-width: 93%;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 /* 대제목 바로 아래에 붙인다 — 소제목이 없어 둘이 한 덩어리로 읽혀야 한다.
@@ -132,10 +134,12 @@
 /* 카드 사이는 공통값(.ind-grid 18px)보다 넓게 둔다 — 표지가 큰 카드라 18px 에서는
    옆 카드의 표지와 이어 붙어 한 덩어리로 보였다. 세로는 카드 아래 글까지 끝난 뒤의
    숨이라 더 크게 잡는다. 이 페이지 안에서만 바꾼다(.ind-grid 는 62쪽이 함께 쓴다). */
-/* 세로 64px · 가로 40px. 가로는 28 -> 40 으로 넓혔다 — 표지가 면을 꽉 채우는
+/* 세로 96px · 가로 40px. 세로는 64 -> 96 으로 넓혔다 — 윗줄 날짜에서 아랫줄
+   표지까지가 64px 이라, 날짜 줄이 아래 카드에 딸린 것처럼 읽혔다.
+   가로는 28 -> 40 으로 넓혔다 — 표지가 면을 꽉 채우는
    그림이라 28px 에서는 옆 카드의 표지와 거의 맞붙어 보였다. 대표 자리도 같은 값이다.
    ⚠️ 가로를 넓힌 만큼 칸은 좁아진다(1600px 에서 483 -> 475px). */
-.blog-list .ind-grid-3 { gap: 64px 40px; }
+.blog-list .ind-grid-3 { gap: 96px 40px; }
 
 
 
