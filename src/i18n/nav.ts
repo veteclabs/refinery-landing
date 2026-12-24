@@ -59,7 +59,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: '예지보전', href: '/use-cases/predictive-maintenance' },
             { label: '품질 예측', href: '/use-cases/quality-prediction' },
             { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
-            { label: '사출 모니터링', href: '/use-cases/injection-molding' },
           ],
         },
         {
@@ -72,7 +71,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
           items: [
             { label: '산업 AI', href: '/industrial-ai' },
             { label: '에너지관리시스템', href: '/energy-management' },
-            { label: '생산관리시스템', href: '/production-management' },
           ],
         },
       ],
@@ -126,7 +124,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
             { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
             { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
             { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
-            { label: 'Injection molding monitoring', href: '/en/use-cases/injection-molding' },
           ],
         },
         {
@@ -135,7 +132,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
           items: [
             { label: 'Industrial AI', href: '/en/industrial-ai' },
             { label: 'Energy management', href: '/en/energy-management' },
-            { label: 'Production management', href: '/en/production-management' },
           ],
         },
       ],
