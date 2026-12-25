@@ -173,6 +173,8 @@ const T = {
         headers: { 'Accept': 'application/json' },
         body: formData
       }).then(function(res) { return res.json(); }).then(function(data) {
+        // web3forms는 거절해도 JSON을 돌려준다. success를 보지 않으면 실패가 완료로 보인다.
+        if (!data || !data.success) throw new Error('web3forms rejected');
         if (typeof mixpanel !== 'undefined') mixpanel.track('Contact Form Submitted', { source: 'contact_page' });
         form.style.display = 'none';
         document.getElementById('formSuccess').classList.add('show');
