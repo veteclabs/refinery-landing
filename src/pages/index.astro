@@ -3840,6 +3840,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeTeams
       <input type="hidden" name="access_key" value="c719bd17-006a-44c6-8982-7d281c1f03a7">
       <input type="hidden" name="subject" value="Refinery 데모 신청">
       <input type="hidden" name="from_name" value="Refinery 데모 신청하기">
+      {/* 스팸 방어용 honeypot — 사람에게는 보이지 않는다 */}
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
       <div class="cd-step" id="cdStep1">
         <div class="cd-form-row">
           <div class="cd-form-group">
@@ -4011,6 +4013,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeTeams
           headers: { 'Accept': 'application/json' },
           body: formData
         }).then(function(res) { return res.json(); }).then(function(data) {
+          // web3forms는 거절해도 JSON을 돌려준다. success를 보지 않으면 실패가 완료로 보인다.
+          if (!data || !data.success) throw new Error('web3forms rejected');
           if (typeof mixpanel !== 'undefined') mixpanel.track('Contact Form Submitted', { source: 'drawer' });
           form.style.display = 'none';
           successEl.classList.add('show');
@@ -4097,20 +4101,22 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeTeams
 
 <script is:inline>
 (function(){
-  if (typeof gtag !== 'function') return;
+  // gtag는 이 스크립트보다 뒤에 오는 쿠키 배너(CookieConsent)가 동의 후에 만든다.
+  // 여기서 미리 있는지 보고 빠지면 영영 전송되지 않으므로, 보낼 때마다 확인한다.
+  function ga(){ return typeof gtag === 'function'; }
   if (!('IntersectionObserver' in window)) return;
   document.addEventListener('DOMContentLoaded', function(){
     var sections = document.querySelectorAll('section[id]');
     var startTimes = {};
     var viewed = {};
     function sendView(id){
-      if (viewed[id]) return;
+      if (viewed[id] || !ga()) return;
       viewed[id] = true;
       gtag('event', 'section_view', { section_name: id });
     }
     function sendTime(id, ms){
       var sec = Math.round(ms / 1000);
-      if (sec < 1) return;
+      if (sec < 1 || !ga()) return;
       gtag('event', 'section_time', { section_name: id, engagement_seconds: sec });
     }
     var observer = new IntersectionObserver(function(entries){
