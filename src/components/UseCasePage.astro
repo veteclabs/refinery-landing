@@ -1245,9 +1245,16 @@ const jsonLd = [
         한 단 큰 clamp(30px, 4.2vw, 54px) / -0.03em 을 쓴다(industry.css).
         히어로 대제목이 그 아래 섹션 제목(45px)과 같으면 계층이 눌린다. */
   .uc-redesigned .ind-hero:not(.ind-hero-bg) h1,
-  .uc-redesigned .ind-head h2,
-  .uc-redesigned .ind-cta h2 {
+  .uc-redesigned .ind-head h2 {
     font-size: clamp(28px, 4vw, 45px);
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+  }
+  /* CTA 문구만 한 단 작다 — 다른 쪽 CTA(.ind-cta h2)와 같은 clamp 다.
+     한 벌로 묶여 있던 것을 떼어 냈다. 섹션 제목과 같은 값을 쓰면 폰에서
+     둘 다 바닥(28px)에 닿아 CTA 가 섹션 제목과 같은 크기로 보였다. */
+  .uc-redesigned .ind-cta h2 {
+    font-size: clamp(25px, 3.6vw, 40px);
     letter-spacing: -0.8px;
     line-height: 1.3;
   }
@@ -1849,8 +1856,9 @@ const jsonLd = [
   .uc-page .ind-cta.uc-cta-bg h2 {
     /* 랜딩 CTA(45px)보다 한 단계 작다. 유즈케이스는 하위 페이지라 위계가 낮고,
        문구가 더 길며, 버튼이 옆에 붙으면서 제목 폭이 781px로 좁아졌다.
-       값은 industry.css의 .ind-cta 기본값과 같다(새 규격을 만들지 않는다). */
-    font-size: clamp(26px, 3.6vw, 40px);
+       값은 industry.css의 .ind-cta 기본값과 같다(새 규격을 만들지 않는다).
+       ⚠️ 바닥은 26 -> 25px 이다 — 그쪽이 내려갔으므로 함께 내린다. */
+    font-size: clamp(25px, 3.6vw, 40px);
     font-weight: 500;
     letter-spacing: -0.8px;
     line-height: 1.35;

@@ -48,6 +48,16 @@ img { max-width: 100%; height: auto; }
   border: 1px solid transparent;
   border-radius: 6px;
 }
+/* 좁은 폭에서 한 단 줄인다 — 10px 22px · 15px / 행간 22px(실측 높이 44px).
+   ⚠️ 44px 이 바닥이다. 손가락이 닿는 크기의 통상 기준이라 더 내리지 않는다.
+   ⚠️ 글자만 줄이면 안여백이 그대로라 버튼이 뚱뚱해진다 — 셋을 함께 내린다. */
+@media (max-width: 900px) {
+  .ind-cta .ind-btn-primary {
+    padding: 10px 22px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
 .ind-btn-ghost { display: inline-flex; align-items: center; padding: 12px 8px; color: var(--text-muted); font-size: 15px; font-weight: 500; transition: color .2s; }
 .ind-btn-ghost:hover { color: var(--accent-ink); }
 
@@ -534,7 +544,11 @@ img { max-width: 100%; height: auto; }
    ⚠️ 산업별 · 과제별 · 주제별 · 제품 소개의 CTA 는 .ind-cta-bg · .uc-cta-bg ·
       .ai-cta-bg 가 한 단 높은 자릿수로 덮어써 110 -> 51px 이다. */
 @media (max-width: 900px) { .ind-cta { padding: 65px 0; } }
-.ind-cta h2 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 32px; text-wrap: balance; }
+/* 바닥 26 -> 25px. 섹션 제목이 clamp(28px, …) 이라 폰에서 둘 다 바닥에 닿으면
+   28 대 26 — 7% 차이였다. 넓은 폭은 45 대 40 으로 11% 다. 25 / 28 이 같은 11%.
+   ⚠️ 같은 clamp 를 쓰는 자리가 다섯이다(여기 · 기둥 CTA · 회사 소개 맺음 ·
+      자료 맺음 둘). 주석이 서로 함께 보라고 적고 있다 — 한 벌로 움직인다. */
+.ind-cta h2 { font-size: clamp(25px, 3.6vw, 40px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 32px; text-wrap: balance; }
 /* 좁은 폭 전용 줄 나눔 — 산업별 CTA 문구가 쓴다(데이터의 | 가 여기로 온다).
    평소에는 숨고 900px 이하에서만 선다. 같은 폭에서 넓은 화면용 <br>(데이터의 \n)
    은 반대로 숨는다 — 그래야 세 줄이 된다.

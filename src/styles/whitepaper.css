@@ -333,7 +333,7 @@
   /* 맺음 CTA 의 문구(.wp-cta h2)와 같은 식이다 — 세 값이 모두 같아야 어느
      폭에서나 같은 크기로 선다. 45 -> 36 -> 40px 으로 온 자리다.
      ⚠️ 바꿀 때는 .wp-cta h2 와 함께 본다. 하나만 고치면 두 제목이 어긋난다. */
-  font-size: clamp(26px, 3.6vw, 40px); font-weight: 600;
+  font-size: clamp(25px, 3.6vw, 40px); font-weight: 600;
   letter-spacing: -0.8px; line-height: 1.3; color: var(--text);
 }
 /* 번호 배지 — .ind-sec-label 과 같은 값이다.
@@ -506,7 +506,7 @@
    clamp(26~40px) / 600 / -0.8px / 행간 1.35, 흰 면이라 먹색이다. */
 .wp-cta h2 {
   margin: 0;
-  font-size: clamp(26px, 3.6vw, 40px); font-weight: 600;
+  font-size: clamp(25px, 3.6vw, 40px); font-weight: 600;
   letter-spacing: -0.8px; line-height: 1.35;
   color: var(--text); word-break: keep-all; text-wrap: initial;
 }

@@ -3165,7 +3165,7 @@ const faqSchema = {
   }
   .ai-cta-bg .ind-container > * { flex: none; }
   .ind-cta.ai-cta-bg h2 {
-    font-size: clamp(26px, 3.6vw, 40px); font-weight: 500;
+    font-size: clamp(25px, 3.6vw, 40px); font-weight: 500;
     letter-spacing: -0.8px; line-height: 1.35; color: #fff;
     margin-bottom: 0; text-wrap: initial;
   }
@@ -3211,6 +3211,14 @@ const faqSchema = {
   .pillar-pinned .ind-cta.ai-cta-bg .ind-btn-primary {
     padding: 11px 26px;
     font-size: 16px; line-height: 24px;
+  }
+  /* 좁은 폭 한 단 작게 — industry.css 의 '.ind-cta .ind-btn-primary' 900px
+     규칙과 같은 값이다. 이 선택자가 한 단 높아 그쪽만으로는 닿지 않는다. */
+  @media (max-width: 900px) {
+    .pillar-pinned .ind-cta.ai-cta-bg .ind-btn-primary {
+      padding: 10px 22px;
+      font-size: 15px; line-height: 22px;
+    }
   }
   /* 안쪽 배치도 같게 둔다 — 문구 위 · 버튼 아래로 왼쪽에 쌓는다. 메인 CTA 와
      같은 배치이고, 사이 40px 도 그쪽 값이다. 여기는 제목 왼쪽 · 버튼 오른쪽
