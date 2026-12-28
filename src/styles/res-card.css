@@ -344,7 +344,7 @@
           inset box-shadow 는 그 올림을 받지 않아 소수점 두께로 그려진다.
        ⚠️ 그림자는 자리를 먹지 않으므로 안여백에서 빼지 않는다 — border 를
           쓰던 시절의 'calc(… - 1px)' 가 없다. 보이는 상자 크기는 같다. */
-    --lb-bw: .107em;
+    --lb-bw: .075em;
     border: none; border-radius: .4286em;
     box-shadow: inset 0 0 0 var(--lb-bw) currentColor;
     /* ⚠️ 위아래 안여백은 같다. 한때 0.057em 씩 어긋나 있었다 — 한글이 글줄
