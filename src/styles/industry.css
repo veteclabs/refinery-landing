@@ -530,6 +530,17 @@ img { max-width: 100%; height: auto; }
 /* CTA */
 .ind-cta { padding: 92px 0; text-align: center; background: var(--bg); }
 .ind-cta h2 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 32px; text-wrap: balance; }
+/* 좁은 폭에서는 글 칸을 290px 로 좁혀 줄이 세 줄로 떨어지게 한다.
+   342px(화면 폭 - 좌우 24px) 그대로면 「… 현장에 맞는 / 답을 … 함께 /
+   찾아드립니다.」 처럼 둘째 줄이 조사로 시작한다.
+   ⚠️ 290px 은 재서 고른 값이다. 300px 까지는 같은 모양이고 310px 부터 어긋나므로
+      20px 여유를 두었다 — 경계값은 실제 브라우저에서 어긋난다.
+   ⚠️ 산업마다 이름 길이가 달라 첫 줄에 담기는 말은 다르다(에너지 및 유틸리티 ·
+      자동차 및 모빌리티는 「현장에」 까지, 전자 및 정밀 · 철강 및 소재 · 화학 및
+      소재 · 식품 및 음료는 「맞는 답을」 까지). 일곱 곳 모두 세 줄이다. */
+@media (max-width: 900px) {
+  .ind-cta h2 { max-width: 290px; }
+}
 
 /* 반응형 */
 /* 네 칸은 한 단계 먼저 둘로 접는다 — 1100px 아래에서는 칸이 250px 밑으로
