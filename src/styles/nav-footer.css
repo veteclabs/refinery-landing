@@ -259,7 +259,11 @@ footer { padding: 60px 0 20px; overflow: hidden; }
      글이 다른 칸보다 14px 왼쪽으로 밀린다. */
   .mm-mobile-sub.is-split .mm-col--cards { margin-left: -14px; margin-right: -14px; }
   .mm-mobile .mm-col--cards .mm-mobile-coltitle { margin-left: 0; margin-right: 0; }
-  .mm-mobile .mm-topics { gap: 10px; flex: none; }
+  /* 표지 카드도 두 줄로 편다 — 산업별 · 과제별과 같은 짜임이다. */
+  .mm-mobile .mm-topics {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; flex: none;
+  }
   .mm-mobile .mm-col--cards .mm-topic { flex: none; min-height: 92px; padding: 10px; }
   .footer-grid { grid-template-columns: repeat(5, 1fr); }
   .footer-brand { grid-column: 1 / -1; margin-bottom: 8px; }
@@ -686,6 +690,9 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
    떨어져 '에너지 · 유틸리티' 같은 항목이 감긴다. */
 @media (max-width: 380px) {
   .mm-mobile-sub.is-split .mm-mobile-col:not(.mm-col--cards) { grid-template-columns: 1fr; }
+  /* 표지 카드도 한 줄로 돌린다 — 두 줄이면 카드 폭이 130px 밑으로 떨어져
+     그래픽이 카드를 다 먹는다. */
+  .mm-mobile .mm-topics { grid-template-columns: 1fr; }
   /* 한 칸이 되면 세로선은 뜻이 없다 — 위아래로 놓인 두 축 사이에 선이 서 버린다. */
   .mm-mobile-sub.is-split .mm-mobile-col + .mm-mobile-col {
     border-left: none;
