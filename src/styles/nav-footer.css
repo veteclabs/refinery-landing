@@ -417,7 +417,7 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
 .mm-topic-art {
   position: absolute; right: 0; top: 12%;
   width: auto; height: 115%;
-  transform: translateX(41%);
+  transform: translateX(45%);
   /* ⚠️ max-width 를 풀어 둔다. 기둥 쪽(/industrial-ai · /energy-management 등)에는
      img { max-width: 100% } 가 걸려 있어, 그림이 카드 폭(245px)으로 눌려 가로만
      반으로 찌그러졌다(499 -> 243px). 높이만 주고 폭은 비율에 맡기는 그림이라
