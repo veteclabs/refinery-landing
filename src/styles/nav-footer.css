@@ -277,7 +277,7 @@ footer { padding: 60px 0 20px; overflow: hidden; }
      넓은 화면에서는 15px · #3A4856 인데, 서랍에서는 한 묶음 안의 세 축이 모두
      같은 글자로 읽혀야 한다(「전력관리」와 「산업 AI」가 한 화면에 선다). */
   .mm-mobile .mm-col--cards .mm-topic {
-    flex: none; min-height: 92px; padding: 10px;
+    flex: none; min-height: 120px; padding: 10px;
     font-size: 14.5px; color: var(--ink-700);
   }
   .footer-grid { grid-template-columns: repeat(5, 1fr); }
