@@ -730,10 +730,14 @@ img { max-width: 100%; height: auto; }
   .ind-hero-bg .ind-hero-row { display: block; }
   .ind-hero-bg .ind-hero-row .ind-eyebrow { margin-bottom: 14px; }
   .ind-hero-bg .ind-hero-row .ind-lede { margin-top: 20px; max-width: 600px; }
-  /* 사진 위 여백도 같은 폭에서 같이 바뀌어야 한다 — 태그라인 아래 여백과 늘
-     같은 값으로 두기로 했는데, 전에는 사진만 900px 에서 바뀌어 1100~901px
-     구간에서 43 대 14 로 벌어졌다. */
-  .ind-hero-figure { margin-top: 14px; }
+  /* 사진 위 23px — 사진 아래(다음 섹션까지 148px)와의 비율을 데스크탑과 같게 둔
+     값이다. 데스크탑이 43 / 276 = 1 : 6.4 인데, 14px 로 두면 1 : 10.6 이라
+     사진이 글에 붙고 아래만 휑했다. 23 / 148 = 1 : 6.4 다.
+     ⚠️ 전에는 태그라인 아래 여백(.ind-hero-row .ind-eyebrow 의 14px)과 늘 같은
+        값으로 묶어 두었다. 그 짝은 여기서 푼다 — 태그라인 아래는 '라벨과 제목'
+        사이라 바싹 붙어야 하고, 사진 위는 '글 묶음과 그림' 사이라 숨이 필요하다.
+        1100~901px 구간에서 둘이 벌어지던 옛 문제와는 다른 건이다. */
+  .ind-hero-figure { margin-top: 23px; }
 }
 .ind-hero-bg .ind-hero-actions { margin-top: 48px; gap: 16px; }
 /* 버튼 상자값도 예지보전과 맞춘다.
