@@ -2353,6 +2353,11 @@
        서 있어 기본 크기로는 영상 위에서 작아 보이고, 13/30 은 반대로 컸다. */
     #cta .btn-primary { color: #fff; border-color: transparent; padding: 11px 26px; font-size: 16px; }
     #cta .btn-primary:hover { background: #5A8FC5; border-color: #5A8FC5; }
+    /* CTA 문구의 좁은 폭 전용 줄 나눔. 산업별 · 과제별이 쓰는 .cta-br-m 과 같은
+       이름이지만, 그쪽 규칙은 .ind-page · .uc-page 아래로 묶여 있어 홈에는 닿지
+       않는다 — 여기서 제 몫으로 둔다. */
+    #cta h2 .cta-br-m { display: none; }
+    @media (max-width: 900px) { #cta h2 .cta-br-m { display: inline; } }
     /* 좁은 폭 — 하위 페이지의 CTA 버튼(.ind-cta .ind-btn-primary)과 같은 규격이다:
        10px 22px · 15px / 행간 22px(실측 높이 44px). 한때 여기만 16px / 48px 이었다.
        ⚠️ 바로 위 '#cta .btn-primary' 와 자릿수가 같아 반드시 그 뒤에 와야 한다.
