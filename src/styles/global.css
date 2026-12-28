@@ -2116,6 +2116,13 @@
     @media (max-width: 900px) {
       .security-grid.sec-pg-a .sec-card:nth-child(2) .sec-card-img,
       .security-grid.sec-pg-b .sec-card:nth-child(1) .sec-card-img { aspect-ratio: 398 / 180; }
+      /* 그 둘의 그림은 606x180 짜리 넓은 판이다. 398/180 칸에 contain 으로
+         넣으면 폭에 맞춰 줄어 세로 101px 밖에 안 차고(다른 카드는 154px),
+         그림만 작아 보인다. 칸을 채우게 cover 로 바꾼다 — 좌우가 잘린다.
+         ⚠️ !important 다. 마크업의 <img> 가 style="…object-fit:contain" 를
+            직접 달고 있어, 선택자를 아무리 길게 써도 인라인을 못 이긴다. */
+      .security-grid.sec-pg-a .sec-card:nth-child(2) .sec-card-img img,
+      .security-grid.sec-pg-b .sec-card:nth-child(1) .sec-card-img img { object-fit: cover !important; }
       /* 그림을 맞춘 뒤에도 3 번이 2px 낮았다 — 글 상자가 그만큼 짧다. 한 칸
          격자라 1fr 이 가장 높은 카드에 모두를 맞춘다. */
       .security-grid { grid-auto-rows: 1fr; }
