@@ -209,17 +209,19 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
       ],
     },
     [
-      { title: '제품', items: [{ label: '제품 소개', href: '/why-refinery' }] },
       {
       // 헤더 솔루션 패널의 '주제별' 과 같은 묶음 · 같은 순서다.
-      // ⚠️ 생산관리시스템도 헤더에서 빠져 여기서도 뺐다. 위와 같다 —
+      // ⚠️ 생산관리시스템도 헤더에서 빠져 여기서도 뺐다. 과제별과 같다 —
       //    /production-management 는 남아 있고 링크만 없다.
+      // ⚠️ 솔루션에 딸린 칸이라 산업별 · 과제별 바로 뒤에 선다. '제품' 은
+      //    그 아래다 — 한때 반대였다.
       title: '주제별',
       items: [
         { label: '산업 AI', href: '/industrial-ai' },
         { label: '에너지관리시스템', href: '/energy-management' },
       ],
       },
+      { title: '제품', items: [{ label: '제품 소개', href: '/why-refinery' }] },
       // 헤더에서 패널 없는 단독 축이라 푸터에서도 한 줄이다('제품' 칸과 같은 꼴).
       { title: '리소스', items: [{ label: '리소스', href: '/blog' }] },
     ],
@@ -261,7 +263,6 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
       ],
     },
     [
-      { title: 'Product', items: [{ label: 'Product overview', href: '/en/why-refinery' }] },
       {
       // 한국어 푸터와 같은 목록·순서다.
       title: 'By topic',
@@ -270,6 +271,7 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: 'Energy management', href: '/en/energy-management' },
       ],
       },
+      { title: 'Product', items: [{ label: 'Product overview', href: '/en/why-refinery' }] },
       { title: 'Resources', items: [{ label: 'Resources', href: '/en/blog' }] },
     ],
     {
