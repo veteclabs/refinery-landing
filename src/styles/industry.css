@@ -2359,7 +2359,15 @@ img { max-width: 100%; height: auto; }
 .ind-en .ind-grid-rule .ind-card p { text-wrap: pretty; }
 
 @media (max-width: 640px) {
-  .ind-uc-shell { padding: 24px 20px; }
+  /* 좌우 20px 만 남긴다. 위아래 24px 은 걷었다 — 02 섹션(.ind-usecases)만
+     판 위여백(108px) 위에 24px 을 더 얹어, 다른 섹션과 간격이 달라 보였다.
+     ⚠️ 글만 보고는 안 보인다. 판 여백은 똑같이 108px 인데 통이 안쪽에서
+        더 먹는 것이라, 섹션의 padding 만 비교하면 같게 나온다. */
+  .ind-uc-shell { padding: 0 20px; }
+  /* 아래쪽도 같은 이야기다. 항목 사이를 띄우는 아래 여백이 마지막 항목에도
+     붙어, 섹션의 108px 위에 한 겹 더 얹혔다. 마지막만 걷는다.
+     ⚠️ 항목 사이 여백은 그대로다 — 마지막 항목만 0 이다. */
+  .ind-uc-item:last-child { padding-bottom: 0; }
 }
 
 /* ───────── 좁은 화면 — 박아 둔 단락 나눔을 전부 푼다
