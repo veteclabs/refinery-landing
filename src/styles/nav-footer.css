@@ -138,7 +138,10 @@
       padding: 8px 24px 20px;
       max-height: calc(100vh - var(--header-h));
       overflow-y: auto;
-      box-shadow: 0 12px 24px rgba(10,14,20,0.10);
+      /* 그림자는 두지 않는다 — 번지는 몫(blur 24)이 위로도 올라가 헤더의 아래쪽
+         (y 58~68)을 255 -> 252 로 물들였다. 서랍과 헤더가 같은 흰 면이라 그 띠만
+         이음새처럼 보였다. 서랍은 화면을 꽉 채우므로 아래쪽 그림자도 보일 자리가 없다. */
+      box-shadow: none;
       z-index: 99;
     }
 .mobile-nav-panel.open { display: flex; }
