@@ -1121,7 +1121,7 @@ const jsonLd = [
         아래 0), CTA 는 .ind-cta 로 선택자가 달라 이 규칙이 닿지 않는다. */
   .uc-redesigned .ind-section { padding: 180px 0; }
   @media (max-width: 900px) {
-    .uc-redesigned .ind-section { padding: 135px 0; }
+    .uc-redesigned .ind-section { padding: 108px 0; }
   }
   /* 질문 ↔ 더 살펴보기 사이는 180px 이다 — 다른 섹션 사이(180 + 180 = 360)의
      절반이다. 질문 묶음이 제 판을 갖고 있어 두 섹션이 한 덩어리로 읽히는
@@ -1148,10 +1148,14 @@ const jsonLd = [
      화면에서 절반이던 자리가 폰에서는 오히려 더 벌어진다(84 < 90).
      ⚠️ 산업별도 같은 처리다(industry.css 의 .ind-industry 블록). */
   @media (max-width: 900px) {
-    .uc-redesigned .uc-faq-section { padding-bottom: 68px; }
-    .uc-redesigned .uc-faq-section + .ind-section { padding-top: 68px; }
-    .uc-redesigned .ind-soft:has(+ .ind-section) { padding-bottom: 68px; }
-    .uc-redesigned .ind-soft + .ind-section { padding-top: 68px; }
+    /* ⚠️ 폰에서는 '절반으로 좁히는 자리' 를 두지 않는다 — 섹션 사이가 216과
+       108 두 가지로 서서 01 ↔ 02 가 다른 쪽보다 넓어 보였다. 넓은 폭의 2:1
+       리듬은 한 화면에 섹션이 여럿 들어올 때 읽히는 것이라, 한 번에 하나씩
+       지나가는 폰에서는 들쭉날쭉으로만 읽힌다. 값은 기본과 같은 108px 이다. */
+    .uc-redesigned .uc-faq-section { padding-bottom: 108px; }
+    .uc-redesigned .uc-faq-section + .ind-section { padding-top: 108px; }
+    .uc-redesigned .ind-soft:has(+ .ind-section) { padding-bottom: 108px; }
+    .uc-redesigned .ind-soft + .ind-section { padding-top: 108px; }
   }
   /* 제목이 위, 질문 판이 아래다. 공통값(.uc-faq-head)은 제목 왼쪽 · 목록
      오른쪽 두 칸인데, 그 자리 나눔을 풀고 한 칸으로 세운다.
@@ -1790,7 +1794,7 @@ const jsonLd = [
   }
   @media (max-width: 900px) {
     /* 110 -> 51px. 다른 섹션과 같은 비다. */
-    .uc-cta-bg { padding: 83px 0; }
+    .uc-cta-bg { padding: 66px 0; }
   }
   /* ───────────────────────────────────────────────────────────
      글자 크기는 폭을 따라 줄어든다.

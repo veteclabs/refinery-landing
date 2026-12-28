@@ -184,7 +184,7 @@ footer { padding: 60px 0 20px; overflow: hidden; }
    ⚠️ 데스크탑은 60px 그대로다. 아래 20px 도 건드리지 않는다.
    ⚠️ 안 줄이면 폰에서 푸터 위(60)가 CTA 안여백(51)보다 넓어, 넓은 폭의
       순서(섹션 > CTA > 푸터)가 뒤집힌다. */
-@media (max-width: 900px) { footer { padding-top: 45px; } }
+@media (max-width: 900px) { footer { padding-top: 36px; } }
 /* 브랜드 + 5열(제품 · 산업별 · 과제별 · 주제별 · 약관).
    솔루션 한 열에 산업 7 + 과제 7을 넣으면 14줄이 되어 푸터가 세로로 길어진다.
    헤더 메가메뉴와 같은 축으로 둘로 나눈다. 두 열은 항목 이름이 길어 조금 넓게.
@@ -341,8 +341,9 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
         헤더 바와 창 사이에 회색 띠가 생겨, 붙어 내려온 카드로 읽히지 않는다.
         y 를 키울수록 창 아래쪽에만 깔린다.
      ⚠️ 테두리 한 줄(--ink-200)은 그대로 둔다. 그림자만으로는 흰 면 위에서
-        경계가 서지 않는다 — 옅게 갈수록 더 그렇다. */
-  box-shadow: 0 14px 24px rgba(22, 32, 44, .05);
+        경계가 서지 않는다 — 옅게 갈수록 더 그렇다.
+     ⚠️ 알파는 14 -> 8 -> 5 -> 7% 로 왔다. 처음(14%)의 절반쯤이다. */
+  box-shadow: 0 14px 24px rgba(22, 32, 44, .07);
   overflow: hidden;
 }
 .mm-item.has-panel:hover .mm-panel, .mm-item.has-panel:focus-within .mm-panel { opacity: 1; visibility: visible; transform: translateY(0); }
