@@ -56,10 +56,38 @@ const ogLocale = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' }[lang];
       <link rel="icon" href="/fav_refienry-symbol.svg" type="image/svg+xml">
       <meta name="theme-color" content="#ffffff">
     <Analytics />
+    {/* 그림 저장 막기 — 오른쪽 클릭 메뉴와 길게 누르기 메뉴를 막고, 끌어다
+        놓기로 파일을 빼내는 것도 막는다.
+        ⚠️ 비개발자에게만 통하는 울타리다. 개발자 도구의 네트워크 탭이나 주소를
+           직접 여는 방법은 그대로 열려 있다 — 파일을 못 가져가게 하는 수단이
+           아니라, 무심코 저장하는 것을 막는 수단이다.
+        ⚠️ 메뉴 자체를 통째로 막지 않는다. 그림 위에서만 막아, 글을 복사하거나
+           링크를 새 탭에서 여는 평소 동작은 그대로다. */}
+    <style is:global>
+      img, svg {
+        -webkit-touch-callout: none;   /* iOS 길게 누르기 메뉴 */
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+    </style>
     <slot name="head" />
   </head>
   <body>
     <slot />
     <CookieConsent />
+    <script is:inline>
+      (function () {
+        var onImg = function (e) {
+          var t = e.target;
+          if (!t) return;
+          if (t.tagName === 'IMG' || t.tagName === 'SVG' || (t.closest && t.closest('svg'))) {
+            e.preventDefault();
+          }
+        };
+        document.addEventListener('contextmenu', onImg);
+        document.addEventListener('dragstart', onImg);
+      })();
+    </script>
   </body>
 </html>
