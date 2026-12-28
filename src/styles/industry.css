@@ -543,7 +543,7 @@ img { max-width: 100%; height: auto; }
    84 -> 60px(0.71 배)으로 준다. CTA 도 같은 비다.
    ⚠️ 산업별 · 과제별 · 주제별 · 제품 소개의 CTA 는 .ind-cta-bg · .uc-cta-bg ·
       .ai-cta-bg 가 한 단 높은 자릿수로 덮어써 110 -> 51px 이다. */
-@media (max-width: 900px) { .ind-cta { padding: 65px 0; } }
+@media (max-width: 900px) { .ind-cta { padding: 69px 0; } }
 /* 바닥 26 -> 25px. 섹션 제목이 clamp(28px, …) 이라 폰에서 둘 다 바닥에 닿으면
    28 대 26 — 7% 차이였다. 넓은 폭은 45 대 40 으로 11% 다. 25 / 28 이 같은 11%.
    ⚠️ 같은 clamp 를 쓰는 자리가 다섯이다(여기 · 기둥 CTA · 회사 소개 맺음 ·
@@ -600,8 +600,8 @@ img { max-width: 100%; height: auto; }
   .ind-page .ind-flow-arrow::before { display: none; }
 }
 @media (max-width: 560px) {
-  .ind-hero { padding: 118px 0 56px; }
-  .ind-section { padding: 60px 0; }
+  .ind-hero { padding: 133px 0 63px; }
+  .ind-section { padding: 63px 0; }
   .ind-usecase { grid-template-columns: 1fr; gap: 14px; }
   .ind-usecase dl > div { grid-template-columns: 44px 1fr; gap: 10px; }
   .ind-flow-arrow { transform: rotate(90deg); width: 100%; justify-content: center; }
@@ -695,7 +695,7 @@ img { max-width: 100%; height: auto; }
    먹는다. 리소스 쪽(.res-page .ind-hero)이 같은 폭에서 쓰는 값과 맞췄다 —
    두 쪽의 라벨 · 대제목이 같은 자리에서 시작한다. */
 @media (max-width: 900px) {
-  .ind-hero-bg { padding-top: 120px; }
+  .ind-hero-bg { padding-top: 135px; }
 }
 .ind-hero-bg > .ind-container { width: 100%; }
 /* ⚠️ 히어로 대제목은 섹션 제목(45px)보다 한 단 크다. 둘이 같으면 페이지의 h1 이
@@ -904,7 +904,7 @@ img { max-width: 100%; height: auto; }
 }
 @media (max-width: 900px) {
   /* 110 -> 51px. 다른 섹션과 같은 비(0.467)로 줄인다. */
-  .ind-cta-bg { padding: 51px 0; }
+  .ind-cta-bg { padding: 83px 0; }
 }
 /* ⚠️ min-width로 배율을 세로 기준에 묶는다. 섹션이 사진보다 훨씬 납작해
    object-fit: cover의 배율이 가로에 끌려간다. 그대로 두면 폭이 줄수록 사진이
@@ -1262,14 +1262,14 @@ img { max-width: 100%; height: auto; }
 .ind-industry .ind-benefits { padding-top: 90px; }/* 좁은 폭 값도 과제별과 같다. 공통 .ind-section 의 560px 분기(60px)는 특이도가
    낮아(0,1,0) 위 규칙에 져서 산업 상세에는 닿지 않았다. */
 @media (max-width: 900px) {
-  .ind-industry .ind-section { padding: 84px 0; }
+  .ind-industry .ind-section { padding: 135px 0; }
   /* 넓은 화면의 리듬을 같은 비로 가져온다 — 거기서는 기본 180px 에 솔루션 구조를
      앞뒤로 낀 세 경계만 90px(절반)이다. 좁은 폭의 기본이 84px 이므로 절반은 42px.
      ⚠️ 이 세 줄이 없으면 좁은 폭에서 모두 84px 로 평평해져, '같은 화제가 이어지는
         자리' 와 '화제가 바뀌는 자리' 의 구분이 사라진다. */
-  .ind-industry .ind-usecases { padding-bottom: 42px; }
-  .ind-industry .ind-arch { padding-top: 42px; padding-bottom: 42px; }
-  .ind-industry .ind-benefits { padding-top: 42px; }
+  .ind-industry .ind-usecases { padding-bottom: 68px; }
+  .ind-industry .ind-arch { padding-top: 68px; padding-bottom: 68px; }
+  .ind-industry .ind-benefits { padding-top: 68px; }
 }
 
 /* 대제목 왼쪽 · 소제목 오른쪽으로 한 줄에 나눈다 — 랜딩 .section-header-row와
