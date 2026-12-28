@@ -604,11 +604,15 @@ a.mm-card:hover { background: var(--ink-50); color: var(--ink-900); }
 
 /* 모바일 메가메뉴 */
 .mm-mobile { flex-direction: column; }
-.mm-mobile-group { border-bottom: 1px solid var(--ink-100); padding: 4px 0; }
+/* 묶음 사이 가로선은 두지 않는다 — 2026-12-28 에 걷었다. 최상위 줄이 16px · 600
+   으로 하위 항목(14.5px · ink-700)보다 뚜렷해 선이 없어도 묶음이 갈린다.
+   여백(4px)은 선이 있던 자리 그대로 둔다. */
+.mm-mobile-group { padding: 4px 0; }
 /* 묶음 제목에는 아래선이 없다 — .mobile-nav-panel a의 공통 아래선이 여기까지 붙어
    '솔루션' 밑에 선이 하나, 묶음 끝에 또 하나가 그어져 층이 두 겹으로 보였다.
    가로선은 묶음 경계(.mm-mobile-group)만 담당한다. */
-.mobile-nav-panel .mm-mobile-top { display: block; font-size: 16px; font-weight: 600; color: var(--ink-900); padding: 12px 0 6px; border-bottom: none; }
+/* 아래 여백 6 -> 10px — 최상위 줄도 44px 을 넘긴다(42 -> 46px). */
+.mobile-nav-panel .mm-mobile-top { display: block; font-size: 16px; font-weight: 600; color: var(--ink-900); padding: 12px 0 10px; border-bottom: none; }
 /* 항목을 묶음 제목보다 들여쓰지 않는다 — 12px 들여쓰기가 있으면 제목과 항목의
    왼쪽 축이 두 개가 되어 목록이 들쭉날쭉해 보인다. 층 구분은 글자 크기·굵기가 맡는다. */
 .mm-mobile-sub { display: flex; flex-direction: column; padding: 0 0 8px; }
@@ -682,8 +686,12 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
      글이 다른 칸보다 14px 왼쪽으로 밀린다. 안여백만 남긴다. */
   .mm-mobile-sub.is-split .mm-col--cards { margin-left: 0; margin-right: 0; }
 }
-.mm-mobile-sub a { font-size: 14.5px; color: var(--ink-700); padding: 7px 0; border: none !important; }
-.mm-mobile-sub .mm-soon { padding: 7px 0; font-size: 14.5px; }
+/* 위아래 여백 7 -> 11px — 손가락이 닿는 높이를 36 -> 44px 로 올린다.
+   14.5px 글자의 줄 높이가 22px 이라 11 + 22 + 11 = 44 다.
+   ⚠️ 44px 은 iOS · Android 안내가 함께 드는 최소값이다. 36px 로 두면 줄 사이가
+      8px 밖에 없어 옆줄을 누르기 쉽다. 서랍은 세로로 스크롤되므로 길어져도 된다. */
+.mm-mobile-sub a { font-size: 14.5px; color: var(--ink-700); padding: 11px 0; border: none !important; }
+.mm-mobile-sub .mm-soon { padding: 11px 0; font-size: 14.5px; }
 
 /* 브레이크포인트: 메가메뉴는 넓은 폭 필요 → 980px에서 햄버거로 전환 */
 @media (max-width: 980px) {
