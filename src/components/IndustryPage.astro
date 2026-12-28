@@ -471,7 +471,16 @@ const ucShift = (h: number) =>
         <source src="/cta/page-cta/industry-cta-terrain.mp4" type="video/mp4" />
       </video>
       <div class="ind-container">
-        <h2>{lines(ind.cta.title).map((l, i) => (<>{i > 0 && <><br />{' '}</>}{l}</>))}</h2>
+        {/* CTA 문구의 줄 나눔은 두 갈래다.
+            · \n — 넓은 화면의 줄 나눔. 900px 이하에서는 industry.css 가 숨긴다.
+            · |  — 좁은 화면 전용. 평소에는 숨고 900px 이하에서만 선다(.cta-br-m).
+            산업마다 이름 길이가 달라 폭으로는 같은 자리에서 끊을 수 없어,
+            끊을 자리를 글에 직접 박는다. 영문 데이터에는 | 가 없어 그대로다. */}
+        <h2>{lines(ind.cta.title).map((l, i) => (
+          <>{i > 0 && <><br />{' '}</>}{l.split('|').map((part, j) => (
+            <>{j > 0 && <><br class="cta-br-m" />{' '}</>}{part}</>
+          ))}</>
+        ))}</h2>
         <a href={T.contactHref} class="ind-btn-primary ind-btn-lg">{ind.cta.buttonLabel}</a>
       </div>
     </section>
