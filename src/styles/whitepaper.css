@@ -124,7 +124,9 @@
        대제목 → 구분선  80 -> 56px
        구분선 → 부제    48 -> 34px
        절 사이 · 요약 → 01 배지  80 -> 56px (아래 .wp-md h2 블록이 쥔다) */
-  .wp-header-foot { margin-top: 56px; padding-top: 34px; }
+  /* 56 -> 40px. 대제목과 그 아래 메타 줄 사이다 — 둘이 한 덩어리로 읽혀야
+     하는 자리라 좁힌다(넓은 폭 80 의 0.5 배). */
+  .wp-header-foot { margin-top: 40px; padding-top: 34px; }
 }
 /* 대제목 — 솔루션 히어로(.ind-hero-bg h1)와 같은 값이다.
    45 -> 54px 로 한 단 커지고 굵기는 700 -> 600 으로 내린다.
@@ -132,7 +134,9 @@
       글자가 작아져도 조임이 그대로라 과하게 붙는다.
    ⚠️ 4.2vw 는 1286px 에서 54 에 닿는다 — 그보다 넓으면 54px 로 고정된다. */
 .wp-title {
-  font-size: clamp(30px, 4.2vw, 54px); font-weight: 600;
+  /* 바닥 30 -> 34px. 리소스 목록 · 솔루션 히어로(.ind-hero-bg h1)와 같은
+     clamp 이다 — 그쪽이 30 에서 34 로 올라갈 때 여기만 남아 있었다. */
+  font-size: clamp(34px, 4.2vw, 54px); font-weight: 600;
   letter-spacing: -0.03em; line-height: 1.3; margin: 0; color: var(--text);
   word-break: keep-all;
 }
@@ -449,7 +453,11 @@
    미디어 쿼리는 특정도를 올리지 않아, 머리말 쪽 @media 에 같이 적었더니
    바탕값이 이겨 390px 에서 80px 이 그대로 남았다. */
 @media (max-width: 900px) {
-  .wp-md h2 { margin-top: 56px; scroll-margin-top: 56px; }
+  /* 56 -> 72px. 절과 절 사이의 쉼이다 — 56 으로는 글이 이어 붙어 보였다.
+     ⚠️ 대제목 아래(.wp-header-foot)와 한때 같은 56px 이었다. 두 자리는 쓰임이
+        다르다 — 여기는 넓어야 절이 끊기고, 거기는 좁아야 제목과 메타가 한
+        덩어리로 읽힌다. 같이 움직이지 않는다. */
+  .wp-md h2 { margin-top: 72px; scroll-margin-top: 72px; }
   /* 날짜 줄도 한 단 내린다 — 17px 은 본문(16px)보다 크다. 글 상세와 같은 값. */
   .wp-meta { font-size: 15px; }
 }
