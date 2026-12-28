@@ -2349,6 +2349,18 @@ img { max-width: 100%; height: auto; }
   .uc-page .ind-cta h2 br { display: inline !important; }
 }
 
+/* ───────── 01 섹션(현장이 겪는 문제) 제목은 폰에서도 <br> 를 살린다
+   데스크탑은 「지금 <산업 이름> 현장이 / 겪는 문제입니다」 로 끊는데, 900px
+   이하에서 위 규칙이 <br> 을 숨기면 자연 감김에 맡겨진다. 산업 이름이 짧은
+   다섯 곳(전자 및 정밀 · 철강 및 소재 · 화학 및 소재 · 기계 및 플랜트 ·
+   식품 및 음료)은 「… 현장이 겪는 / 문제입니다」 로 끊겨 데스크탑과 달랐다.
+   ⚠️ 글이 짧아 <br> 를 살려도 각 줄이 칸을 넘지 않는다(390px 에서 실측).
+   ⚠️ CTA 와 같은 처리다 — 그쪽은 좁은 화면 전용 줄 나눔(|)을 따로 두었고,
+      여기는 데스크탑과 같은 자리라 있는 <br> 를 그대로 쓴다. */
+@media (max-width: 900px) {
+  .ind-page .ind-challenges .ind-head h2 br { display: inline !important; }
+}
+
 /* ───────── 좁은 화면 — 캡션의 덩어리 나눔도 푼다
    흐름 · 연동 캡션(.ind-flow-note · .ind-systems-note)은 <br> 이 아니라
    문장마다 <span class="note-s"> 를 두고 flex 로 띄워 '한 문장이 한 덩어리로
