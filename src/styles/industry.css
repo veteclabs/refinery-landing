@@ -2429,12 +2429,16 @@ img { max-width: 100%; height: auto; }
    ⚠️ 뒤에 '면 있는 섹션' 이 오면 아래 여백을 남긴다(:has(+ …) 셋). 걷으면 글이
       그 면의 윗변에 바로 붙는다 — 면의 위 여백은 면 안이라 글과 면 사이를
       띄워 주지 못한다. 거기서는 앞 섹션의 아래 108px 이 그 몫을 한다.
-      대상은 어두운 띠 둘뿐이다 — CTA 띠(.ind-cta)와 01 의 띠(.ind-section-bg).
-      ⚠️ 한때 .ind-soft · .ind-arch · .wr-flow 도 넣었다. 셋 다 배경 그림을
-         깔고 있어 '면 있음' 으로 보였지만 면색이 흰색이라 눈에는 안 보인다 —
-         그런 섹션의 위 여백은 빈자리로 읽히므로, 앞 섹션의 아래 여백까지
-         남기면 두 배(216px)가 된다. 기준은 '배경이 있느냐' 가 아니라
-         '면색이 바탕과 다르냐' 다.
+      대상은 넷이다 — CTA 띠(.ind-cta) · 01 의 띠(.ind-section-bg) · 과제별의
+      연한 면(.ind-soft) · 제품 소개의 흐름(.wr-flow).
+      ⚠️ 기준은 '배경이 있느냐' 가 아니라 '섹션 윗변에서 면색이 흰색이 아니냐'
+         다. 셋 다 배경 그림을 깔고 있지만 시작 색이 다르다.
+           .wr-flow · 과제별 .ind-soft  윗변이 rgb(238,244,251) — 면이 보인다.
+           산업별 .ind-arch            윗변이 흰색이고 아래로 가며 물든다 —
+                                       면이 안 보이므로 목록에서 뺀다.
+         산업별의 .ind-soft 는 01 의 어두운 띠라 .ind-section-bg 로도 걸린다.
+      ⚠️ 윗변 색은 computed backgroundImage 의 첫 색을 보면 된다. 섹션 전체의
+         backgroundColor 만 보면 셋 다 흰색으로 읽혀 가려낼 수 없다.
    ⚠️ 제품 소개의 마지막 섹션(.wr-caps-sec)은 이름으로 따로 뺀다. 뒤가 CTA
       띠인데 그 사이에 <script> 가 둘 끼어 있어 ':has(+ .ind-cta)' 가 못 맞는다.
       ⚠️ 쪽의 <style> 에서 되돌리려 해도 안 된다 — :not() 이 쌓여 이 선택자가
@@ -2448,8 +2452,8 @@ img { max-width: 100%; height: auto; }
    ⚠️ :not() 셋이 자릿수를 올려 준다(0,5,0) — 앞의 padding 규칙들(0,2,0)을
       이긴다. */
 @media (max-width: 900px) {
-  .ind-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero):not(.wr-caps-sec):not(:has(+ .ind-cta)):not(:has(+ .ind-section-bg)),
-  .uc-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero):not(.wr-caps-sec):not(:has(+ .ind-cta)):not(:has(+ .ind-section-bg)) { padding-bottom: 0; }
+  .ind-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero):not(.wr-caps-sec):not(.wr-os):not(:has(+ .ind-cta)):not(:has(+ .ind-section-bg)):not(:has(+ .ind-soft)):not(:has(+ .wr-flow)),
+  .uc-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero):not(.wr-caps-sec):not(.wr-os):not(:has(+ .ind-cta)):not(:has(+ .ind-section-bg)):not(:has(+ .ind-soft)):not(:has(+ .wr-flow)) { padding-bottom: 0; }
 }
 
 @media (max-width: 900px) {
