@@ -8,7 +8,9 @@
 // 둘 다 카드로 펴는 묶음(리소스·회사)에서만 쓴다.
 // desc는 이름을 되풀이하지 않고 '거기 가면 무엇이 있는지'를 적는다.
 export type NavLink = { label: string; href?: string; badge?: string; icon?: string; desc?: string };
-export type NavGroup = { title?: string; items: NavLink[] };
+/** cards — 항목을 카드로 편다(지금은 솔루션의 '주제별'). 아이콘으로 카드를 가르는
+ *  mm-cardgroup 과 다른 꼴이다 — 면을 크게 두고 그 아래 이름만 적는다. */
+export type NavGroup = { title?: string; items: NavLink[]; cards?: boolean };
 export type NavMenu = { label: string; href: string; groups?: NavGroup[] };
 export type FooterCol = { title: string; items: NavLink[] };
 /** 푸터 한 칸. 배열이면 한 칸 안에 묶음을 위아래로 쌓는다(제품 + 리소스). */
@@ -50,32 +52,35 @@ export const navMenu: Record<Lang, NavMenu[]> = {
           // '산업별'과 짝을 이루는 축 이름. 목적지는 /use-cases 그대로.
           title: '과제별',
           items: [
-            { label: '예지보전', href: '/use-cases/predictive-maintenance' },
-            { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
             { label: '전력관리', href: '/use-cases/power-management' },
             { label: '전력품질', href: '/use-cases/power-quality' },
             { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
             { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
+            { label: '예지보전', href: '/use-cases/predictive-maintenance' },
             { label: '품질 예측', href: '/use-cases/quality-prediction' },
+            { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
+          ],
+        },
+        {
+          /* 카테고리 낱말로 찾는 사람을 받는 칸. '에너지관리시스템이란?' 처럼
+             "OO이란?" 으로 여는 기둥 페이지만 여기 둔다.
+             ⚠️ 아이콘 · 설명을 달지 말 것 — 아이콘이 하나라도 있으면 Nav.astro 가
+                카드로 그리는데, 셋째 칸은 좁아 '에너지관리시 스템' 처럼 글자가 끊긴다. */
+          title: '주제별',
+          cards: true,
+          items: [
+            { label: '산업 AI', href: '/industrial-ai' },
+            { label: '에너지관리시스템', href: '/energy-management' },
           ],
         },
       ],
     },
     {
+      // 2026-11-24 패널을 걷었다. 기둥 페이지 셋(산업 AI · 에너지관리시스템 ·
+      // 생산관리시스템)을 솔루션의 '주제별' 로 옮기고 나니 /blog 한 장만 남아,
+      // 회사 소개와 같은 기준으로 단독 링크로 둔다.
       label: '리소스',
       href: '/blog',
-      groups: [
-        {
-          title: '리소스',
-          items: [
-            { label: '산업 AI', href: '/industrial-ai', icon: 'sparkle', desc: '업종을 가리지 않는 AI 활용법' },
-            // 푸터에는 있는데 헤더에만 빠져 있었다. 페이지는 한국어로 있다.
-            { label: '에너지관리시스템', href: '/energy-management', icon: 'gauge', desc: '전기 ⁠· 가스 ⁠· 스팀 ⁠· 용수 통합 관리' },
-            { label: '블로그', href: '/blog', icon: 'article', desc: '현장 적용 사례와 기술 노트' },
-            { label: '자료실', href: '/resources', icon: 'folder-open', desc: '백서 ⁠· 리포트 ⁠· 제품 자료' },
-          ],
-        },
-      ],
     },
     {
       // 패널을 열어도 갈 수 있는 곳이 회사 소개 하나뿐이었다(나머지 셋은 '예정').
@@ -112,13 +117,21 @@ export const navMenu: Record<Lang, NavMenu[]> = {
         {
           title: 'By challenge',
           items: [
-            { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
-            { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
             { label: 'Power management', href: '/en/use-cases/power-management' },
             { label: 'Power quality', href: '/en/use-cases/power-quality' },
             { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
             { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
+            { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
             { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
+            { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
+          ],
+        },
+        {
+          title: 'By topic',
+          cards: true,
+          items: [
+            { label: 'Industrial AI', href: '/en/industrial-ai' },
+            { label: 'Energy management', href: '/en/energy-management' },
           ],
         },
       ],
@@ -126,18 +139,6 @@ export const navMenu: Record<Lang, NavMenu[]> = {
     {
       label: 'Resources',
       href: '/en/blog',
-      groups: [
-        {
-          title: 'Resources',
-          items: [
-            // 한국어와 같은 목록·순서다.
-            { label: 'Industrial AI', href: '/en/industrial-ai', icon: 'sparkle', desc: 'AI that fits any industry' },
-            { label: 'Energy management', href: '/en/energy-management', icon: 'gauge', desc: 'All utilities in one view' },
-            { label: 'Blog', href: '/en/blog', icon: 'article', desc: 'Field notes and case studies' },
-            { label: 'Resource library', href: '/en/resources', icon: 'folder-open', desc: 'Whitepapers and reports' },
-          ],
-        },
-      ],
     },
     {
       label: 'About',
@@ -178,6 +179,8 @@ export const legalLinks: Record<Lang, NavLink[]> = {
       리소스 위에 얹어 한 칸을 같이 쓴다(배열로 적으면 Footer 가 쌓아 준다). */
 export const footerCols: Record<Lang, FooterColumn[]> = {
   ko: [
+    // 다섯 칸: 제품 · 산업별 · 과제별 · 주제별(리소스 · 회사 포함) · 약관.
+    { title: '제품', items: [{ label: '제품 소개', href: '/why-refinery' }] },
     {
       // 헤더 메가메뉴의 '산업별'과 같은 목록·순서다.
       title: '산업별',
@@ -193,42 +196,50 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
     },
     {
       // 헤더 메가메뉴의 '과제별'과 같은 목록·순서다.
+      // ⚠️ 사출 모니터링은 헤더에서 빠져 여기서도 뺐다. 페이지(/use-cases/
+      //    injection-molding)는 그대로 있고 sitemap 에도 남는다 — 사이트 안에서
+      //    그리로 가는 링크만 없다.
       title: '과제별',
       items: [
-        { label: '예지보전', href: '/use-cases/predictive-maintenance' },
-        { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
         { label: '전력관리', href: '/use-cases/power-management' },
         { label: '전력품질', href: '/use-cases/power-quality' },
         { label: '공장 에너지관리', href: '/use-cases/factory-energy' },
         { label: '에너지 최적화', href: '/use-cases/energy-optimization' },
+        { label: '예지보전', href: '/use-cases/predictive-maintenance' },
         { label: '품질 예측', href: '/use-cases/quality-prediction' },
+        { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
       ],
     },
     [
-      { title: '제품', items: [{ label: '제품 소개', href: '/why-refinery' }] },
       {
-      title: '리소스',
+      // 헤더 솔루션 패널의 '주제별' 과 같은 묶음 · 같은 순서다.
+      // ⚠️ 생산관리시스템도 헤더에서 빠져 여기서도 뺐다. 과제별과 같다 —
+      //    /production-management 는 남아 있고 링크만 없다.
+      title: '주제별',
       items: [
         { label: '산업 AI', href: '/industrial-ai' },
         { label: '에너지관리시스템', href: '/energy-management' },
-        { label: '블로그', href: '/blog' },
-        { label: '자료실', href: '/resources' },
       ],
       },
+      // 헤더에서 패널 없는 단독 축이라 푸터에서도 한 줄이다.
+      // 이 칸에 함께 쌓는다 — 셋 다 줄이 짧아 제 칸을 가질 값이 없다.
+      { title: '리소스', items: [{ label: '리소스', href: '/blog' }] },
+      {
+        title: '회사',
+        items: [
+          { label: '회사 소개', href: '/company' },
+          { label: '문의하기', href: '/contact' },
+        ],
+      },
     ],
-    {
-      title: '회사',
-      items: [
-        { label: '회사 소개', href: '/company' },
-        { label: '문의하기', href: '/contact' },
-      ],
-    },
     {
       title: '약관',
       items: legalLinks.ko,
     },
   ],
   en: [
+    // 한국어 푸터와 같은 다섯 칸이다.
+    { title: 'Product', items: [{ label: 'Product overview', href: '/en/why-refinery' }] },
     {
       title: 'By industry',
       items: [
@@ -244,35 +255,33 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
     {
       title: 'By challenge',
       items: [
-        { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
-        { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
         { label: 'Power management', href: '/en/use-cases/power-management' },
         { label: 'Power quality', href: '/en/use-cases/power-quality' },
         { label: 'Factory energy management', href: '/en/use-cases/factory-energy' },
         { label: 'Energy optimization', href: '/en/use-cases/energy-optimization' },
+        { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
         { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
+        { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
       ],
     },
     [
-      { title: 'Product', items: [{ label: 'Product overview', href: '/en/why-refinery' }] },
       {
-      title: 'Resources',
+      // 한국어 푸터와 같은 목록·순서다.
+      title: 'By topic',
       items: [
-        // 한국어 푸터와 같은 목록·순서다.
         { label: 'Industrial AI', href: '/en/industrial-ai' },
         { label: 'Energy management', href: '/en/energy-management' },
-        { label: 'Blog', href: '/en/blog' },
-        { label: 'Resource library', href: '/en/resources' },
       ],
       },
+      { title: 'Resources', items: [{ label: 'Resources', href: '/en/blog' }] },
+      {
+        title: 'Company',
+        items: [
+          { label: 'About', href: '/en/company' },
+          { label: 'Contact', href: '/en/contact' },
+        ],
+      },
     ],
-    {
-      title: 'Company',
-      items: [
-        { label: 'About', href: '/en/company' },
-        { label: 'Contact', href: '/en/contact' },
-      ],
-    },
     {
       // 링크는 legalLinks.en — 영어판이 있는 문서만 /en/*로 간다.
       title: 'Legal',

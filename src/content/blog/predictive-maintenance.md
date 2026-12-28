@@ -6,12 +6,11 @@ pubDate: 2026-07-30
 updatedDate: 2026-07-31
 author: "Refinery팀"
 tags: ["예지보전", "AI 에이전트", "현장운영"]
+titleBreakAfter: ["예지보전은", "무엇을"]
 category: "인사이트"
-coverColor: "#7884D8"
-coverTextColor: "#2C388B"
-coverTexture: "/img_cover-ribbon.webp"
-coverIcon: "/icon_insight-maintenance.svg"
-coverIconAt: "center"
+coverColor: "#151B23"
+coverIcon: "/img_cover-insight-maintenance.svg"
+coverIconAt: "full"
 ---
 
 설비가 멈추면 그 순간부터 손실이 쌓입니다. 그래서 많은 현장이 고장을 미리 막으려
@@ -77,4 +76,4 @@ coverIconAt: "center"
 ## 마치며
 
 <span class="lead-dot"></span>데이터를 자산으로 만드는 기본이 궁금하다면 → [산업 데이터를 자산으로 만드는 5가지 원칙](/blog/industrial-data-best-practices)<br>
-<span class="lead-dot"></span>AI가 근거를 들어 판단을 돕는 방식이 궁금하다면 → [AI 에이전트 백서](/whitepapers/ai-agent)
+<span class="lead-dot"></span>AI가 근거를 들어 판단을 돕는 방식이 궁금하다면 → [AI 에이전트 자료](/whitepapers/ai-agent)

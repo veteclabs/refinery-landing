@@ -1,0 +1,258 @@
+---
+/**
+ * 백서 한 편. 본문은 마크다운(src/content/whitepapers/*.md)이고 이 파일이 겉을 입힌다.
+ *
+ * 구성: 820px 기둥 하나 — 표지 카드(그림 + 종류 · 주제) → 머리글(위치 · 대제목 ·
+ *       부제 · 링크 복사) → 요약 카드 → 절 → 맺음말 → 파랑 CTA.
+ *       목차는 넓은 화면에서만 오른쪽 여백에 붙는다.
+ *
+ * ⚠️ 블로그 글(BlogPost.astro)과 같은 뼈대다 — 표지 자리 · 기둥 폭 · 머리글 차례 ·
+ *    목차 위치가 모두 그쪽 값이다. 두 글을 오갈 때 눈이 다시 맞추지 않게 한다.
+ *    백서만의 것(3D 그림 · 요약 카드 · 절 머리 띠 · 파랑 CTA)은 그대로 둔다.
+ *
+ * ⚠️ 절 번호(01 · 02 …)는 마크다운에 적지 않는다. CSS 카운터가 센다(whitepaper.css).
+ *    절을 끼워 넣어도 번호가 저절로 다시 매겨진다.
+ * ⚠️ 강조 문장은 마크다운 인용(>)으로 적는다. MDX가 없어 본문에 컴포넌트를 못 쓴다.
+ * ⚠️ 목차 id는 Astro가 제목에서 만든 슬러그다(옛 s1~s7이 아니다). 바깥에서 특정 절로
+ *    링크를 걸 때는 빌드된 HTML에서 id를 확인하고 쓴다.
+ */
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { blogBase, readingMinutes } from '../utils/blog';
+import { coverTone } from '../utils/cover-tone';
+import BrandLogo from '../components/BrandLogo.astro';
+import { formatDateKo } from '../utils/date';
+import '../styles/industry.css';
+/* 표지는 리소스 목록의 자료 카드와 같은 규칙을 쓴다 — 감싸개에 .res-page.blog-list
+   를 함께 주어 그쪽 스코프의 규칙(밝은 표지의 글자색 · 그래픽 자리 등)까지 걸리게
+   한다. 두 파일을 다 들여온다. */
+import '../styles/res-card.css';
+import '../styles/blog-card.css';
+import '../styles/whitepaper.css';
+
+interface Props { entry: CollectionEntry<'whitepapers'>; headings: MarkdownHeading[] }
+const { entry, headings } = Astro.props;
+const d = entry.data;
+const lang = d.lang;
+const ko = lang === 'ko';
+
+const T = ko
+  ? { toc: '목차', copy: '링크 복사', copied: '복사했습니다', home: '리소스',
+      locale: 'ko-KR', min: (n: number) => `${n}분 분량` }
+  : { toc: 'On this page', copy: 'Copy link', copied: 'Copied', home: 'Resources',
+      locale: 'en-US', min: (n: number) => `${n} min read` };
+
+/* 발행일 · 분량 — 블로그 글(.post-meta)과 같은 함수 · 같은 꼴이다.
+   국문은 '2026. 07. 31', 영문은 'July 31, 2026'. 분량은 본문 글자 수에서 센다
+   (국문 500자/분 · 영문 230낱말/분, utils/blog 의 readingMinutes). */
+const fmtDate = (x: Date) =>
+  ko ? formatDateKo(x)
+     : new Intl.DateTimeFormat(T.locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(x);
+const minutes = readingMinutes(entry.body, lang);
+
+
+const SITE = 'https://refinery.kr';
+const path = `${ko ? '' : '/en'}/whitepapers/${entry.id.replace(/^en\//, '')}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.headline,
+  description: d.jsonLdDescription,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: d.pubDate.toISOString(),
+  author: { '@type': 'Organization', name: 'Refinery' },
+  publisher: { '@type': 'Organization', name: 'Refinery', logo: { '@type': 'ImageObject', url: `${SITE}/logo_Refinery_symbol.svg` } },
+  mainEntityOfPage: `${SITE}${path}`,
+};
+
+// 목차는 절 제목(h2)만 쓴다. 본문에 h3가 섞여 있어도 목차에는 넣지 않는다.
+// 셋보다 적으면 목차가 하는 일이 없어 달지 않는다(블로그 글과 같은 기준).
+const toc = headings.filter((h) => h.depth === 2);
+const hasToc = toc.length >= 3;
+---
+<BaseLayout title={d.seoTitle} description={d.description} canonical={path} robots="index, follow" jsonLd={jsonLd}>
+  <Nav />
+  <main class="wp-page">
+    <div class="ind-container">
+      <div class:list={['wp-shell', hasToc && 'has-toc']}>
+
+        {/* 머리말은 기둥 밖, 칸 전체 폭이다 — 솔루션 페이지(.ind-hero)와 같은 틀이다.
+            왼쪽에 눈썹 · 대제목 · 메타, 오른쪽 칸에 부제. 본문만 좁은 기둥으로 들어간다. */}
+        <header class="wp-header">
+          {/* 솔루션 히어로(.ind-hero-bg .ind-hero-row)와 같은 세 줄 격자다.
+              1줄 눈썹(두 칸) · 2줄 대제목(두 칸) · 3줄 왼쪽에 메타 · 오른쪽에 부제.
+              ⚠️ 대제목이 두 칸에 걸쳐야 한 줄로 선다. 한 칸에 가두면 728px 로 깎여
+                 국문 제목이 두 줄로 접힌다. */}
+          <div class="wp-header-row">
+            {/* 글 넉 줄은 한 상자에 묶는다 — 격자를 2칸 x 1줄로 두기 위해서다.
+                풀어 두면 표지 상자가 넉 줄에 걸쳐(grid-row 1 / -1) 제 높이를
+                줄마다 나눠 주어, 눈썹과 대제목 사이가 벌어진다. */}
+            <div class="wp-header-main">
+              {/* 종류 한 마디만 둔다. 전에는 「리소스 / 자료」로 갈라 둘 다 링크였는데,
+                  목록의 종류 탭이 없어진 뒤로 갈 곳이 사라졌다 — 구분선도 링크도
+                  걷고 라벨만 남긴다. */}
+              <h1 class="wp-title" set:html={d.title}></h1>
+            {/* 머리말의 아랫단 — 부제 · 날짜 줄을 위아래 선이 감싼다.
+                두 선 모두 본문 기둥의 세로선에서 시작해 칸 끝까지 간다. */}
+            <div class="wp-header-foot">
+                <p class="wp-sub" set:html={d.sub}></p>
+                <div class="wp-meta">
+                  {/* 발행일 · 종류 · 분량 — 블로그 글(.post-meta)과 같은 차례다.
+                      문서는 읽기 전에 규모를 알려 준다는 뜻이라, 링크 복사보다 앞에 둔다. */}
+                  <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+                  <span class="wp-bar" aria-hidden="true"></span><span>{d.kind}</span>
+                  <span class="wp-bar" aria-hidden="true"></span><span>{T.min(minutes)}</span>
+                </div>
+                {/* 링크 복사 — 공유 대상을 고르게 하지 않고 주소만 복사한다(블로그 글과 같은 방식).
+                    날짜 줄 밖에 둔다 — 날짜 줄은 왼쪽 단으로 가고 버튼은 칸 오른쪽 끝에 남는다. */}
+                <button type="button" class="wp-copy" data-copied={T.copied} data-label={T.copy}>
+                  <i class="ph ph-link" aria-hidden="true"></i><span>{T.copy}</span>
+                </button>
+            </div>
+            {/* 표지 — 부제 · 날짜 줄 밑, 본문 위. 목록 카드(ResourceCard)의 자료
+                표지와 같은 마크업 · 같은 클래스다. 칸이 넓어진 만큼 표지 안 글자 ·
+                여백이 함께 커진다(res-card.css 가 전부 cqw 로 잡는다).
+                ⚠️ .res-page.blog-list 바깥이라 blog-card.css 는 걸리지 않는다 —
+                   표지 모양은 res-card.css 한 곳이 쥔다. */}
+            {d.coverGraphic && (
+              <div class="wp-cover res-page blog-list">
+              <div class="res-thumb is-empty" data-tone={coverTone(d.coverColor)} style={`--cover-bg: ${d.coverColor}`}>
+                <img class="res-cover-graphic" src={d.coverGraphic} alt="" aria-hidden="true" draggable={false}
+                     width="1400" height="875"
+                     style={`--g-w: ${d.coverGraphicW ?? 100}cqw; --g-x: ${d.coverGraphicX ?? 0}cqw; --g-cy: ${d.coverGraphicCy ?? 0.5}`}
+                     loading="eager" fetchpriority="high" decoding="async" />
+                <div class="res-cover">
+                  <strong class="res-cover-line" set:html={d.coverTitle}></strong>
+                  <span class="res-cover-meta"><span class="res-cover-kind">{d.kind}</span></span>
+                </div>
+                <div class="res-cover-foot-box">
+                  <span class="res-foot-cell"><BrandLogo class="res-foot-logo" /></span>
+                  <span class="res-foot-cell res-foot-topic">{d.topic}</span>
+                </div>
+              </div>
+              </div>
+            )}
+            </div>
+          </div>
+        </header>
+
+        {/* 본문 — 좁은 기둥과 왼쪽 목차가 여기 안에서 자리를 잡는다.
+            목차를 셸이 아니라 이 칸에 매달아야 머리말 아래에서 시작한다. */}
+        <div class:list={['wp-body', hasToc && 'has-toc']}>
+        <article class="wp-article">
+          <div class="wp-summary">
+            <ul>{d.summary.map((line) => <li set:html={line}></li>)}</ul>
+          </div>
+
+          {/* 마크다운 본문. 절 머리 띠 · 번호 · 강조 문장 모두 .wp-md 안에서 CSS가 만든다. */}
+          <div class="wp-md"><slot /></div>
+
+          {/* 맺음말은 '다음 읽을거리'만 맡는다. 문의하기는 아래 CTA에만 둔다 —
+              24px 사이로 같은 부탁이 두 번 보이던 것을 나눈다. */}
+          <div class="wp-end">
+            <p>{d.endNote}</p>
+            <a class="wp-next" href={d.next.href}>
+              {d.next.label}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <!-- 획 두께는 글자 굵기 400에 맞춘 1.4다. 1.8이면 꺾쇠만 굵게 튄다. -->
+                <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        {/* 목차 — 본문 기둥은 가운데 그대로 두고 오른쪽 여백에만 붙는다. */}
+        {hasToc && (
+          <aside class="wp-toc-col" aria-label={T.toc}>
+            <div class="wp-toc-inner">
+              {/* 「목차」 머리글은 두지 않는다 — 오른쪽 여백에 번호 붙은 절 이름이
+                  죽 서 있어 그 자체로 목차로 읽힌다.
+                  ⚠️ aside 의 aria-label 에는 그대로 남는다(화면 낭독기용). */}
+              <nav class="wp-toc">
+                <ol>
+                  {toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}
+                </ol>
+              </nav>
+            </div>
+          </aside>
+        )}
+        </div>
+      </div>
+    </div>
+
+    {/* 히어로와 같은 파랑 그라데이션으로 문서를 닫는다.
+        /why-refinery의 CTA처럼 왼쪽 제목 · 오른쪽 버튼 구성이다. */}
+    <section class="ind-cta wp-cta">
+      <div class="ind-container">
+        <h2 set:html={d.ctaTitle}></h2>
+        <a href={ko ? '/contact' : '/en/contact'} class="btn-primary wp-cta-btn">{d.ctaLabel}</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  // 링크 복사.
+  // ⚠️ navigator.clipboard 는 보안 컨텍스트(https · localhost)에만 있다. 폰에서
+  //    랜 주소(http://192.168.x.x:4330)로 열면 undefined 라 아무 일도 안 일어났다.
+  //    숨긴 textarea + execCommand('copy') 로 받아 낸다 — 오래된 길이지만 http
+  //    에서도 먹고, 모든 모바일 브라우저가 쥐고 있다.
+  const copyText = async (text: string) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch { /* 아래 대체 경로로 */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      // 화면 밖으로 보내되 포커스는 받을 수 있게 둔다 — display: none 이면 선택이 안 된다.
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);   // iOS 는 select() 만으로는 안 잡힌다
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch { return false; }
+  };
+  document.querySelectorAll<HTMLButtonElement>('.wp-copy').forEach((btn) => {
+    const label = btn.querySelector('span')!;
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(location.origin + location.pathname);
+      if (!ok) return;   // 끝내 못 복사하면 주소창에서 직접 복사하면 된다
+      label.textContent = btn.dataset.copied || '';
+      btn.classList.add('is-done');
+      setTimeout(() => { label.textContent = btn.dataset.label || ''; btn.classList.remove('is-done'); }, 1800);
+    });
+  });
+
+  // 목차에서 지금 읽고 있는 절을 표시한다 — 블로그 글(BlogPost.astro)과 같은 방식이다.
+  // 화면 위쪽 1/3을 지난 마지막 절 제목이 지금 절이다. IntersectionObserver 와 달리
+  // 절이 화면에 하나도 안 걸친 구간(긴 절의 한가운데)에서도 표시가 남는다.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.wp-toc a[data-toc]'));
+  if (links.length) {
+    const targets = links
+      .map((a) => document.getElementById(a.dataset.toc || ''))
+      .filter((el): el is HTMLElement => !!el);
+    const update = () => {
+      const line = window.innerHeight / 3;
+      let current = targets[0]?.id;
+      for (const el of targets) if (el.getBoundingClientRect().top <= line) current = el.id;
+      links.forEach((a) => a.classList.toggle('is-active', a.dataset.toc === current));
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    update();
+  }
+</script>

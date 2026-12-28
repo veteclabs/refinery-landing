@@ -3096,7 +3096,9 @@ const jsonLd = [orgSchema, websiteSchema, faqSchema];
         폭을 늘리며 타자 모션을 낼 수 있다. 글자는 DOM 에 그대로 있으므로
         스크립트가 안 돌아도 · 낭독기에서도 전문이 읽힌다. */}
     <p class="cta-eyebrow" translate="no"><span class="cta-wm-l">Refinery</span><span class="cta-wm-l">Industrial AI OS</span></p>
-    <h2>지금 바로 리파이너리를 통해 현장 운영의 새로운 기준을 경험해보세요.</h2>
+    {/* 좁은 폭에서만 「통해」 뒤에서 끊는다(.cta-br-m). 넓은 폭은 한 줄 그대로다.
+        ⚠️ br 뒤의 공백은 그대로 둔다 — br 이 숨으면 그 공백이 두 낱말을 띄운다. */}
+    <h2>지금 바로 리파이너리를 통해<br class="cta-br-m" /> 현장 운영의 새로운 기준을 경험해보세요.</h2>
     <div class="hero-actions" style="justify-content:center;margin-top:40px;">
       <a href="/contact" class="btn-primary" onclick="if(window.openContactDrawer){openContactDrawer();return false;}">데모 신청하기</a>
     </div>

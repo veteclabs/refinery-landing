@@ -1,0 +1,71 @@
+---
+/**
+ * 자료 카드 한 장 — 표지(종류 + 한 줄) · 대제목 · 소제목 · 날짜 | 종류.
+ * 리소스 목록(BlogIndex)이 글 카드(BlogCard)와 같은 격자에 섞어 놓는다.
+ *
+ * ⚠️ data-cat · data-search 는 목록의 종류 탭 · 검색이 읽는 값이다. 글 카드와 같은
+ *    이름을 써야 한 벌의 스크립트가 둘을 함께 거른다(BlogIndex.astro 의 script).
+ * ⚠️ 표지 글은 이미지에 굽지 않고 HTML 로 둔다 — 한국어 · 영어가 같은 이미지 파일을
+ *    쓰므로 구우면 /en 쪽에도 한글이 뜬다. 검색 · 스크린리더에도 잡힌다.
+ */
+import type { ResItem } from '../data/resources';
+import { coverTone } from '../utils/cover-tone';
+import { formatPostDate, type Lang } from '../utils/blog';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props { item: ResItem; lang: Lang; /** 접힘선 위(대표 자리)면 표지에 lazy 를 걸지 않는다. */ eager?: boolean; /** 대제목 위 한 마디. 목록의 대표 자리만 쓴다. */ eyebrow?: string }
+const { item, lang, eager = false, eyebrow } = Astro.props;
+/* 날짜는 자정 UTC 로 읽는다 — 'YYYY-MM-DD' 는 UTC 로 해석되고 formatPostDate 도
+   UTC 로 찍으므로 시간대에 따라 하루가 밀리지 않는다. */
+const date = new Date(item.date);
+const search = [item.label, item.desc, item.kind, item.cover].join(' ').toLowerCase();
+---
+<a
+  class="ind-card res-card is-link mp-no-track"
+  href={item.href}
+  data-cat="resource"
+  data-search={search}
+  data-res={item.label}
+  data-res-kind={item.kind}
+>
+  {/* 칸(.res-thumb)이 aspect-ratio 16/10 으로 자리를 잡고 밑색이 그 안을 채운다.
+      사진은 두지 않는다 — is-empty 가 붙어야 밑색(--cover-bg) 규칙이 먹는다
+      (글 카드의 사진 없는 표지와 같은 길이다). */}
+  <div
+    class="res-thumb is-empty"
+    data-tone={coverTone(item.coverColor)}
+    style={`--cover-bg: ${item.coverColor}`}
+  >
+    {item.coverGraphic && (
+    <img class="res-cover-graphic" src={item.coverGraphic} alt="" aria-hidden="true" draggable={false}
+         width="1400" height="875"
+         style={`--g-w: ${item.coverGraphicW ?? 100}cqw; --g-x: ${item.coverGraphicX ?? 0}cqw; --g-cy: ${item.coverGraphicCy ?? 0.5}`}
+         loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+  )}
+  <div class="res-cover">
+      {/* 대제목이 위, 종류 · 주제가 아래 — 인사이트 표지와 같은 차례다. */}
+      <strong class="res-cover-line" set:html={item.cover}></strong>
+      <span class="res-cover-meta">
+        <span class="res-cover-kind">{item.kind}</span>
+      </span>
+    </div>
+    {/* 그래픽 쪽 아래 — 로고와 주제를 테두리로 나눈 두 칸에 담는다. 표지 글(.res-cover)
+        밖에 두어야 그쪽 안여백 · 세로 flex 에 끌려가지 않는다. */}
+    {item.coverGraphic && (
+      <div class="res-cover-foot-box">
+        <span class="res-foot-cell"><BrandLogo class="res-foot-logo" /></span>
+        <span class="res-foot-cell res-foot-topic">{item.coverTopic}</span>
+      </div>
+    )}
+  </div>
+  {eyebrow && <p class="res-card-eyebrow">{eyebrow}</p>}
+  <h3>{item.label}</h3>
+  <p>{item.desc}</p>
+  {/* 날짜 | 종류 — 글 카드(BlogCard)의 .blog-meta 와 같은 마크업 · 같은 규격이다.
+      한 격자에 섞여 서므로 카드 아랫줄이 둘 다 같은 말을 같은 자리에서 해야 한다. */}
+  <div class="blog-meta">
+    <time datetime={item.date}>{formatPostDate(date, lang)}</time>
+    <span class="blog-meta-bar" aria-hidden="true"></span>
+    <span>{item.kind}</span>
+  </div>
+</a>

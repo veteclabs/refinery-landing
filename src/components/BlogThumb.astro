@@ -8,8 +8,9 @@
  */
 import { Image } from 'astro:assets';
 import BrandMark from './BrandMark.astro';
+import BrandLogo from './BrandLogo.astro';
 import { coverTone } from '../utils/cover-tone';
-import { splitAt, type Post } from '../utils/blog';
+import { splitLines, type Post } from '../utils/blog';
 
 interface Props {
   post: Post;
@@ -35,31 +36,52 @@ const d = post.data;
       alt=""
       widths={[383, 560, 766, 1104, 1440]}
       sizes={sizes}
+      draggable={false}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
     />
   )}
-  {d.image && <BrandMark class="thumb-mark" />}
+  {/* 사진 표지 한가운데 로고. 심볼만 두던 것을 글자까지 있는 로고로 바꿨다. */}
+  {d.image && <BrandLogo class="thumb-mark" />}
   {/* 밑색 위에 깔리는 무늬. 표지 사진(image)과 달리 덮지 않고 섞인다. */}
   {d.coverTexture && (
-    <img class="thumb-texture" src={d.coverTexture} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class="thumb-texture" src={d.coverTexture} alt="" aria-hidden="true" draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}
   {d.coverIcon && (
-    <img class:list={['thumb-icon', d.coverIconAt === 'center' && 'is-center']} src={d.coverIcon} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class:list={['thumb-icon', d.coverIconAt === 'center' && 'is-center', d.coverIconAt === 'full' && 'is-full']} src={d.coverIcon} alt="" draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}
-  {d.tags[0] && !d.hideCoverKind && (
+  {d.category && !d.hideCoverKind && (
     <div class="res-cover">
-      <span class="res-cover-kind">{(() => {
-        // 태그가 길면 지정한 지점에서 두 줄로 끊는다(영어 글).
-        const [a, b] = splitAt(d.tags[0], d.coverKindBreakAfter);
-        return <>#{a}{b && <><br />{b}</>}</>;
-      })()}</span>
-      {/* 표지 안 대제목. titleBreakAfter를 적은 글에만 나온다.
+      {/* 표지 라벨 — 글의 종류다(인사이트 · 가이드). 자료 카드(ResourceCard)가
+          표지에 kind 를 얹는 것과 같은 자리 · 같은 값이다. 전에는 첫 태그(#에너지)라
+          카드마다 다른 말이 올라왔다. */}
+      {/* 종류(인사이트 · 가이드)와 주제(품질 · 에너지 · 예지보전 · 모범사례)를
+          둘 다 낸다. 어느 것을 어디에 세울지는 표지 종류마다 CSS 가 가른다
+          (res-card.css 의 「표지별 이름표 자리」) —
+            전면 그래픽(인사이트) : 주제를 오른쪽 아래에 글자로. 종류는 내지 않는다.
+            모서리 아이콘(가이드) : 주제를 대제목 위에 알약으로, 종류는 왼쪽 아래 글자로.
+            그래픽 표지(자료)      : 종류를 대제목 위에 알약으로. 주제가 없다.
+          ⚠️ 마크업 차례는 주제 → 종류 → 대제목이다. 화면의 차례는 order 가 쥔다. */}
+      {!d.hideCoverMeta && d.tags?.[0] && (
+        <span class="res-cover-topic">{d.tags[0].charAt(0).toUpperCase() + d.tags[0].slice(1)}</span>
+      )}
+      {!d.hideCoverMeta && (
+        <span class="res-cover-meta">
+          <span class="res-cover-kind">{d.category}</span>
+        </span>
+      )}
+      {/* 대제목 위 리파이너리 심볼. 전면 그래픽이 있는 표지(인사이트)에만 둔다 —
+          사진 표지에는 이미 가운데 심볼(.thumb-mark)이 있고, 자료 표지는 제품 캡처라
+          심볼이 겹칠 자리가 없다. */}
+      {d.coverIcon && d.coverIconAt === 'full' && <BrandMark class="res-cover-mark" />}
+      {/* 표지 안 대제목 — 자료 카드(ResourceCard의 cover)와 같은 자리다. 늘 나온다.
+          titleBreakAfter는 '낼지 말지'가 아니라 '어디서 끊을지'만 정한다. 지점 수 + 1 줄이
+          된다(두 지점 → 세 줄). 적지 않으면
+          한 줄로 두고 감기는 자리는 브라우저가 고른다.
           배열(세 줄용, 글 상세 표지 전용)이면 카드에서는 끊지 않는다 — 옮기기 전과 같은 모양이다. */}
-      {d.titleBreakAfter && (() => {
-        const at = Array.isArray(d.titleBreakAfter) ? undefined : d.titleBreakAfter;
-        const [a, b] = splitAt(d.title, at);
-        return <strong class="res-cover-line">{a}{b && <><br />{b}</>}</strong>;
+      {(() => {
+        const lines = splitLines(d.title, d.titleBreakAfter) ?? [d.title];
+        return <strong class="res-cover-line">{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</strong>;
       })()}
       {d.coverFoot && <span class="res-cover-foot">{d.coverFoot}</span>}
     </div>

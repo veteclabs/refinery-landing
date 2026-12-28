@@ -1,0 +1,19 @@
+---
+/**
+ * 백서 한 편(영문). 국문 /whitepapers/[slug].astro 와 같은 레이아웃을 쓰고,
+ * 컬렉션의 en/ 아래 글만 받는다(id 가 'en/<slug>' 라 슬러그에서 앞을 떼어 낸다).
+ */
+import { getCollection, render } from 'astro:content';
+import Whitepaper from '../../../layouts/Whitepaper.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('whitepapers', ({ data }) => !data.draft && data.lang === 'en');
+  return all.map((entry) => ({ params: { slug: entry.id.replace(/^en\//, '') }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<Whitepaper entry={entry} headings={headings}>
+  <Content />
+</Whitepaper>
