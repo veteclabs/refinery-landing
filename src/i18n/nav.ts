@@ -179,6 +179,8 @@ export const legalLinks: Record<Lang, NavLink[]> = {
       리소스 위에 얹어 한 칸을 같이 쓴다(배열로 적으면 Footer 가 쌓아 준다). */
 export const footerCols: Record<Lang, FooterColumn[]> = {
   ko: [
+    // 다섯 칸: 제품 · 산업별 · 과제별 · 주제별(리소스 · 회사 포함) · 약관.
+    { title: '제품', items: [{ label: '제품 소개', href: '/why-refinery' }] },
     {
       // 헤더 메가메뉴의 '산업별'과 같은 목록·순서다.
       title: '산업별',
@@ -194,6 +196,9 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
     },
     {
       // 헤더 메가메뉴의 '과제별'과 같은 목록·순서다.
+      // ⚠️ 사출 모니터링은 헤더에서 빠져 여기서도 뺐다. 페이지(/use-cases/
+      //    injection-molding)는 그대로 있고 sitemap 에도 남는다 — 사이트 안에서
+      //    그리로 가는 링크만 없다.
       title: '과제별',
       items: [
         { label: '전력관리', href: '/use-cases/power-management' },
@@ -203,36 +208,38 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: '예지보전', href: '/use-cases/predictive-maintenance' },
         { label: '품질 예측', href: '/use-cases/quality-prediction' },
         { label: '센서 모니터링', href: '/use-cases/sensor-monitoring' },
-        { label: '사출 모니터링', href: '/use-cases/injection-molding' },
       ],
     },
     [
-      { title: '제품', items: [{ label: '제품 소개', href: '/why-refinery' }] },
       {
       // 헤더 솔루션 패널의 '주제별' 과 같은 묶음 · 같은 순서다.
+      // ⚠️ 생산관리시스템도 헤더에서 빠져 여기서도 뺐다. 과제별과 같다 —
+      //    /production-management 는 남아 있고 링크만 없다.
       title: '주제별',
       items: [
         { label: '산업 AI', href: '/industrial-ai' },
         { label: '에너지관리시스템', href: '/energy-management' },
-        { label: '생산관리시스템', href: '/production-management' },
       ],
       },
-      // 헤더에서 패널 없는 단독 축이라 푸터에서도 한 줄이다('제품' 칸과 같은 꼴).
+      // 헤더에서 패널 없는 단독 축이라 푸터에서도 한 줄이다.
+      // 이 칸에 함께 쌓는다 — 셋 다 줄이 짧아 제 칸을 가질 값이 없다.
       { title: '리소스', items: [{ label: '리소스', href: '/blog' }] },
+      {
+        title: '회사',
+        items: [
+          { label: '회사 소개', href: '/company' },
+          { label: '문의하기', href: '/contact' },
+        ],
+      },
     ],
-    {
-      title: '회사',
-      items: [
-        { label: '회사 소개', href: '/company' },
-        { label: '문의하기', href: '/contact' },
-      ],
-    },
     {
       title: '약관',
       items: legalLinks.ko,
     },
   ],
   en: [
+    // 한국어 푸터와 같은 다섯 칸이다.
+    { title: 'Product', items: [{ label: 'Product overview', href: '/en/why-refinery' }] },
     {
       title: 'By industry',
       items: [
@@ -255,29 +262,26 @@ export const footerCols: Record<Lang, FooterColumn[]> = {
         { label: 'Predictive maintenance', href: '/en/use-cases/predictive-maintenance' },
         { label: 'Quality prediction', href: '/en/use-cases/quality-prediction' },
         { label: 'Sensor monitoring', href: '/en/use-cases/sensor-monitoring' },
-        { label: 'Injection molding monitoring', href: '/en/use-cases/injection-molding' },
       ],
     },
     [
-      { title: 'Product', items: [{ label: 'Product overview', href: '/en/why-refinery' }] },
       {
       // 한국어 푸터와 같은 목록·순서다.
       title: 'By topic',
       items: [
         { label: 'Industrial AI', href: '/en/industrial-ai' },
         { label: 'Energy management', href: '/en/energy-management' },
-        { label: 'Production management', href: '/en/production-management' },
       ],
       },
       { title: 'Resources', items: [{ label: 'Resources', href: '/en/blog' }] },
+      {
+        title: 'Company',
+        items: [
+          { label: 'About', href: '/en/company' },
+          { label: 'Contact', href: '/en/contact' },
+        ],
+      },
     ],
-    {
-      title: 'Company',
-      items: [
-        { label: 'About', href: '/en/company' },
-        { label: 'Contact', href: '/en/contact' },
-      ],
-    },
     {
       // 링크는 legalLinks.en — 영어판이 있는 문서만 /en/*로 간다.
       title: 'Legal',

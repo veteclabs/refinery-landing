@@ -2078,7 +2078,7 @@ const faqSchema = {
     letter-spacing: -0.8px;
     line-height: 1.3;
   }
-  @media (max-width: 900px) { .ind-hero { padding: 120px 0 0; } }
+  @media (max-width: 900px) { .ind-hero { padding: 178px 0 0; } }
 
   /* ───────── 산업 AI 히어로 — 글자값을 제품소개(.ind-hero-bg)와 맞춘다
      제품소개 대제목은 clamp(30px, 4.2vw, 54px) · 자간 -0.03em 이고, 위 여백은
@@ -2716,6 +2716,21 @@ const faqSchema = {
      저쪽은 90 + 90 으로 좁혀 두 섹션을 한 흐름으로 읽히게 한다. */
   .pillar-pinned .qa-section { padding-bottom: 90px; }
   .pillar-pinned .qa-section + .ind-section { padding-top: 90px; }
+  /* 좁은 폭 — 산업별(.ind-industry) · 과제별(.uc-redesigned)과 같은 비다.
+     기본 180 -> 84px(0.467 배), 그 절반인 90 -> 42px.
+     ⚠️ 두 곳에만 있던 규칙이라 기둥 쪽은 390px 에서도 180 · 90px 그대로였다 —
+        섹션 사이가 360px 이나 비어 폰에서 한 화면이 거의 여백이었다. */
+  @media (max-width: 900px) {
+    /* 생산관리는 .pillar-pinned 가 아니다 — 같은 값을 따로 건다. */
+    .pillar-production-management .ind-section { padding: 108px 0; }
+    .pillar-pinned .ind-section { padding: 108px 0; }
+    /* ⚠️ 폰에서는 '절반으로 좁히는 자리' 를 두지 않는다 — 섹션 사이가 216과
+       108 두 가지로 서서 01 ↔ 02 가 다른 쪽보다 넓어 보였다. 넓은 폭의 2:1
+       리듬은 한 화면에 섹션이 여럿 들어올 때 읽히는 것이라, 한 번에 하나씩
+       지나가는 폰에서는 들쭉날쭉으로만 읽힌다. 값은 기본과 같은 108px 이다. */
+    .pillar-pinned .qa-section { padding-bottom: 108px; }
+    .pillar-pinned .qa-section + .ind-section { padding-top: 108px; }
+  }
 
   .pillar-pinned .qa-head { grid-template-columns: 1fr; gap: 64px; }
   .pillar-pinned .qa-list {
@@ -3154,7 +3169,7 @@ const faqSchema = {
   }
   .ai-cta-bg .ind-container > * { flex: none; }
   .ind-cta.ai-cta-bg h2 {
-    font-size: clamp(26px, 3.6vw, 40px); font-weight: 500;
+    font-size: clamp(25px, 3.6vw, 40px); font-weight: 500;
     letter-spacing: -0.8px; line-height: 1.35; color: #fff;
     margin-bottom: 0; text-wrap: initial;
   }
@@ -3168,8 +3183,10 @@ const faqSchema = {
   .ind-cta.ai-cta-bg .ind-btn-primary:hover {
     background: #5A8FC5; border-color: #5A8FC5; color: #fff; transform: none;
   }
-  /* 좁은 폭에서는 여백을 줄인다(사이트 공통 84 → 60px 규칙과 같은 값). */
-  @media (max-width: 560px) { .ind-cta.ai-cta-bg { padding: 60px 0; } }
+  /* 좁은 폭에서는 여백을 줄인다. 560px 60px 이던 것을 900px 51px 로 바꿨다 —
+     다른 섹션이 0.467 배로 줄는 자리와 같은 비이고, 산업별 · 과제별 CTA 와도
+     같은 값이다. 한때 여기만 900~561px 구간에서 110px 으로 남아 있었다. */
+  @media (max-width: 900px) { .ind-cta.ai-cta-bg { padding: 66px 0; } }
 
   /* ───────── CTA 규격을 사이트 표준으로 올린다
      제품소개 · 산업별 · 과제별이 이미 한 벌이다 — 면 #151B23 · 위아래 110px ·
@@ -3188,9 +3205,24 @@ const faqSchema = {
     background: #151B23;
     padding: 110px 0;
   }
+  /* 좁은 폭 51px — 다른 섹션(180 -> 84)과 같은 비이고, 산업별 · 과제별 CTA 와도
+     같은 값이다.
+     ⚠️ 위 '.ind-cta.ai-cta-bg' 의 900px 규칙만으로는 닿지 않는다. 이 선택자가
+        한 단 높아(.pillar-pinned 가 붙는다) 110px 이 그대로 이겼다. */
+  @media (max-width: 900px) {
+    .pillar-pinned .ind-cta.ai-cta-bg { padding: 66px 0; }
+  }
   .pillar-pinned .ind-cta.ai-cta-bg .ind-btn-primary {
     padding: 11px 26px;
     font-size: 16px; line-height: 24px;
+  }
+  /* 좁은 폭 한 단 작게 — industry.css 의 '.ind-cta .ind-btn-primary' 900px
+     규칙과 같은 값이다. 이 선택자가 한 단 높아 그쪽만으로는 닿지 않는다. */
+  @media (max-width: 900px) {
+    .pillar-pinned .ind-cta.ai-cta-bg .ind-btn-primary {
+      padding: 10px 22px;
+      font-size: 15px; line-height: 22px;
+    }
   }
   /* 안쪽 배치도 같게 둔다 — 문구 위 · 버튼 아래로 왼쪽에 쌓는다. 메인 CTA 와
      같은 배치이고, 사이 40px 도 그쪽 값이다. 여기는 제목 왼쪽 · 버튼 오른쪽

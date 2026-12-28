@@ -48,6 +48,16 @@ img { max-width: 100%; height: auto; }
   border: 1px solid transparent;
   border-radius: 6px;
 }
+/* 좁은 폭에서 한 단 줄인다 — 10px 22px · 15px / 행간 22px(실측 높이 44px).
+   ⚠️ 44px 이 바닥이다. 손가락이 닿는 크기의 통상 기준이라 더 내리지 않는다.
+   ⚠️ 글자만 줄이면 안여백이 그대로라 버튼이 뚱뚱해진다 — 셋을 함께 내린다. */
+@media (max-width: 900px) {
+  .ind-cta .ind-btn-primary {
+    padding: 10px 22px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
 .ind-btn-ghost { display: inline-flex; align-items: center; padding: 12px 8px; color: var(--text-muted); font-size: 15px; font-weight: 500; transition: color .2s; }
 .ind-btn-ghost:hover { color: var(--accent-ink); }
 
@@ -529,7 +539,31 @@ img { max-width: 100%; height: auto; }
 
 /* CTA */
 .ind-cta { padding: 92px 0; text-align: center; background: var(--bg); }
-.ind-cta h2 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 32px; text-wrap: balance; }
+/* 좁은 폭 65px — 이 값을 그대로 쓰는 곳은 문서(/docs)뿐이고, 거기 섹션은
+   84 -> 60px(0.71 배)으로 준다. CTA 도 같은 비다.
+   ⚠️ 산업별 · 과제별 · 주제별 · 제품 소개의 CTA 는 .ind-cta-bg · .uc-cta-bg ·
+      .ai-cta-bg 가 한 단 높은 자릿수로 덮어써 110 -> 51px 이다. */
+@media (max-width: 900px) { .ind-cta { padding: 55px 0; } }
+/* 바닥 26 -> 25px. 섹션 제목이 clamp(28px, …) 이라 폰에서 둘 다 바닥에 닿으면
+   28 대 26 — 7% 차이였다. 넓은 폭은 45 대 40 으로 11% 다. 25 / 28 이 같은 11%.
+   ⚠️ 같은 clamp 를 쓰는 자리가 다섯이다(여기 · 기둥 CTA · 회사 소개 맺음 ·
+      자료 맺음 둘). 주석이 서로 함께 보라고 적고 있다 — 한 벌로 움직인다. */
+.ind-cta h2 { font-size: clamp(25px, 3.6vw, 40px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 32px; text-wrap: balance; }
+/* 좁은 폭 전용 줄 나눔 — 산업별 CTA 문구가 쓴다(데이터의 | 가 여기로 온다).
+   평소에는 숨고 900px 이하에서만 선다. 같은 폭에서 넓은 화면용 <br>(데이터의 \n)
+   은 반대로 숨는다 — 그래야 세 줄이 된다.
+   ⚠️ 한때 max-width: 290px 으로 폭을 좁혀 자연 감김에 맡겼다. 산업마다 이름
+      길이가 달라 첫 줄에 담기는 말이 제각각이었고(에너지 · 자동차만 「현장에」
+      까지), 일곱 쪽을 같은 모양으로 맞출 수 없어 걷었다.
+   ⚠️ 아래 '.ind-page br { display: none }' 과 601~900px 예외를 모두 덮어야 하므로
+      선택자를 길게 쓰고 !important 를 붙인다. */
+.cta-br-m { display: none; }
+@media (max-width: 900px) {
+  .ind-page .ind-cta h2 br:not(.cta-br-m),
+  .uc-page .ind-cta h2 br:not(.cta-br-m) { display: none !important; }
+  .ind-page .ind-cta h2 br.cta-br-m,
+  .uc-page .ind-cta h2 br.cta-br-m { display: inline !important; }
+}
 
 /* 반응형 */
 /* 네 칸은 한 단계 먼저 둘로 접는다 — 1100px 아래에서는 칸이 250px 밑으로
@@ -566,8 +600,8 @@ img { max-width: 100%; height: auto; }
   .ind-page .ind-flow-arrow::before { display: none; }
 }
 @media (max-width: 560px) {
-  .ind-hero { padding: 118px 0 56px; }
-  .ind-section { padding: 60px 0; }
+  .ind-hero { padding: 120px 0 50px; }
+  .ind-section { padding: 50px 0; }
   .ind-usecase { grid-template-columns: 1fr; gap: 14px; }
   .ind-usecase dl > div { grid-template-columns: 44px 1fr; gap: 10px; }
   .ind-flow-arrow { transform: rotate(90deg); width: 100%; justify-content: center; }
@@ -620,8 +654,12 @@ img { max-width: 100%; height: auto; }
   pointer-events: none; user-select: none;
 }
 @media (max-width: 900px) {
+  /* 아래 64 -> 40px. 사진 아래는 이 값에 다음 섹션의 위 안여백(84px)이 더해져
+     보이는 간격이 된다 — 64px 이면 148px 이라 넓어 보였고, 40px 이면 124px 이다.
+     ⚠️ 섹션 쪽 84px 은 쪽 전체의 리듬이라 건드리지 않는다. 좁히는 몫은 히어로가
+        쥔 이 값에서만 뺀다. */
   .ind-hero-figure {
-    padding: 0 calc(24px * (1 - var(--grow))) calc(64px * (1 - var(--grow)));
+    padding: 0 calc(24px * (1 - var(--grow))) calc(40px * (1 - var(--grow)));
   }
   .ind-hero-figure-img { aspect-ratio: 16 / 10; }
 }
@@ -653,13 +691,30 @@ img { max-width: 100%; height: auto; }
 .ind-hero-bg {
   padding: 180px 0 0;
 }
+/* 좁은 화면에서는 180 -> 120px. 폰에서 180px 은 첫 화면의 3분의 1 을 빈 자리로
+   먹는다. 리소스 쪽(.res-page .ind-hero)이 같은 폭에서 쓰는 값과 맞췄다 —
+   두 쪽의 라벨 · 대제목이 같은 자리에서 시작한다. */
+@media (max-width: 900px) {
+  /* 205 = 헤더 70 + 135. 헤더(70px)가 이 여백 안에 겹쳐 있어, 눈에 보이는
+     빈자리는 '위여백 - 70' 이다. 폰에서는 그 보이는 자리를 섹션 위 여백(135px)과
+     같게 맞춘다 — 히어로만 좁아 보이던 자리다.
+     ⚠️ 넓은 폭은 180px(보이는 자리 110)으로, 섹션(180)보다 좁은 채로 둔다.
+        거기서는 첫 화면이 넓어 그 차이가 눌려 보이지 않는다.
+     ⚠️ 135 -> 153 -> 205px 으로 왔다. 153 은 '보이는 자리를 넓은 폭의 0.75 배'
+        로 잡은 값인데(83px), 폰에서는 여전히 섹션보다 좁아 보였다. */
+  .ind-hero-bg { padding-top: 178px; }
+}
 .ind-hero-bg > .ind-container { width: 100%; }
 /* ⚠️ 히어로 대제목은 섹션 제목(45px)보다 한 단 크다. 둘이 같으면 페이지의 h1 이
    그 아래 h2 들과 같은 크기라 계층이 눌린다. 랜딩은 60 / 45 로 두는데 여기서는
    한 단을 더 좁혀 54 / 45 로 간다 — 60 은 과했다.
    4.2vw 는 1286px 에서 54 에 닿으므로, 그보다 넓으면 54px 로 고정된다. */
 .ind-hero-bg h1 {
-  font-size: clamp(30px, 4.2vw, 54px); font-weight: 600;
+  /* 바닥 30 -> 34px. 섹션 제목이 clamp(28px, …) 라 폰에서 둘 다 바닥에 닿으면
+     30 대 28 — 2px 차이라 h1 과 h2 가 같은 크기로 보였다. 데스크탑은 54 대 45 로
+     1.2 배인데, 34 / 28 이 같은 1.21 배다.
+     ⚠️ 리소스 쪽(.res-page .ind-hero h1)이 같은 clamp 를 쓴다 — 함께 본다. */
+  font-size: clamp(34px, 4.2vw, 54px); font-weight: 600;
   /* ⚠️ 자간은 px 가 아니라 em 이다. 랜딩 히어로 대제목이 쓰는 --ls-display
      (-0.03em, '가장 큰 제목 — 크기를 따라 조여진다')와 같은 값이다. 54px 에서
      -1.62px, 36px 에서 -1.08px 로 크기를 따라간다 — px 로 박으면 좁은 폭에서
@@ -724,10 +779,14 @@ img { max-width: 100%; height: auto; }
   .ind-hero-bg .ind-hero-row { display: block; }
   .ind-hero-bg .ind-hero-row .ind-eyebrow { margin-bottom: 14px; }
   .ind-hero-bg .ind-hero-row .ind-lede { margin-top: 20px; max-width: 600px; }
-  /* 사진 위 여백도 같은 폭에서 같이 바뀌어야 한다 — 태그라인 아래 여백과 늘
-     같은 값으로 두기로 했는데, 전에는 사진만 900px 에서 바뀌어 1100~901px
-     구간에서 43 대 14 로 벌어졌다. */
-  .ind-hero-figure { margin-top: 14px; }
+  /* 사진 위 23px — 사진 아래(다음 섹션까지 148px)와의 비율을 데스크탑과 같게 둔
+     값이다. 데스크탑이 43 / 276 = 1 : 6.4 인데, 14px 로 두면 1 : 10.6 이라
+     사진이 글에 붙고 아래만 휑했다. 23 / 148 = 1 : 6.4 다.
+     ⚠️ 전에는 태그라인 아래 여백(.ind-hero-row .ind-eyebrow 의 14px)과 늘 같은
+        값으로 묶어 두었다. 그 짝은 여기서 푼다 — 태그라인 아래는 '라벨과 제목'
+        사이라 바싹 붙어야 하고, 사진 위는 '글 묶음과 그림' 사이라 숨이 필요하다.
+        1100~901px 구간에서 둘이 벌어지던 옛 문제와는 다른 건이다. */
+  .ind-hero-figure { margin-top: 23px; }
 }
 .ind-hero-bg .ind-hero-actions { margin-top: 48px; gap: 16px; }
 /* 버튼 상자값도 예지보전과 맞춘다.
@@ -841,12 +900,18 @@ img { max-width: 100%; height: auto; }
    예지보전 CTA(.uc-cta-bg)와 같은 구성이다. */
 .ind-cta-bg {
   position: relative; overflow: hidden;
-  /* 위아래 110px — 메인 CTA(#cta)와 같은 값이다. 95px 에서 올렸다. */
+  /* 위아래 110px — 메인 CTA(#cta)와 같은 값이다. 95px 에서 올렸다.
+     ⚠️ 좁은 폭에서는 51px 이다(아래 @media). 다른 섹션이 180 -> 84px(0.467 배)로
+        줄어드는데 여기만 110px 으로 남아, 폰에서 CTA 가 가장 헐거운 섹션이 됐다. */
   padding: 110px 0;
   text-align: left;
   /* 면색은 그래픽에 들어 있는 배경(#151B23)과 같은 값이다 — 영상이 닿지
      않는 자리와 도착 전 화면이 이어진다. */
   background: #151B23;
+}
+@media (max-width: 900px) {
+  /* 110 -> 51px. 다른 섹션과 같은 비(0.467)로 줄인다. */
+  .ind-cta-bg { padding: 66px 0; }
 }
 /* ⚠️ min-width로 배율을 세로 기준에 묶는다. 섹션이 사진보다 훨씬 납작해
    object-fit: cover의 배율이 가로에 끌려간다. 그대로 두면 폭이 줄수록 사진이
@@ -1204,7 +1269,18 @@ img { max-width: 100%; height: auto; }
 .ind-industry .ind-benefits { padding-top: 90px; }/* 좁은 폭 값도 과제별과 같다. 공통 .ind-section 의 560px 분기(60px)는 특이도가
    낮아(0,1,0) 위 규칙에 져서 산업 상세에는 닿지 않았다. */
 @media (max-width: 900px) {
-  .ind-industry .ind-section { padding: 84px 0; }
+  .ind-industry .ind-section { padding: 108px 0; }
+  /* 넓은 화면의 리듬을 같은 비로 가져온다 — 거기서는 기본 180px 에 솔루션 구조를
+     앞뒤로 낀 세 경계만 90px(절반)이다. 좁은 폭의 기본이 84px 이므로 절반은 42px.
+     ⚠️ 이 세 줄이 없으면 좁은 폭에서 모두 84px 로 평평해져, '같은 화제가 이어지는
+        자리' 와 '화제가 바뀌는 자리' 의 구분이 사라진다. */
+  /* ⚠️ 폰에서는 '절반으로 좁히는 자리' 를 두지 않는다 — 섹션 사이가 216과
+     108 두 가지로 서서 01 ↔ 02 가 다른 쪽보다 넓어 보였다. 넓은 폭의 2:1
+     리듬은 한 화면에 섹션이 여럿 들어올 때 읽히는 것이라, 한 번에 하나씩
+     지나가는 폰에서는 들쭉날쭉으로만 읽힌다. 값은 기본과 같은 108px 이다. */
+  .ind-industry .ind-usecases { padding-bottom: 108px; }
+  .ind-industry .ind-arch { padding-top: 108px; padding-bottom: 108px; }
+  .ind-industry .ind-benefits { padding-top: 108px; }
 }
 
 /* 대제목 왼쪽 · 소제목 오른쪽으로 한 줄에 나눈다 — 랜딩 .section-header-row와
@@ -2283,7 +2359,15 @@ img { max-width: 100%; height: auto; }
 .ind-en .ind-grid-rule .ind-card p { text-wrap: pretty; }
 
 @media (max-width: 640px) {
-  .ind-uc-shell { padding: 24px 20px; }
+  /* 좌우 20px 만 남긴다. 위아래 24px 은 걷었다 — 02 섹션(.ind-usecases)만
+     판 위여백(108px) 위에 24px 을 더 얹어, 다른 섹션과 간격이 달라 보였다.
+     ⚠️ 글만 보고는 안 보인다. 판 여백은 똑같이 108px 인데 통이 안쪽에서
+        더 먹는 것이라, 섹션의 padding 만 비교하면 같게 나온다. */
+  .ind-uc-shell { padding: 0 20px; }
+  /* 아래쪽도 같은 이야기다. 항목 사이를 띄우는 아래 여백이 마지막 항목에도
+     붙어, 섹션의 108px 위에 한 겹 더 얹혔다. 마지막만 걷는다.
+     ⚠️ 항목 사이 여백은 그대로다 — 마지막 항목만 0 이다. */
+  .ind-uc-item:last-child { padding-bottom: 0; }
 }
 
 /* ───────── 좁은 화면 — 박아 둔 단락 나눔을 전부 푼다
@@ -2318,6 +2402,66 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 601px) and (max-width: 900px) {
   .ind-page .ind-cta h2 br,
   .uc-page .ind-cta h2 br { display: inline !important; }
+}
+
+/* ───────── 01 섹션(현장이 겪는 문제) 제목은 폰에서도 <br> 를 살린다
+   데스크탑은 「지금 <산업 이름> 현장이 / 겪는 문제입니다」 로 끊는데, 900px
+   이하에서 위 규칙이 <br> 을 숨기면 자연 감김에 맡겨진다. 산업 이름이 짧은
+   다섯 곳(전자 및 정밀 · 철강 및 소재 · 화학 및 소재 · 기계 및 플랜트 ·
+   식품 및 음료)은 「… 현장이 겪는 / 문제입니다」 로 끊겨 데스크탑과 달랐다.
+   ⚠️ 글이 짧아 <br> 를 살려도 각 줄이 칸을 넘지 않는다(390px 에서 실측).
+   ⚠️ CTA 와 같은 처리다 — 그쪽은 좁은 화면 전용 줄 나눔(|)을 따로 두었고,
+      여기는 데스크탑과 같은 자리라 있는 <br> 를 그대로 쓴다. */
+/* ───────── 좁은 폭 — 면 없는 섹션은 아래 여백을 두지 않는다
+   섹션 사이의 '보이는' 빈자리는 면이 있느냐에 따라 다르게 읽힌다.
+     · 면 있는 섹션(01 의 어두운 띠 · 연한 면 · CTA 띠)은 아래 여백이 면 안에
+       들어가 빈자리로 보이지 않는다 → 보이는 자리 = 다음 섹션의 위 여백뿐.
+     · 면 없는 흰 섹션끼리는 둘의 여백이 그대로 더해진다 → 두 배다.
+   그래서 폰에서 01 -> 02 는 108px 인데 02 -> 솔루션 구조 · 솔루션 구조 ->
+   도입 효과는 216px 이었다. 흰 섹션의 아래 여백을 걷어 모두 108px 로 맞춘다.
+   ⚠️ 위 여백(108px)은 그대로 둔다 — 그것이 모든 경계의 기준값이다.
+   ⚠️ 면 있는 섹션은 건드리지 않는다. 걷으면 글이 면 아래변에 붙는다. 가려내는
+      기준은 .ind-section-bg(01 의 어두운 띠)와 .ind-cta(띠) 둘이다.
+      ⚠️ .ind-soft 는 가려내지 않는다. 산업별에서는 01 이 .ind-soft 이면서
+         .ind-section-bg 라 위 기준에 이미 걸리고, 과제별의 .ind-soft 는 흰
+         면이라 걷어야 맞다. 어딘가에서 .ind-soft 가 연한 면을 되찾으면
+         그 섹션만 따로 되돌린다.
+   ⚠️ 뒤에 '면 있는 섹션' 이 오면 아래 여백을 남긴다(:has(+ …) 셋). 걷으면 글이
+      그 면의 윗변에 바로 붙는다 — 면의 위 여백은 면 안이라 글과 면 사이를
+      띄워 주지 못한다. 거기서는 앞 섹션의 아래 108px 이 그 몫을 한다.
+      대상은 넷이다 — CTA 띠(.ind-cta) · 01 의 띠(.ind-section-bg) · 과제별의
+      연한 면(.ind-soft) · 제품 소개의 흐름(.wr-flow).
+      ⚠️ 기준은 '배경이 있느냐' 가 아니라 '섹션 윗변에서 면색이 흰색이 아니냐'
+         다. 셋 다 배경 그림을 깔고 있지만 시작 색이 다르다.
+           .wr-flow · 과제별 .ind-soft  윗변이 rgb(238,244,251) — 면이 보인다.
+           산업별 .ind-arch            윗변이 흰색이고 아래로 가며 물든다 —
+                                       면이 안 보이므로 목록에서 뺀다.
+         산업별의 .ind-soft 는 01 의 어두운 띠라 .ind-section-bg 로도 걸린다.
+      ⚠️ 윗변 색은 computed backgroundImage 의 첫 색을 보면 된다. 섹션 전체의
+         backgroundColor 만 보면 셋 다 흰색으로 읽혀 가려낼 수 없다.
+   ⚠️ 제품 소개의 마지막 섹션(.wr-caps-sec)은 이름으로 따로 뺀다. 뒤가 CTA
+      띠인데 그 사이에 <script> 가 둘 끼어 있어 ':has(+ .ind-cta)' 가 못 맞는다.
+      ⚠️ 쪽의 <style> 에서 되돌리려 해도 안 된다 — :not() 이 쌓여 이 선택자가
+         (0,9,0)이라 Astro 스코프(0,6,0)보다 높다. 빼는 것도 여기서 한다.
+   ⚠️ :not() 이 넷인 것은 자릿수 때문이다. 과제별 · 기둥은 제 <style> 에서
+      '.uc-redesigned .ind-section' · '.pillar-pinned .ind-section' 으로 이 자리를
+      잡는데, Astro 스코프 속성이 붙어 (0,4,0)이 된다. :not() 둘(0,4,0)로는
+      동률이라 뒤에 오는 그쪽이 이긴다 — 셋이어야(0,5,0) 넘는다.
+   ⚠️ 뿌리가 세 갈래다 — 산업별 · 제품 소개 · 기둥은 .ind-page 이고 과제별만
+      .uc-page 다. 한쪽만 적으면 그쪽에만 걸린다.
+   ⚠️ :not() 셋이 자릿수를 올려 준다(0,5,0) — 앞의 padding 규칙들(0,2,0)을
+      이긴다. */
+@media (max-width: 900px) {
+  .ind-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero):not(.wr-caps-sec):not(.wr-os):not(:has(+ .ind-cta)):not(:has(+ .ind-section-bg)):not(:has(+ .ind-soft)):not(:has(+ .wr-flow)),
+  .uc-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero):not(.wr-caps-sec):not(.wr-os):not(:has(+ .ind-cta)):not(:has(+ .ind-section-bg)):not(:has(+ .ind-soft)):not(:has(+ .wr-flow)) { padding-bottom: 0; }
+}
+
+@media (max-width: 900px) {
+  .ind-page .ind-challenges .ind-head h2 br { display: inline !important; }
+  /* 제품 소개 02 섹션(.wr-flow)도 같다 — 데스크탑은 「리파이너리에서 /
+     이어지는 흐름」 인데, <br> 이 숨으면 「… 이어지는 / 흐름」 으로 끊겨
+     마지막 줄에 두 글자만 남았다. */
+  .wr-page .wr-flow .ind-uc-aside h2 br { display: inline !important; }
 }
 
 /* ───────── 좁은 화면 — 캡션의 덩어리 나눔도 푼다

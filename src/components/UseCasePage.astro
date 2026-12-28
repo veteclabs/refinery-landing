@@ -1121,7 +1121,7 @@ const jsonLd = [
         아래 0), CTA 는 .ind-cta 로 선택자가 달라 이 규칙이 닿지 않는다. */
   .uc-redesigned .ind-section { padding: 180px 0; }
   @media (max-width: 900px) {
-    .uc-redesigned .ind-section { padding: 84px 0; }
+    .uc-redesigned .ind-section { padding: 108px 0; }
   }
   /* 질문 ↔ 더 살펴보기 사이는 180px 이다 — 다른 섹션 사이(180 + 180 = 360)의
      절반이다. 질문 묶음이 제 판을 갖고 있어 두 섹션이 한 덩어리로 읽히는
@@ -1143,6 +1143,20 @@ const jsonLd = [
         그 전제가 깨지면 신호 섹션과의 사이까지 90 으로 좁아진다. */
   .uc-redesigned .ind-soft:has(+ .ind-section) { padding-bottom: 90px; }
   .uc-redesigned .ind-soft + .ind-section { padding-top: 90px; }
+  /* 좁은 폭에서도 같은 비를 지킨다 — 기본이 180 -> 84px(0.467 배)이므로 위
+     네 자리의 90px 은 42px 이다. 이 블록이 없으면 84 와 90 이 뒤섞여, 넓은
+     화면에서 절반이던 자리가 폰에서는 오히려 더 벌어진다(84 < 90).
+     ⚠️ 산업별도 같은 처리다(industry.css 의 .ind-industry 블록). */
+  @media (max-width: 900px) {
+    /* ⚠️ 폰에서는 '절반으로 좁히는 자리' 를 두지 않는다 — 섹션 사이가 216과
+       108 두 가지로 서서 01 ↔ 02 가 다른 쪽보다 넓어 보였다. 넓은 폭의 2:1
+       리듬은 한 화면에 섹션이 여럿 들어올 때 읽히는 것이라, 한 번에 하나씩
+       지나가는 폰에서는 들쭉날쭉으로만 읽힌다. 값은 기본과 같은 108px 이다. */
+    .uc-redesigned .uc-faq-section { padding-bottom: 108px; }
+    .uc-redesigned .uc-faq-section + .ind-section { padding-top: 108px; }
+    .uc-redesigned .ind-soft:has(+ .ind-section) { padding-bottom: 108px; }
+    .uc-redesigned .ind-soft + .ind-section { padding-top: 108px; }
+  }
   /* 제목이 위, 질문 판이 아래다. 공통값(.uc-faq-head)은 제목 왼쪽 · 목록
      오른쪽 두 칸인데, 그 자리 나눔을 풀고 한 칸으로 세운다.
      ⚠️ 제목은 왼쪽 정렬이다 — 한때 가운데에 뒀다. 다른 섹션 제목(신호를 빼면
@@ -1235,9 +1249,16 @@ const jsonLd = [
         한 단 큰 clamp(30px, 4.2vw, 54px) / -0.03em 을 쓴다(industry.css).
         히어로 대제목이 그 아래 섹션 제목(45px)과 같으면 계층이 눌린다. */
   .uc-redesigned .ind-hero:not(.ind-hero-bg) h1,
-  .uc-redesigned .ind-head h2,
-  .uc-redesigned .ind-cta h2 {
+  .uc-redesigned .ind-head h2 {
     font-size: clamp(28px, 4vw, 45px);
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+  }
+  /* CTA 문구만 한 단 작다 — 다른 쪽 CTA(.ind-cta h2)와 같은 clamp 다.
+     한 벌로 묶여 있던 것을 떼어 냈다. 섹션 제목과 같은 값을 쓰면 폰에서
+     둘 다 바닥(28px)에 닿아 CTA 가 섹션 제목과 같은 크기로 보였다. */
+  .uc-redesigned .ind-cta h2 {
+    font-size: clamp(25px, 3.6vw, 40px);
     letter-spacing: -0.8px;
     line-height: 1.3;
   }
@@ -1762,12 +1783,18 @@ const jsonLd = [
      ─────────────────────────────────────────────────────────── */
   .uc-cta-bg {
     position: relative; overflow: hidden;
-    /* 위아래 110px — 메인 CTA(#cta)와 같은 값이다. 95px 에서 올렸다. */
+    /* 위아래 110px — 메인 CTA(#cta)와 같은 값이다. 95px 에서 올렸다.
+       ⚠️ 좁은 폭에서는 51px 이다(아래). 다른 섹션이 0.467 배로 줄어드는데
+          여기만 110px 으로 남아, 폰에서 CTA 가 가장 헐거운 자리가 됐다. */
     padding: 110px 0;
     text-align: left;
     /* 면색은 그래픽에 들어 있는 배경(#151B23)과 같은 값이다 — 영상이 닿지
        않는 자리와 도착 전 화면이 이어진다. */
     background: #151B23;
+  }
+  @media (max-width: 900px) {
+    /* 110 -> 51px. 다른 섹션과 같은 비다. */
+    .uc-cta-bg { padding: 66px 0; }
   }
   /* ───────────────────────────────────────────────────────────
      글자 크기는 폭을 따라 줄어든다.
@@ -1833,8 +1860,9 @@ const jsonLd = [
   .uc-page .ind-cta.uc-cta-bg h2 {
     /* 랜딩 CTA(45px)보다 한 단계 작다. 유즈케이스는 하위 페이지라 위계가 낮고,
        문구가 더 길며, 버튼이 옆에 붙으면서 제목 폭이 781px로 좁아졌다.
-       값은 industry.css의 .ind-cta 기본값과 같다(새 규격을 만들지 않는다). */
-    font-size: clamp(26px, 3.6vw, 40px);
+       값은 industry.css의 .ind-cta 기본값과 같다(새 규격을 만들지 않는다).
+       ⚠️ 바닥은 26 -> 25px 이다 — 그쪽이 내려갔으므로 함께 내린다. */
+    font-size: clamp(25px, 3.6vw, 40px);
     font-weight: 500;
     letter-spacing: -0.8px;
     line-height: 1.35;
