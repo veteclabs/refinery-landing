@@ -91,7 +91,7 @@
      여기도 나누지 않는다. */
   .res-page .ind-section { padding: 95px 0; }
   @media (max-width: 900px) {
-    .res-page .ind-hero { padding: 135px 0 72px; }
+    .res-page .ind-hero { padding: 153px 0 72px; }
   }
 
   /* 카드 높이를 줄 단위로 맞춘다. 그리드 기본값(auto)이면 줄마다 내용 길이에
