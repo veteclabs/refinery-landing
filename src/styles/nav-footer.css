@@ -626,8 +626,9 @@ a.mm-card:hover { background: var(--ink-50); color: var(--ink-900); }
 /* 묶음 제목에는 아래선이 없다 — .mobile-nav-panel a의 공통 아래선이 여기까지 붙어
    '솔루션' 밑에 선이 하나, 묶음 끝에 또 하나가 그어져 층이 두 겹으로 보였다.
    가로선은 묶음 경계(.mm-mobile-group)만 담당한다. */
-/* 아래 여백 6 -> 10px — 최상위 줄도 44px 을 넘긴다(42 -> 46px). */
-.mobile-nav-panel .mm-mobile-top { display: block; font-size: 20px; font-weight: 600; color: var(--ink-900); padding: 12px 0 10px; border-bottom: none; }
+/* 글자 16 -> 20 -> 18px 로 왔다. 아래 여백 10px 은 그대로 둔다 — 줄 높이가
+   48px 이라 손가락 기준(44px)을 넘긴다. */
+.mobile-nav-panel .mm-mobile-top { display: block; font-size: 18px; font-weight: 600; color: var(--ink-900); padding: 12px 0 10px; border-bottom: none; }
 /* 항목을 묶음 제목보다 들여쓰지 않는다 — 12px 들여쓰기가 있으면 제목과 항목의
    왼쪽 축이 두 개가 되어 목록이 들쭉날쭉해 보인다. 층 구분은 글자 크기·굵기가 맡는다. */
 /* 위 19px — 「솔루션」 과 「산업별」 사이를 묶음끼리의 간격과 같게 둔다.
