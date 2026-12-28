@@ -503,8 +503,9 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
       면 높이가 32px 이라 줄 사이에 5.5px 이 남는다.
    ⚠️ 브랜드색(#76A6D7 · #3F76AE)은 쓰지 않는다 — 파랑으로 두었다가 먹색으로
       되돌렸다. 내비게이션 글자는 브랜드색으로 물들이지 않는다.
-   ⚠️ 주제별 카드(.mm-topic)에는 면을 깔지 않는다. 거기는 이미 흰 카드가 면이다. */
-.mm-col a:hover { background: var(--ink-50); color: var(--ink-900); }
+   ⚠️ :not(.mm-topic) — 주제별 카드도 이 칸 안의 <a> 라, 빼 두지 않으면 호버 때
+      흰 카드가 ink-50 으로 물든다. 거기는 면 대신 그림이 커진다. */
+.mm-col a:not(.mm-topic):hover { background: var(--ink-50); color: var(--ink-900); }
 /* 아직 공개 전인 항목 — Status Dot의 '오프라인 · 비활성'과 같은 ink-300으로 눕힌다. */
 .mm-soon { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-300); padding: 8px 10px; }
 /* 리소스·회사 — 항목을 카드로 편다. 한 줄에 3장씩 놓고 넘치면 아래로 흐른다
