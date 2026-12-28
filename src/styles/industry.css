@@ -600,7 +600,7 @@ img { max-width: 100%; height: auto; }
   .ind-page .ind-flow-arrow::before { display: none; }
 }
 @media (max-width: 560px) {
-  .ind-hero { padding: 123px 0 63px; }
+  .ind-hero { padding: 133px 0 63px; }
   .ind-section { padding: 63px 0; }
   .ind-usecase { grid-template-columns: 1fr; gap: 14px; }
   .ind-usecase dl > div { grid-template-columns: 44px 1fr; gap: 10px; }
@@ -695,11 +695,14 @@ img { max-width: 100%; height: auto; }
    먹는다. 리소스 쪽(.res-page .ind-hero)이 같은 폭에서 쓰는 값과 맞췄다 —
    두 쪽의 라벨 · 대제목이 같은 자리에서 시작한다. */
 @media (max-width: 900px) {
-  /* 153 = 헤더 70 + 83. 헤더(70px)가 이 여백 안에 겹쳐 있어, 눈에 보이는
-     빈자리는 '위여백 - 70' 이다. 넓은 폭은 180 - 70 = 110px 이므로 그 0.75 배인
-     83px 이 되려면 위여백이 153px 이어야 한다.
-     ⚠️ 135px 으로 두면 보이는 자리가 65px — 0.59 배라 혼자 덜 넓어 보였다. */
-  .ind-hero-bg { padding-top: 153px; }
+  /* 205 = 헤더 70 + 135. 헤더(70px)가 이 여백 안에 겹쳐 있어, 눈에 보이는
+     빈자리는 '위여백 - 70' 이다. 폰에서는 그 보이는 자리를 섹션 위 여백(135px)과
+     같게 맞춘다 — 히어로만 좁아 보이던 자리다.
+     ⚠️ 넓은 폭은 180px(보이는 자리 110)으로, 섹션(180)보다 좁은 채로 둔다.
+        거기서는 첫 화면이 넓어 그 차이가 눌려 보이지 않는다.
+     ⚠️ 135 -> 153 -> 205px 으로 왔다. 153 은 '보이는 자리를 넓은 폭의 0.75 배'
+        로 잡은 값인데(83px), 폰에서는 여전히 섹션보다 좁아 보였다. */
+  .ind-hero-bg { padding-top: 205px; }
 }
 .ind-hero-bg > .ind-container { width: 100%; }
 /* ⚠️ 히어로 대제목은 섹션 제목(45px)보다 한 단 크다. 둘이 같으면 페이지의 h1 이
