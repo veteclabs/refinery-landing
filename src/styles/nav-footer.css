@@ -266,7 +266,13 @@ footer { padding: 60px 0 20px; overflow: hidden; }
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px; flex: none;
   }
-  .mm-mobile .mm-col--cards .mm-topic { flex: none; min-height: 92px; padding: 10px; }
+  /* 카드 이름은 산업별 · 과제별 항목과 같은 글자다 — 14.5px · ink-700.
+     넓은 화면에서는 15px · #3A4856 인데, 서랍에서는 한 묶음 안의 세 축이 모두
+     같은 글자로 읽혀야 한다(「전력관리」와 「산업 AI」가 한 화면에 선다). */
+  .mm-mobile .mm-col--cards .mm-topic {
+    flex: none; min-height: 92px; padding: 10px;
+    font-size: 14.5px; color: var(--ink-700);
+  }
   .footer-grid { grid-template-columns: repeat(5, 1fr); }
   .footer-brand { grid-column: 1 / -1; margin-bottom: 8px; }
 }
@@ -624,7 +630,10 @@ a.mm-card:hover { background: var(--ink-50); color: var(--ink-900); }
 .mobile-nav-panel .mm-mobile-top { display: block; font-size: 20px; font-weight: 600; color: var(--ink-900); padding: 12px 0 10px; border-bottom: none; }
 /* 항목을 묶음 제목보다 들여쓰지 않는다 — 12px 들여쓰기가 있으면 제목과 항목의
    왼쪽 축이 두 개가 되어 목록이 들쭉날쭉해 보인다. 층 구분은 글자 크기·굵기가 맡는다. */
-.mm-mobile-sub { display: flex; flex-direction: column; padding: 0 0 8px; }
+/* 위 25px — 「솔루션」 과 「산업별」 사이를 묶음끼리의 간격과 같게 둔다.
+   글자 기준으로 재면 산업별 끝 -> 과제별이 40px 인데, 여기는 여닫이 제목의
+   아래 여백(10px)뿐이라 15px 이었다. 25px 을 더해 40px 로 맞춘다. */
+.mm-mobile-sub { display: flex; flex-direction: column; padding: 25px 0 8px; }
 /* 상위 메뉴를 여닫이로 둔다 — 솔루션 · 리소스 · 회사 세 줄만 두고, 누르면 그
    아래로 항목이 펼쳐진다. 평평하게 늘어놓으면 항목이 스물넷이라 패널이 화면을
    세 배 넘겼다.
@@ -708,12 +717,11 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
      글이 다른 칸보다 14px 왼쪽으로 밀린다. 안여백만 남긴다. */
   .mm-mobile-sub.is-split .mm-col--cards { margin-left: 0; margin-right: 0; }
 }
-/* 위아래 여백 7 -> 11px — 손가락이 닿는 높이를 36 -> 44px 로 올린다.
-   14.5px 글자의 줄 높이가 22px 이라 11 + 22 + 11 = 44 다.
-   ⚠️ 44px 은 iOS · Android 안내가 함께 드는 최소값이다. 36px 로 두면 줄 사이가
-      8px 밖에 없어 옆줄을 누르기 쉽다. 서랍은 세로로 스크롤되므로 길어져도 된다. */
-.mm-mobile-sub a { font-size: 14.5px; color: var(--ink-700); padding: 11px 0; border: none !important; }
-.mm-mobile-sub .mm-soon { padding: 11px 0; font-size: 14.5px; }
+/* 위아래 여백 8px — 줄 높이 22px 과 더해 38px 이다(7px 36 -> 11px 44 -> 여기).
+   ⚠️ 손가락이 닿는 높이가 44px 아래로 내려간다(iOS · Android 안내의 최소값).
+      줄 사이를 좁혀 달라는 요청에 따른 값이라, 되돌릴 때는 11px 로 올린다. */
+.mm-mobile-sub a { font-size: 14.5px; color: var(--ink-700); padding: 8px 0; border: none !important; }
+.mm-mobile-sub .mm-soon { padding: 8px 0; font-size: 14.5px; }
 
 /* 브레이크포인트: 메가메뉴는 넓은 폭 필요 → 980px에서 햄버거로 전환 */
 @media (max-width: 980px) {
