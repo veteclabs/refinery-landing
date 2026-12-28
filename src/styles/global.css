@@ -2108,6 +2108,18 @@
     .security-grid.sec-pg-a .sec-card:nth-child(2) .sec-card-img,
     .security-grid.sec-pg-b .sec-card:nth-child(1) .sec-card-img { aspect-ratio: 606 / 180; }
     .sec-card-img::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 20px; background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.6) 50%, #ffffff 100%); pointer-events: none; }
+    /* 좁은 폭에서는 넷이 한 칸에 쌓인다 — 비율을 하나로 모은다.
+       넓은 폭에서 2 · 3 번이 606/180 을 쓰는 것은 그 둘이 두 칸을 차지해 가로로
+       길어서다. 한 칸이 된 뒤에도 그 비율이 남아 카드 높이가 284 · 231 · 229 ·
+       284px 으로 들쭉날쭉했다. 1 번과 같은 398/180 으로 맞춘다(342px 폭에서
+       그림 154px · 카드 284px). */
+    @media (max-width: 900px) {
+      .security-grid.sec-pg-a .sec-card:nth-child(2) .sec-card-img,
+      .security-grid.sec-pg-b .sec-card:nth-child(1) .sec-card-img { aspect-ratio: 398 / 180; }
+      /* 그림을 맞춘 뒤에도 3 번이 2px 낮았다 — 글 상자가 그만큼 짧다. 한 칸
+         격자라 1fr 이 가장 높은 카드에 모두를 맞춘다. */
+      .security-grid { grid-auto-rows: 1fr; }
+    }
     .sec-card-divider { display: none; }
     .sec-card-body { padding: 20px 24px 24px; }
     .sec-card-body h3 { font-size: 20px; font-weight: 700; line-height: var(--lh-title); margin-bottom: 8px; }
@@ -2277,7 +2289,7 @@
           지금은 글자 자리가 더 밝아질 수 있다 — 폰에서 눈으로 확인할 자리다.
           어두워 보이지 않으면 스크림을 한 단 올린다. */
     @media (max-width: 900px) {
-      #cta .cta-bg-video { object-position: 32% 50%; }
+      #cta .cta-bg-video { object-position: 12% 50%; }
     }
     /* 스크림 — 배경 영상 위에 어두운 막을 깐다. 톤을 고르는 값이지 글자를
        살리는 값이 아니다.
