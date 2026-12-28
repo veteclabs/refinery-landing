@@ -417,7 +417,12 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
 .mm-topic-art {
   position: absolute; right: 0; top: 12%;
   width: auto; height: 115%;
-  transform: translateX(43%);
+  /* 가로 밀기(--art-x)와 호버 때의 확대(--art-s)를 한 transform 에 담는다.
+     따로 쓰면 뒤엣것이 앞엣것을 덮어 그림이 제자리로 튄다. */
+  --art-x: 43%;
+  --art-s: 1;
+  transform: translateX(var(--art-x)) scale(var(--art-s));
+  transition: transform .25s ease;
   /* ⚠️ max-width 를 풀어 둔다. 기둥 쪽(/industrial-ai · /energy-management 등)에는
      img { max-width: 100% } 가 걸려 있어, 그림이 카드 폭(245px)으로 눌려 가로만
      반으로 찌그러졌다(499 -> 243px). 높이만 주고 폭은 비율에 맡기는 그림이라
@@ -466,8 +471,14 @@ button.mm-top { font-family: inherit; font-weight: inherit; line-height: inherit
     rgba(0, 0, 0, 0) 82.0%);
 }
 .mm-topic-name { position: relative; }
-/* 호버 — 왼쪽 두 칸과 같은 먹색이다. 면은 그대로 흰색이다. */
+/* 호버 — 글자는 왼쪽 두 칸과 같은 먹색이 되고, 면 대신 그림이 커진다.
+   ⚠️ 커지는 기준점은 그림 상자의 한가운데다 — 오브젝트가 캔버스 안에서 가로
+      35.7~64.3% · 세로 13.3~86.8% 를 쓰므로 그 가운데가 곧 상자의 가운데다.
+      그래서 오브젝트가 제자리에서 부푼다.
+   ⚠️ 넘치는 부분은 카드의 overflow: hidden 이 자른다. 아래쪽은 흐림이 이미
+      지우고 있어 커져도 이름 자리를 침범하지 않는다. */
 .mm-col--cards .mm-topic:hover { color: var(--ink-900); }
+.mm-col--cards .mm-topic:hover .mm-topic-art { --art-s: 1.08; }
 
 /* 왼쪽 여백을 링크의 padding-left(10px)와 맞춰 제목과 항목이 같은 축에 선다. */
 .mm-col-title { font-size: 12px; font-weight: 500; text-transform: uppercase; color: var(--ink-400); margin: 4px 12px 20px; }
