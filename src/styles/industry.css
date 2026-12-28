@@ -874,12 +874,18 @@ img { max-width: 100%; height: auto; }
    예지보전 CTA(.uc-cta-bg)와 같은 구성이다. */
 .ind-cta-bg {
   position: relative; overflow: hidden;
-  /* 위아래 110px — 메인 CTA(#cta)와 같은 값이다. 95px 에서 올렸다. */
+  /* 위아래 110px — 메인 CTA(#cta)와 같은 값이다. 95px 에서 올렸다.
+     ⚠️ 좁은 폭에서는 51px 이다(아래 @media). 다른 섹션이 180 -> 84px(0.467 배)로
+        줄어드는데 여기만 110px 으로 남아, 폰에서 CTA 가 가장 헐거운 섹션이 됐다. */
   padding: 110px 0;
   text-align: left;
   /* 면색은 그래픽에 들어 있는 배경(#151B23)과 같은 값이다 — 영상이 닿지
      않는 자리와 도착 전 화면이 이어진다. */
   background: #151B23;
+}
+@media (max-width: 900px) {
+  /* 110 -> 51px. 다른 섹션과 같은 비(0.467)로 줄인다. */
+  .ind-cta-bg { padding: 51px 0; }
 }
 /* ⚠️ min-width로 배율을 세로 기준에 묶는다. 섹션이 사진보다 훨씬 납작해
    object-fit: cover의 배율이 가로에 끌려간다. 그대로 두면 폭이 줄수록 사진이
@@ -1238,6 +1244,13 @@ img { max-width: 100%; height: auto; }
    낮아(0,1,0) 위 규칙에 져서 산업 상세에는 닿지 않았다. */
 @media (max-width: 900px) {
   .ind-industry .ind-section { padding: 84px 0; }
+  /* 넓은 화면의 리듬을 같은 비로 가져온다 — 거기서는 기본 180px 에 솔루션 구조를
+     앞뒤로 낀 세 경계만 90px(절반)이다. 좁은 폭의 기본이 84px 이므로 절반은 42px.
+     ⚠️ 이 세 줄이 없으면 좁은 폭에서 모두 84px 로 평평해져, '같은 화제가 이어지는
+        자리' 와 '화제가 바뀌는 자리' 의 구분이 사라진다. */
+  .ind-industry .ind-usecases { padding-bottom: 42px; }
+  .ind-industry .ind-arch { padding-top: 42px; padding-bottom: 42px; }
+  .ind-industry .ind-benefits { padding-top: 42px; }
 }
 
 /* 대제목 왼쪽 · 소제목 오른쪽으로 한 줄에 나눈다 — 랜딩 .section-header-row와
