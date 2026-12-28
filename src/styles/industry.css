@@ -2376,6 +2376,10 @@ img { max-width: 100%; height: auto; }
       여기는 데스크탑과 같은 자리라 있는 <br> 를 그대로 쓴다. */
 @media (max-width: 900px) {
   .ind-page .ind-challenges .ind-head h2 br { display: inline !important; }
+  /* 제품 소개 02 섹션(.wr-flow)도 같다 — 데스크탑은 「리파이너리에서 /
+     이어지는 흐름」 인데, <br> 이 숨으면 「… 이어지는 / 흐름」 으로 끊겨
+     마지막 줄에 두 글자만 남았다. */
+  .wr-page .wr-flow .ind-uc-aside h2 br { display: inline !important; }
 }
 
 /* ───────── 좁은 화면 — 캡션의 덩어리 나눔도 푼다
