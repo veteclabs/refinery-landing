@@ -620,8 +620,12 @@ img { max-width: 100%; height: auto; }
   pointer-events: none; user-select: none;
 }
 @media (max-width: 900px) {
+  /* 아래 64 -> 40px. 사진 아래는 이 값에 다음 섹션의 위 안여백(84px)이 더해져
+     보이는 간격이 된다 — 64px 이면 148px 이라 넓어 보였고, 40px 이면 124px 이다.
+     ⚠️ 섹션 쪽 84px 은 쪽 전체의 리듬이라 건드리지 않는다. 좁히는 몫은 히어로가
+        쥔 이 값에서만 뺀다. */
   .ind-hero-figure {
-    padding: 0 calc(24px * (1 - var(--grow))) calc(64px * (1 - var(--grow)));
+    padding: 0 calc(24px * (1 - var(--grow))) calc(40px * (1 - var(--grow)));
   }
   .ind-hero-figure-img { aspect-ratio: 16 / 10; }
 }
