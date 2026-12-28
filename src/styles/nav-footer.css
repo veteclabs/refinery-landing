@@ -652,22 +652,28 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
    묶음 제목은 띄우지 않는다. 상위 '솔루션'이 제목 노릇을 하고, 두 축은 자리로
    구분된다 — 제목을 넣으면 층이 셋이 되어 패널이 도로 길어진다.
    묶음이 하나뿐인 메뉴(리소스 · 회사)는 지금처럼 한 줄로 흐른다. */
+/* 묶음은 위에서 아래로 쌓는다 — 산업별 · 과제별 · 주제별 순이다.
+   2026-12-28 에 바꿨다. 전에는 산업별 | 과제별이 두 칸으로 나란히 서고 주제별이
+   그 아래였는데, 칸이 좁아 항목이 감겼다. 지금은 묶음마다 폭을 다 쓰고,
+   그 '안' 에서 항목이 두 줄로 흐른다(아래 .mm-mobile-col 규칙). */
 .mm-mobile-sub.is-split {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.mm-mobile-col { display: flex; flex-direction: column; min-width: 0; }
+/* 산업별 · 과제별은 항목을 두 줄로 편다. 제목은 두 줄에 걸친다.
+   ⚠️ 주제별(.mm-col--cards)은 뺀다 — 거기는 표지 카드가 위아래로 쌓인다.
+   ⚠️ 항목은 왼쪽 -> 오른쪽으로 흐른다(1 2 / 3 4 / …). 세로로 먼저 채우려면
+      grid-auto-flow: column 에 행 수를 박아야 하는데, 항목 수가 바뀌면 그 값도
+      따라 바뀌어야 해서 쓰지 않는다. */
+.mm-mobile-sub.is-split .mm-mobile-col:not(.mm-col--cards) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 18px;
 }
-/* 두 축 사이 세로선 — 큰 화면 메가메뉴(.mm-col + .mm-col)와 같은 값이다.
-   선은 둘째 칸의 왼쪽 변에 그어지므로, 안쪽 여백을 바깥 간격과 같게 둬야
-   선이 두 칸 가운데에 선다(18 / 18). */
-/* 칸 사이 세로 선은 두지 않는다 — 넓은 화면에서 걷은 것과 같은 처리다.
-   왼쪽 여백 18px 은 선이 있던 자리 그대로 둔다. */
-/* ⚠️ :not(.mm-col--cards) — 주제별 카드 블록도 .mm-mobile-col 이라, 빼 두지 않으면
-   둘째 칸용 왼쪽 여백 18px 이 거기에도 걸려 글이 4px 밀렸다. */
-.mm-mobile-sub.is-split .mm-mobile-col + .mm-mobile-col:not(.mm-col--cards) {
-  padding-left: 18px;
+.mm-mobile-sub.is-split .mm-mobile-col:not(.mm-col--cards) > .mm-mobile-coltitle {
+  grid-column: 1 / -1;
 }
-.mm-mobile-col { display: flex; flex-direction: column; min-width: 0; }
 /* 열 이름 — 큰 화면 메가메뉴의 .mm-col-title 과 같은 값이다(12px · 500 · 대문자 ·
    ink-400). 같은 역할이므로 같은 처리를 쓴다. 묶음이 하나뿐인 메뉴(리소스 · 회사)는
    제목이 상위 메뉴명과 겹치므로 띄우지 않는다. */
@@ -676,10 +682,10 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
   font-size: 12px; font-weight: 500; text-transform: uppercase;
   color: var(--ink-400);
 }
-/* 아주 좁은 화면에서는 한 칸으로 돌린다 — 두 칸이면 글자 칸이 150px 밑으로
+/* 아주 좁은 화면에서는 항목도 한 줄로 돌린다 — 두 줄이면 글자 칸이 150px 밑으로
    떨어져 '에너지 · 유틸리티' 같은 항목이 감긴다. */
 @media (max-width: 380px) {
-  .mm-mobile-sub.is-split { grid-template-columns: 1fr; }
+  .mm-mobile-sub.is-split .mm-mobile-col:not(.mm-col--cards) { grid-template-columns: 1fr; }
   /* 한 칸이 되면 세로선은 뜻이 없다 — 위아래로 놓인 두 축 사이에 선이 서 버린다. */
   .mm-mobile-sub.is-split .mm-mobile-col + .mm-mobile-col {
     border-left: none;
