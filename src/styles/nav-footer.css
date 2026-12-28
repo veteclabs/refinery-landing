@@ -28,6 +28,10 @@
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: var(--header-h);
   background: #ffffff;
+  /* 바깥 아래로 옅은 그림자 — 헤더가 내용 위에 얹힌 판으로 읽힌다.
+     ⚠️ 아주 얕게 둔다(2px 퍼짐 · 알파 .05). 더 주면 흰 면 위에서 회색 띠로
+        보여 구분선처럼 읽힌다 — 선은 앞서 걷어 낸 자리다. */
+  box-shadow: 0 2px 6px rgba(22, 32, 44, .05);
   transition: opacity .3s ease, visibility .3s, background-color .25s ease, backdrop-filter .25s ease;
 }
 /* 맨 위가 아닐 때는 반투명 면에 뒤가 비친다 — 내려갔다가 위로 올려 헤더가
