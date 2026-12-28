@@ -653,6 +653,12 @@ img { max-width: 100%; height: auto; }
 .ind-hero-bg {
   padding: 180px 0 0;
 }
+/* 좁은 화면에서는 180 -> 120px. 폰에서 180px 은 첫 화면의 3분의 1 을 빈 자리로
+   먹는다. 리소스 쪽(.res-page .ind-hero)이 같은 폭에서 쓰는 값과 맞췄다 —
+   두 쪽의 라벨 · 대제목이 같은 자리에서 시작한다. */
+@media (max-width: 900px) {
+  .ind-hero-bg { padding-top: 120px; }
+}
 .ind-hero-bg > .ind-container { width: 100%; }
 /* ⚠️ 히어로 대제목은 섹션 제목(45px)보다 한 단 크다. 둘이 같으면 페이지의 h1 이
    그 아래 h2 들과 같은 크기라 계층이 눌린다. 랜딩은 60 / 45 로 두는데 여기서는

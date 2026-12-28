@@ -56,6 +56,12 @@
     color: var(--text-muted);
     margin-bottom: 43px;
   }
+  /* 좁은 화면에서는 43 -> 14px. 글자가 20 -> 15px 로 작아지는데 아래 여백만
+     43px 이면 라벨이 제목에서 떨어져 혼자 뜬다. 기둥 쪽(.ind-hero-row
+     .ind-eyebrow)이 ≤1100 에서 쓰는 값과 맞췄다. */
+  @media (max-width: 900px) {
+    .res-page .ind-hero .ind-eyebrow { margin-bottom: 14px; }
+  }
   /* 대제목 — 섹션 제목(45px)보다 한 단 큰 54px 이다. 자간은 px 가 아니라 em 이라
      좁은 화면에서 글자가 작아지면 조임도 같이 풀린다. */
   .res-page .ind-hero h1 {
