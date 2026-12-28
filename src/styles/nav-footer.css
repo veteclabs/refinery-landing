@@ -630,10 +630,11 @@ a.mm-card:hover { background: var(--ink-50); color: var(--ink-900); }
 .mobile-nav-panel .mm-mobile-top { display: block; font-size: 20px; font-weight: 600; color: var(--ink-900); padding: 12px 0 10px; border-bottom: none; }
 /* 항목을 묶음 제목보다 들여쓰지 않는다 — 12px 들여쓰기가 있으면 제목과 항목의
    왼쪽 축이 두 개가 되어 목록이 들쭉날쭉해 보인다. 층 구분은 글자 크기·굵기가 맡는다. */
-/* 위 25px — 「솔루션」 과 「산업별」 사이를 묶음끼리의 간격과 같게 둔다.
-   글자 기준으로 재면 산업별 끝 -> 과제별이 40px 인데, 여기는 여닫이 제목의
-   아래 여백(10px)뿐이라 15px 이었다. 25px 을 더해 40px 로 맞춘다. */
-.mm-mobile-sub { display: flex; flex-direction: column; padding: 25px 0 8px; }
+/* 위 19px — 「솔루션」 과 「산업별」 사이를 묶음끼리의 간격과 같게 둔다.
+   글자 기준으로 재면 묶음 사이가 34px 인데, 여기는 여닫이 제목의 아래 여백
+   (10px)뿐이라 15px 이었다. 16px 을 더해 31px 로 맞춘다.
+   ⚠️ row-gap 을 바꾸면 이 값도 함께 본다(24/25 -> 18/16). */
+.mm-mobile-sub { display: flex; flex-direction: column; padding: 16px 0 8px; }
 /* 상위 메뉴를 여닫이로 둔다 — 솔루션 · 리소스 · 회사 세 줄만 두고, 누르면 그
    아래로 항목이 펼쳐진다. 평평하게 늘어놓으면 항목이 스물넷이라 패널이 화면을
    세 배 넘겼다.
@@ -674,9 +675,10 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
 .mm-mobile-sub.is-split {
   display: grid;
   grid-template-columns: 1fr;
-  /* 묶음 사이 간격은 여기 한 곳에서만 준다(24px). 제목마다 제 여백을 두면
-     묶음마다 값이 달라진다 — 주제별은 면 안에 들어 있어 더 그렇다. */
-  row-gap: 24px;
+  /* 묶음 사이 간격은 여기 한 곳에서만 준다(18px). 제목마다 제 여백을 두면
+     묶음마다 값이 달라진다 — 주제별은 면 안에 들어 있어 더 그렇다.
+     24 -> 18px 로 좁혔다. */
+  row-gap: 18px;
 }
 .mm-mobile-col { display: flex; flex-direction: column; min-width: 0; }
 /* 산업별 · 과제별은 항목을 두 줄로 편다. 제목은 두 줄에 걸친다.
