@@ -2412,6 +2412,33 @@ img { max-width: 100%; height: auto; }
    ⚠️ 글이 짧아 <br> 를 살려도 각 줄이 칸을 넘지 않는다(390px 에서 실측).
    ⚠️ CTA 와 같은 처리다 — 그쪽은 좁은 화면 전용 줄 나눔(|)을 따로 두었고,
       여기는 데스크탑과 같은 자리라 있는 <br> 를 그대로 쓴다. */
+/* ───────── 좁은 폭 — 면 없는 섹션은 아래 여백을 두지 않는다
+   섹션 사이의 '보이는' 빈자리는 면이 있느냐에 따라 다르게 읽힌다.
+     · 면 있는 섹션(01 의 어두운 띠 · 연한 면 · CTA 띠)은 아래 여백이 면 안에
+       들어가 빈자리로 보이지 않는다 → 보이는 자리 = 다음 섹션의 위 여백뿐.
+     · 면 없는 흰 섹션끼리는 둘의 여백이 그대로 더해진다 → 두 배다.
+   그래서 폰에서 01 -> 02 는 108px 인데 02 -> 솔루션 구조 · 솔루션 구조 ->
+   도입 효과는 216px 이었다. 흰 섹션의 아래 여백을 걷어 모두 108px 로 맞춘다.
+   ⚠️ 위 여백(108px)은 그대로 둔다 — 그것이 모든 경계의 기준값이다.
+   ⚠️ 면 있는 섹션은 건드리지 않는다. 걷으면 글이 면 아래변에 붙는다. 가려내는
+      기준은 .ind-section-bg(01 의 어두운 띠)와 .ind-cta(띠) 둘이다.
+      ⚠️ .ind-soft 는 가려내지 않는다. 산업별에서는 01 이 .ind-soft 이면서
+         .ind-section-bg 라 위 기준에 이미 걸리고, 과제별의 .ind-soft 는 흰
+         면이라 걷어야 맞다. 어딘가에서 .ind-soft 가 연한 면을 되찾으면
+         그 섹션만 따로 되돌린다.
+   ⚠️ :not() 이 셋인 것은 자릿수 때문이다. 과제별 · 기둥은 제 <style> 에서
+      '.uc-redesigned .ind-section' · '.pillar-pinned .ind-section' 으로 이 자리를
+      잡는데, Astro 스코프 속성이 붙어 (0,4,0)이 된다. :not() 둘(0,4,0)로는
+      동률이라 뒤에 오는 그쪽이 이긴다 — 셋이어야(0,5,0) 넘는다.
+   ⚠️ 뿌리가 세 갈래다 — 산업별 · 제품 소개 · 기둥은 .ind-page 이고 과제별만
+      .uc-page 다. 한쪽만 적으면 그쪽에만 걸린다.
+   ⚠️ :not() 셋이 자릿수를 올려 준다(0,5,0) — 앞의 padding 규칙들(0,2,0)을
+      이긴다. */
+@media (max-width: 900px) {
+  .ind-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero),
+  .uc-page .ind-section:not(.ind-section-bg):not(.ind-cta):not(.ind-hero) { padding-bottom: 0; }
+}
+
 @media (max-width: 900px) {
   .ind-page .ind-challenges .ind-head h2 br { display: inline !important; }
   /* 제품 소개 02 섹션(.wr-flow)도 같다 — 데스크탑은 「리파이너리에서 /

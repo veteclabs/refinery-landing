@@ -598,7 +598,9 @@ const capabilityGroups = [
        108 두 가지로 서서 01 ↔ 02 가 다른 쪽보다 넓어 보였다. 넓은 폭의 2:1
        리듬은 한 화면에 섹션이 여럿 들어올 때 읽히는 것이라, 한 번에 하나씩
        지나가는 폰에서는 들쭉날쭉으로만 읽힌다. 값은 기본과 같은 108px 이다. */
-    .wr-page .ind-section.wr-flow { padding-bottom: 108px; }
+    /* 0 — 면 없는 섹션은 아래 여백을 두지 않는다(industry.css 의 900px 규칙과
+       같은 취지다). 여기 선택자가 Astro 스코프로 한 단 높아 그쪽이 못 이긴다. */
+    .wr-page .ind-section.wr-flow { padding-bottom: 0; }
   }
   .wr-page .ind-head { margin-bottom: 64px; }
   .wr-page .ind-head h2 {
