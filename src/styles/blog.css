@@ -205,12 +205,12 @@ img { max-width: 100%; height: auto; }
   --lb-bw: .107em;
   border: none; border-radius: .4286em;
   box-shadow: inset 0 0 0 var(--lb-bw) currentColor;
-  /* ⚠️ 위아래 안여백이 0.057em 씩 어긋나 있다 — 보정값이다. 한글 글자는
-     글줄 상자 안에서 위로 치우쳐 앉아, 위아래를 같게 두면 글자가
-     상자 가운데보다 0.5px 쯤 위에 선다(9.4px 글자 · 23px 상자에서 실측
-     -0.54px). 그만큼을 위에 더하고 아래에서 뺀다 — 상자 높이는 그대로다.
-     em 이라 라벨이 커지고 작아져도 비율이 따라온다. */
-  padding: calc(0.5em + 0.057em) 1.0em calc(0.5em - 0.057em);
+  /* ⚠️ 위아래 안여백은 같다. 한때 0.057em 씩 어긋나 있었다 — 한글이 글줄
+     상자 안에서 위로 치우쳐 앉는 몫을 메우려던 보정인데, 재 보니 그 값이
+     지나쳐 글자가 오히려 아래로 1.5px 쯤 내려와 있었다(14.5px 라벨 실측).
+     ⚠️ 폰 쪽(res-card.css 의 좁은 폭 규칙)은 처음부터 같은 값이었고 거기서는
+        글자가 가운데에 섰다 — 이 글꼴에서는 보정이 필요 없다는 뜻이다. */
+  padding: 0.5em 1.0em;
 }
 .post-thumb:has(.thumb-icon):not(:has(.thumb-icon.is-full)) .post-cover-meta {
   position: absolute; left: 6.961cqw; bottom: 6.497cqw;
