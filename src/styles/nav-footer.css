@@ -253,7 +253,9 @@ footer { padding: 60px 0 20px; overflow: hidden; }
   /* 글은 다른 두 칸과 같은 자리에 서고, 면만 안여백만큼 바깥으로 나간다 —
      넓은 화면과 같은 처리다. 바탕 규칙의 음수 여백(-16/-20/-20)은 데스크탑
      창 기준이라 여기서 다시 쓴다. 그걸 두면 면이 오른쪽으로 20px 밀린다. */
-  .mm-mobile .mm-col--cards { padding: 14px; margin: 4px 0 0; }
+  /* 안여백은 네 변이 같다(14px). 바깥 여백은 두지 않는다 — 위 간격은 격자의
+     row-gap(24px)이 맡는다. */
+  .mm-mobile .mm-col--cards { padding: 14px; margin: 0; }
   /* ⚠️ 면을 바깥으로 내미는 것은 2단일 때뿐이다. 더 좁아져 한 단이 되면
      (.is-split 가 풀린다) 칸이 서랍 폭을 그대로 쓰므로, 음수 여백을 두면
      글이 다른 칸보다 14px 왼쪽으로 밀린다. */
@@ -619,7 +621,7 @@ a.mm-card:hover { background: var(--ink-50); color: var(--ink-900); }
    '솔루션' 밑에 선이 하나, 묶음 끝에 또 하나가 그어져 층이 두 겹으로 보였다.
    가로선은 묶음 경계(.mm-mobile-group)만 담당한다. */
 /* 아래 여백 6 -> 10px — 최상위 줄도 44px 을 넘긴다(42 -> 46px). */
-.mobile-nav-panel .mm-mobile-top { display: block; font-size: 16px; font-weight: 600; color: var(--ink-900); padding: 12px 0 10px; border-bottom: none; }
+.mobile-nav-panel .mm-mobile-top { display: block; font-size: 20px; font-weight: 600; color: var(--ink-900); padding: 12px 0 10px; border-bottom: none; }
 /* 항목을 묶음 제목보다 들여쓰지 않는다 — 12px 들여쓰기가 있으면 제목과 항목의
    왼쪽 축이 두 개가 되어 목록이 들쭉날쭉해 보인다. 층 구분은 글자 크기·굵기가 맡는다. */
 .mm-mobile-sub { display: flex; flex-direction: column; padding: 0 0 8px; }
@@ -663,6 +665,9 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
 .mm-mobile-sub.is-split {
   display: grid;
   grid-template-columns: 1fr;
+  /* 묶음 사이 간격은 여기 한 곳에서만 준다(24px). 제목마다 제 여백을 두면
+     묶음마다 값이 달라진다 — 주제별은 면 안에 들어 있어 더 그렇다. */
+  row-gap: 24px;
 }
 .mm-mobile-col { display: flex; flex-direction: column; min-width: 0; }
 /* 산업별 · 과제별은 항목을 두 줄로 편다. 제목은 두 줄에 걸친다.
@@ -682,7 +687,8 @@ details.mm-mobile-group[open] > summary.mm-mobile-top::after {
    ink-400). 같은 역할이므로 같은 처리를 쓴다. 묶음이 하나뿐인 메뉴(리소스 · 회사)는
    제목이 상위 메뉴명과 겹치므로 띄우지 않는다. */
 .mm-mobile-coltitle {
-  margin: 8px 0 4px;
+  /* 위 여백은 두지 않는다 — 묶음 사이 간격은 .mm-mobile-sub 의 row-gap 이 맡는다. */
+  margin: 0 0 8px;
   font-size: 12px; font-weight: 500; text-transform: uppercase;
   color: var(--ink-400);
 }
