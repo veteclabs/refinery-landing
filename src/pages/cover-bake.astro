@@ -1,0 +1,56 @@
+---
+/**
+ * 표지를 굽기 위한 임시 쪽. 배포에 올리지 않는다(robots: noindex + .vercelignore 는
+ * 쓰지 않는다 — dist 에는 들어가지만 어디서도 링크하지 않는다).
+ *
+ * 목록 카드의 표지(.res-thumb)는 칸 폭에 따라 글자 크기가 달라지므로(container
+ * query), 여기서 모두 대표 크기(725x453)로 세워 한 벌로 굽는다.
+ * 굽는 법은 scratchpad/bake.js — .res-thumb 를 하나씩 clip 으로 찍는다.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogThumb from '../components/BlogThumb.astro';
+import { getPosts, postSlug } from '../utils/blog';
+import ResourceCard from '../components/ResourceCard.astro';
+import { RESOURCES } from '../data/resources';
+import '../styles/res-card.css';
+import '../styles/blog-card.css';
+/* ⚠️ 목록 쪽의 스타일을 그대로 가져와야 한다. 표지의 면색 · 무늬 · 심볼은
+   '.blog-list …' 처럼 바깥 구조를 짚는 규칙으로 걸려 있어, 이 쪽에서 그
+   구조를 똑같이 세우지 않으면 밝은 빈 면으로 구워진다. */
+import '../styles/blog-index.css';
+
+const ko = await getPosts('ko');
+const en = await getPosts('en');
+const all = [
+  ...ko.map((p) => ({ p, lang: 'ko' })),
+  ...en.map((p) => ({ p, lang: 'en' })),
+];
+/* 자료(백서)는 글 컬렉션이 아니라 RESOURCES 에 있고 ResourceCard 가 그린다. */
+const res = [
+  ...RESOURCES.ko.map((item) => ({ item, lang: 'ko' as const })),
+  ...RESOURCES.en.map((item) => ({ item, lang: 'en' as const })),
+];
+const resSlug = (href: string) => href.split('/').filter(Boolean).pop() ?? '';
+---
+<BaseLayout title="cover bake" description="표지 굽기용" robots="noindex, nofollow">
+  <main class="ind res-page blog-list" style="background:#fff;padding:40px">
+   <div class="bi-featured"><div class="ind-container">
+    {all.map(({ p, lang }) => (
+      <div class="bake-one" data-slug={postSlug(p)} data-lang={lang}>
+        <div class="ind-card res-card is-link">
+          <BlogThumb post={p} sizes="725px" eager raw />
+        </div>
+      </div>
+    ))}
+    {res.map(({ item, lang }) => (
+      <div class="bake-one" data-slug={resSlug(item.href)} data-lang={lang}>
+        <ResourceCard item={item} lang={lang} eager raw />
+      </div>
+    ))}
+   </div></div>
+  </main>
+  <style is:global>
+    .bake-one { width: 725px; margin: 0 0 80px; }
+    .bake-one .res-thumb { width: 725px; height: 453px; aspect-ratio: auto; }
+  </style>
+</BaseLayout>
