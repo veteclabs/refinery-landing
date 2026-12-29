@@ -53,8 +53,18 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       height: var(--header-h);
       background: #ffffff;
-      /* ⚠️ 아래 구분선을 걷었다. 다른 쪽 헤더(.mm-nav)에는 선이 없어 문의 쪽만
-         한 줄 더 그어져 있었다. */
+      /* 아래선은 안 보이게 두되 자리는 그대로 먹게 한다.
+         box-sizing: border-box 라 안쪽 높이가 70 → 69px 가 되고, 가운데 정렬된
+         로고·메뉴·CTA 가 0.5px 위로 올라간다 — 홈(global.css)과 같은 자리고,
+         refinery.kr 의 헤더 기준이다.
+         ⚠️ 색을 걷었다가(2026-12-29) 헤더가 0.5px 내려앉아 되돌렸다.
+            보이는 줄은 없어야 하고(transparent), 자리는 있어야 한다. */
+      border-bottom: 1px solid transparent;
+      /* 헤더 글줄 높이를 1.5 로 못박는다 — 안 그러면 body 의 1.6 을 물려받아
+         메뉴 글자가 15px x 1.6 = 24px 줄에 앉고, 홈(15 x 1.5 = 22.5px)보다
+         0.75px 내려간다. 홈이 기준이다(refinery.kr).
+         ⚠️ 메가 메뉴도 nav 안이라 함께 따라온다. */
+      line-height: 1.5;
     }
     .nav-inner {
       max-width: 1600px; margin: 0 auto; height: 100%;
