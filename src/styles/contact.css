@@ -256,13 +256,23 @@
     .form-success h3 { font-size: 20px; font-weight: 700; margin: 18px 0 8px; }
     .form-success p { font-size: 14px; color: var(--text-muted); }
 
-    /* 두 단은 1200px 까지다. 대제목이 54px 이라 한 줄('귀사의 현장에 맞는 답을')에
-       490px 쯤 필요하고, 글 칸 바닥 500 + 사이 72 + 폼이 설 자리까지 치면
-       그 아래에서는 폼이 2열 입력을 담지 못한다.
-       ⚠️ 경계는 '겨우 되는' 1380 이 아니라 여유를 둔 1200 이다 — 실제 브라우저는
-          스크롤바 폭만큼 더 좁다. */
-    @media (max-width: 1200px) {
+    /* 두 단은 1560px 부터다. 그 아래에선 대제목이 세 줄로 쪼개져
+       「들려주시면」 같은 짧은 줄이 가운데 남는다.
+
+       글 칸 = 화면 폭 − 803px 이다(여백 96 + 사이 72 + 폼 620, 세 폭에서 같이 나왔다).
+         · ko 「현장의 이야기를 들려주시면」 564px → 1367px 부터 두 줄
+         · en 「and we'll find the answer that fits」 742px → 1545px 부터 두 줄
+       둘 다 지키려면 1545 가 바닥이라, 여유를 두고 1560 에서 끊는다
+       — 실제 브라우저는 스크롤바 폭만큼 더 좁다.
+
+       ⚠️ 1201px 이 제일 나빴다 — 아직 두 칸인데 글 칸도 폼도 좁았다.
+          1px 좁아져 1200 에서 쌓이면 오히려 나았다. 그 거꾸로 된 구간을 없앤다. */
+    @media (max-width: 1560px) {
       .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      /* 쌓으면 폼이 화면 폭까지 벌어진다 — 1560px 에선 1464px 가 돼
+         입력칸 한 칸이 700px 에 이른다. 720px 에서 멈추면 한 칸 324px 로,
+         두 칸일 때(274px)와 비슷한 결이 된다. */
+      .contact-form-card { max-width: 720px; }
     }
     @media (max-width: 900px) {
       .form-row { grid-template-columns: 1fr; }
