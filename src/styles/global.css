@@ -81,6 +81,11 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       height: var(--header-h);
       background: transparent;
+      /* 아래선 1px 을 자리까지 먹게 둔다 — box-sizing: border-box 라 안쪽 높이가
+         70 → 69px 가 되고, 가운데 정렬된 로고·메뉴·CTA 가 0.5px 위로 올라간다.
+         그게 refinery.kr 의 헤더 기준이다. 문의 쪽(contact.css)도 같은 값을 들고 있다.
+         ⚠️ 2026-12-29 에 box-shadow 로 바꿨다가 되돌렸다 — 헤더가 0.5px 내려가
+            '전에 있던 홈'과 달라졌기 때문이다. 자리를 먹는 것이 의도다. */
       border-bottom: 1px solid transparent;
       transition: transform var(--t-move), background-color var(--t-quick), border-color var(--t-quick);
     }

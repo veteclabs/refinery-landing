@@ -164,6 +164,6 @@ export const foodEn: IndustryData = {
   cta: {
     backgroundImage: '/use-cases/cta-bg.webp',
     title: 'The Refinery team will work with you to find\nthe answer that fits your food operation.',
-    buttonLabel: 'Request a demo',
+    buttonLabel: 'Contact us',
   },
 };
