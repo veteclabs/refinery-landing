@@ -63,6 +63,9 @@ const ogLocale = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' }[lang];
     <CookieConsent />
     {/* 그림을 끌 때 따라오는 미리보기를 '그림' 이 아니라 '그림이 든 카드' 로
         바꾼다. 아이콘만 덩그러니 끌려오던 것이 카드 모양 그대로 따라온다.
+        ⚠️ 카드를 복제해 화면 밖에 두고 그것을 찍는다. 원본을 그대로 넘기면
+           면색이 투명한 카드(.uc-signal 처럼 그라데이션만 깔린 것)가 배경 없이
+           찍혀, 그림만 덩그러니 끌려온다.
         ⚠️ 끌어서 옮겨지는 내용(파일 · 주소)은 그대로다. 보이는 미리보기만 바꾼다.
         ⚠️ 카드를 고르는 기준은 '면색이 있거나 모서리가 둥근 조상' 이다. 클래스
            이름으로 짚으면 쪽마다 다른 이름을 모두 적어야 한다 — .uc-signal ·
@@ -73,6 +76,14 @@ const ogLocale = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' }[lang];
         ⚠️ 폰에는 영향이 없다. 손가락으로는 이 끌기가 일어나지 않는다. */}
     <script is:inline>
       (function () {
+        // 조상을 거슬러 올라가 처음 만나는 불투명한 면색. 없으면 흰색.
+        function solidBehind(el) {
+          for (var x = el; x && x !== document.documentElement; x = x.parentElement) {
+            var c = getComputedStyle(x).backgroundColor;
+            if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
+          }
+          return '#ffffff';
+        }
         document.addEventListener('dragstart', function (e) {
           var img = e.target;
           if (!img || img.tagName !== 'IMG' || !e.dataTransfer) return;
@@ -80,17 +91,31 @@ const ogLocale = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' }[lang];
           var el = img.parentElement, card = null;
           for (var i = 0; i < 4 && el; i++, el = el.parentElement) {
             var c = getComputedStyle(el);
-            var faced = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(c.borderRadius) > 0;
+            var faced = c.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+                        c.backgroundImage !== 'none' || parseFloat(c.borderRadius) > 0;
             var r = el.getBoundingClientRect();
-            // 그림보다 너무 큰 조상은 카드가 아니다 — 헤더 바 같은 것이 잡힌다.
             var fits = r.width <= r0.width * 3 && r.height <= r0.height * 3;
             if (faced && fits && r.width > r0.width && r.height > r0.height) { card = el; break; }
           }
           if (!card) return;
           var r = card.getBoundingClientRect();
+          // 카드를 그대로 복제해 화면 밖에 두고, 그것을 미리보기로 쓴다.
+          // 원본을 그대로 넘기면 면색이 투명한 카드(.uc-signal 처럼 그라데이션만
+          // 깔린 것)가 배경 없이 찍힌다.
+          var ghost = card.cloneNode(true);
+          ghost.style.position = 'fixed';
+          ghost.style.left = '0';
+          ghost.style.top = '-10000px';
+          ghost.style.margin = '0';
+          ghost.style.width = r.width + 'px';
+          ghost.style.height = r.height + 'px';
+          ghost.style.backgroundColor = solidBehind(card);
+          ghost.style.pointerEvents = 'none';
+          document.body.appendChild(ghost);
           try {
-            e.dataTransfer.setDragImage(card, e.clientX - r.left, e.clientY - r.top);
+            e.dataTransfer.setDragImage(ghost, e.clientX - r.left, e.clientY - r.top);
           } catch (err) { /* 못 바꾸면 기본 미리보기로 둔다 */ }
+          setTimeout(function () { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); }, 0);
         });
       })();
     </script>
