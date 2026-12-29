@@ -205,11 +205,25 @@
 | 회사 h1 | Industrial AI built by people who know the field |
 | 회사 스토리 h2 | Built by people who have been on the floor |
 | 블로그 h1 | Insight & news |
-| 문의 히어로 | Let's find the answer that fits your operation, together. |
 | 유즈케이스 CTA | Let's look at how this fits your operation. |
 | 산업 CTA | Let's find the answer that fits your energy operation, together. |
 
 > 위 문장의 아포스트로피는 실제 파일에서 곡선(`’`)이다.
+
+### 문의 히어로는 여기서 빠졌다 (2026-12-29)
+
+예전에는 「Let's find the answer that fits your operation, together.」로
+브랜드 카피였으나, 원문 그대로 옮기로 정했다. 지금은 번역이다.
+
+| ko | en |
+|---|---|
+| 현장의 이야기를 들려주시면 / 맞는 답을 찾아드립니다 | Tell us about your site / and we'll find the answer that fits |
+
+- 「현장」은 §7 표의 사업장 일반 — `site` 를 썼다.
+- 「맞는 답」은 `the answer that fits` 이다. `the right answer` 는 되돌아올 때
+  「올바른 답·정답」으로 기울어 「적합한」이라는 뜻이 사라진다.
+- 「문의 내용」 라벨도 같은 날 `How can we help?`(질문) → `Your inquiry`(명사)로 바꿨다.
+- ⚠️ 유즈케이스·산업 CTA 두 줄은 위 표에 그대로 남아 있다 — 아직 브랜드 카피다.
 
 ---
 

@@ -16,7 +16,7 @@ const T = {
     title: '문의하기 | Refinery',
     description: 'Refinery 도입 문의, 데모 신청은 여기서 진행해주세요. 담당자가 빠르게 연락드립니다.',
     canonical: '/contact',
-    heroTitle: '귀사의 현장에 맞는 답을<br>리파이너리팀이<br class="contact-title-mobile-br"> 함께 찾아드립니다.',
+    heroTitle: '현장의 이야기를 들려주시면<br>맞는 답을 찾아드립니다',
     subject: 'Refinery 웹사이트 문의',
     fromName: 'Refinery 웹사이트 문의하기',
     company: '회사명', name: '성함', email: '이메일', phone: '연락처',
@@ -34,11 +34,11 @@ const T = {
     title: 'Contact | Refinery',
     description: 'Get in touch about adopting Refinery or request a demo. We will get back to you quickly.',
     canonical: '/en/contact',
-    heroTitle: 'Let’s find the answer that fits<br>your operation, together.',
+    heroTitle: 'Tell us about your site<br>and we’ll find the answer that fits',
     subject: 'Refinery website inquiry',
     fromName: 'Refinery website contact form',
     company: 'Company', name: 'Name', email: 'Email', phone: 'Phone',
-    position: 'Role', industry: 'Industry', message: 'How can we help?',
+    position: 'Role', industry: 'Industry', message: 'Your inquiry',
     selectPlaceholder: 'Please select',
     industries: ['Energy & Utilities', 'Automotive & Mobility', 'Electronics & Precision', 'Steel & Materials', 'Chemicals & Materials', 'Machinery & Plant', 'Food & Beverage', 'Other'],
     phDesktop: 'Tell us what you would like to know, or what you are running into on site.',
@@ -59,20 +59,18 @@ const T = {
 
 <Nav />
 
-<!-- CONTACT HERO -->
+<!-- CONTACT — 대제목과 폼이 한 섹션이다. 왼쪽 글 · 오른쪽 폼이고 윗변이 같은 줄이다.
+     ⚠️ 예전에는 #contact-hero(대제목)와 #contact-body(폼) 두 섹션이었다. 면을
+        아래 섹션에만 줄 수 있어 대제목 자리가 흰 바탕으로 남았다. -->
 <section id="contact-hero">
-  <div class="container">
-    <h1 set:html={T.heroTitle}></h1>
-  </div>
-</section>
-
-<!-- CONTACT BODY -->
-<section id="contact-body">
   <div class="container">
     <div class="contact-layout">
 
-      <!-- LEFT: info (문의 접수 후 절차 삭제됨, 자리만 유지) -->
-      <div class="contact-info-list"></div>
+      <!-- LEFT: 대제목 + 안내(문의 접수 후 절차 삭제됨, 자리만 유지) -->
+      <div class="contact-intro">
+        <h1 set:html={T.heroTitle}></h1>
+        <div class="contact-info-list"></div>
+      </div>
 
       <!-- RIGHT: form -->
       <div class="contact-form-card">
