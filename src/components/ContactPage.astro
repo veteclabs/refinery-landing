@@ -59,20 +59,18 @@ const T = {
 
 <Nav />
 
-<!-- CONTACT HERO -->
+<!-- CONTACT — 대제목과 폼이 한 섹션이다. 왼쪽 글 · 오른쪽 폼이고 윗변이 같은 줄이다.
+     ⚠️ 예전에는 #contact-hero(대제목)와 #contact-body(폼) 두 섹션이었다. 면을
+        아래 섹션에만 줄 수 있어 대제목 자리가 흰 바탕으로 남았다. -->
 <section id="contact-hero">
-  <div class="container">
-    <h1 set:html={T.heroTitle}></h1>
-  </div>
-</section>
-
-<!-- CONTACT BODY -->
-<section id="contact-body">
   <div class="container">
     <div class="contact-layout">
 
-      <!-- LEFT: info (문의 접수 후 절차 삭제됨, 자리만 유지) -->
-      <div class="contact-info-list"></div>
+      <!-- LEFT: 대제목 + 안내(문의 접수 후 절차 삭제됨, 자리만 유지) -->
+      <div class="contact-intro">
+        <h1 set:html={T.heroTitle}></h1>
+        <div class="contact-info-list"></div>
+      </div>
 
       <!-- RIGHT: form -->
       <div class="contact-form-card">
