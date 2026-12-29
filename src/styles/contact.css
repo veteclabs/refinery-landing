@@ -269,10 +269,13 @@
           1px 좁아져 1200 에서 쌓이면 오히려 나았다. 그 거꾸로 된 구간을 없앤다. */
     @media (max-width: 1560px) {
       .contact-layout { grid-template-columns: 1fr; gap: 48px; }
-      /* 쌓으면 폼이 화면 폭까지 벌어진다 — 1560px 에선 1464px 가 돼
-         입력칸 한 칸이 700px 에 이른다. 720px 에서 멈추면 한 칸 324px 로,
-         두 칸일 때(274px)와 비슷한 결이 된다. */
-      .contact-form-card { max-width: 720px; }
+      /* 폼은 두 칸일 때와 같은 620px 을 지키고, 서던 자리인 오른쪽 끝에 그대로 두고,
+         대제목 아래로만 내려온다. 접힐 때 바뀌는 것이 ‘자리’ 하나라,
+         입력칸 크기도 오른쪽 여백선도 그대로 이어진다.
+         ⚠️ margin-left: auto 는 쓰지 말 것. 그리드 칸에 자동 여백을 주면
+            justify-self: stretch 가 풀려 폼이 내용 폭(368px)으로 쪼그라든다.
+            width: 100% 로 칸을 채우고 max-width 로 잠그는 쌍이어야 한다. */
+      .contact-form-card { width: 100%; max-width: 620px; justify-self: end; }
     }
     @media (max-width: 900px) {
       .form-row { grid-template-columns: 1fr; }
