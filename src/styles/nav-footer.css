@@ -35,7 +35,7 @@
    ⚠️ 산업 AI 히어로가 화면을 덮는 동안에는 html.ai-hero-full 규칙이 면을 아예
       걷는다. 자릿수가 한 단 높아 그쪽이 이긴다. */
 .mm-nav.is-float {
-  background: rgba(255, 255, 255, .85);
+  background: rgba(255, 255, 255, .80);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
 }
