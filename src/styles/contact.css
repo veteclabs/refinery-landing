@@ -40,7 +40,8 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       height: var(--header-h);
       background: #ffffff;
-      border-bottom: 1px solid var(--border);
+      /* ⚠️ 아래 구분선을 걷었다. 다른 쪽 헤더(.mm-nav)에는 선이 없어 문의 쪽만
+         한 줄 더 그어져 있었다. */
     }
     .nav-inner {
       max-width: 1600px; margin: 0 auto; height: 100%;
@@ -111,9 +112,18 @@
 
     /* CONTACT HERO */
     #contact-hero {
-      padding: 180px 0 80px;
-      background: #F6F8FA;
-      border-bottom: 1px solid var(--border);
+      /* 위 243px — 대제목 윗변을 다른 쪽(제품 소개 · 리소스 · 산업별)과 같은
+         높이에 세운다. 그쪽은 히어로 위 여백이 180px 이고 그 위에 눈썹 한 줄이
+         얹혀 대제목이 63px 내려와 있는데, 여기는 그 줄이 없어 자리만 비운다.
+         ⚠️ 좁은 폭은 207px 이다(아래 @media). 거기도 다른 쪽 대제목과 같은 줄이다. */
+      padding: 243px 0 80px;
+      /* ⚠️ 면색을 걷었다(#F6F8FA). 히어로가 흰 바탕으로 이어진다.
+         ⚠️ 아래 구분선도 걷었다. 면색이 있을 때는 그 선이 두 면의 경계였는데,
+            흰 바탕이 된 지금은 선만 남아 떠 보였다. 아래 섹션(#contact-body)의
+            연한 면이 그 경계를 대신한다. */
+    }
+    @media (max-width: 900px) {
+      #contact-hero { padding-top: 207px; }
     }
     .label {
       display: inline-flex; align-items: center; gap: 8px;
@@ -122,6 +132,29 @@
       margin-bottom: 20px;
     }
     #contact-hero p { font-size: 16px; color: var(--text-muted); max-width: 880px; margin-top: 8px; }
+
+    /* 히어로 아래 섹션의 면 — 과제별 02 섹션(.uc-redesigned .ind-soft)과 같은
+       값이다. 위에서 연한 파랑이 번져 내려오다 사라진다.
+       ⚠️ 정지점 열셋은 smootherstep 으로 뽑은 것이다. 두 점짜리 그라데이션은
+          사라지는 자리에 테가 보인다 — 줄이지 말 것.
+       ⚠️ 색은 rgb(238,244,251) 하나이고 알파만 바뀐다. 색을 바꾸면 열셋을
+          모두 바꿔야 한다. */
+    #contact-body {
+      background: #FFFFFF radial-gradient(62% 50% at 50% 0%,
+        rgba(238, 244, 251, 1) 0%,
+        rgba(238, 244, 251, 0.995) 8.33%,
+        rgba(238, 244, 251, 0.965) 16.67%,
+        rgba(238, 244, 251, 0.896) 25%,
+        rgba(238, 244, 251, 0.79) 33.33%,
+        rgba(238, 244, 251, 0.653) 41.67%,
+        rgba(238, 244, 251, 0.5) 50%,
+        rgba(238, 244, 251, 0.347) 58.33%,
+        rgba(238, 244, 251, 0.21) 66.67%,
+        rgba(238, 244, 251, 0.104) 75%,
+        rgba(238, 244, 251, 0.035) 83.33%,
+        rgba(238, 244, 251, 0.005) 91.67%,
+        rgba(238, 244, 251, 0) 100%);
+    }
 
     /* CONTACT BODY */
     #contact-body { padding: 90px 0 110px; }
