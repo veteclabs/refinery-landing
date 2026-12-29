@@ -188,6 +188,13 @@
     /* CONTACT BODY */
     #contact-body { padding: 90px 0 110px; }
     .contact-layout { display: grid; grid-template-columns: 1fr 1.87fr; gap: 72px; align-items: start; }
+    /* 왼쪽 칸(.contact-info-list)은 지금 비어 있다 — 안내 문구를 걷고 자리만 남겼다.
+       비어 있는 동안에는 한 단으로 두어 폼이 대제목과 같은 선에서 시작하게 한다.
+       924px 는 두 단일 때 폼이 갖던 폭(1600px 기준)이라 칸 너비는 그대로다.
+       ⚠️ 왼쪽 칸을 다시 채우면 :empty 가 풀려 두 단 배치로 저절로 돌아온다 —
+          아래 두 규칙을 지우지 말 것. */
+    .contact-layout:has(> .contact-info-list:empty) { grid-template-columns: minmax(0, 924px); }
+    .contact-info-list:empty { display: none; }
 
     .contact-info-list { display: grid; width: fit-content; }
     .contact-info-item { display: flex; gap: 16px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--border); }
@@ -243,11 +250,6 @@
       .container { padding: 0 24px; }
       .nav-inner { padding: 0 24px; }
     }
-    .contact-title-mobile-br { display: none; }
-    @media (max-width: 640px) {
-      .contact-title-mobile-br { display: inline; }
-    }
-
     /* FOOTER — 값은 전부 nav-footer.css(Footer 컴포넌트 소유)가 갖는다.
        여기에는 문의 페이지에만 있는 윗선만 남긴다.
        예전에 4열 그리드와 로고 폭(60%)을 여기서 다시 정의하고 있었는데,
