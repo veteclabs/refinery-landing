@@ -145,7 +145,11 @@ const t =
       // record_mask_all_inputs: 세션 리플레이에서 입력값 마스킹(email·tel 입력은 설정과 무관하게 항상 마스킹).
       mixpanel.init(MP_TOKEN, { autocapture: true, track_pageview: true, persistence: "localStorage", record_sessions_percent: 100, record_heatmap_data: true, record_mask_all_inputs: true });
     }
-    function loadTrackers() { try { loadGA(); loadMixpanel(); } catch (e) {} }
+    // 실제 사이트에서만 추적한다. localhost·Vercel 프리뷰·이전 주소·로컬 파일에서도 로드하던 탓에
+    // Mixpanel 페이지뷰 2,779건 중 refinery.kr은 548건뿐이었다(2026-12-26 확인).
+    // 배너와 동의 쿠키는 어디서나 그대로 동작한다. 막는 것은 GA·Mixpanel 로드뿐이다.
+    var IS_PROD = /^(www\.)?refinery\.kr$/.test(location.hostname);
+    function loadTrackers() { if (!IS_PROD) return; try { loadGA(); loadMixpanel(); } catch (e) {} }
 
     var el = document.getElementById('cookieConsent');
 
