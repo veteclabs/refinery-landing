@@ -8,7 +8,7 @@ author: "Refinery팀"
 tags: ["모범사례", "데이터", "온톨로지"]
 category: "가이드"
 coverColor: "#DCE8F5"
-coverIcon: "/img_cover-guide-principles.svg"
+coverIcon: "/img_cover-guide-principles.webp"
 titleBreakAfter: "자산으로"
 ---
 
