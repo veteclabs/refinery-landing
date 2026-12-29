@@ -129,15 +129,18 @@
          높이에 세운다. 그쪽은 히어로 위 여백이 180px 이고 그 위에 눈썹 한 줄이
          얹혀 대제목이 63px 내려와 있는데, 여기는 그 줄이 없어 자리만 비운다.
          ⚠️ 좁은 폭은 207px 이다(아래 @media). 거기도 다른 쪽 대제목과 같은 줄이다. */
-      /* 아래 200px. 한때 위아래를 같게(173px) 뒀는데 — 위 243 중 70 은 고정
-         헤더가 덮으므로 비는 자리가 173 이다 — 아래를 조금 더 벌렸다.
-         ⚠️ 좁은 폭은 160px 이다. */
-      padding: 243px 0 200px;
+      /* 아래 110px — 회사 소개 끝 CTA 띠(.cmp-glow-band)의 아래 여백과 같은 값이다.
+         산업별 · 과제별 CTA 섹션(.ind-cta-bg)도 같다.
+         ⚠️ 560px 이하는 60px 이다 — 그것도 저쪽과 같다. */
+      padding: 243px 0 110px;
       /* ⚠️ 예전의 면색(#F6F8FA)과 아래 구분선은 걷었다. 지금은 아래 띠 하나가
             섹션 전체를 덮는다. */
     }
     @media (max-width: 900px) {
-      #contact-hero { padding-top: 207px; padding-bottom: 160px; }
+      #contact-hero { padding-top: 207px; }
+    }
+    @media (max-width: 560px) {
+      #contact-hero { padding-bottom: 60px; }
     }
     .label {
       display: inline-flex; align-items: center; gap: 8px;
