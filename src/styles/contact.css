@@ -184,7 +184,7 @@
        폼 칸(1.87fr)이 오른쪽 끝에 닿고, 글 칸이 남는 폭을 쓴다. */
     /* 폼 칸은 720px 에서 멈춘다. 1.87fr 로 두면 넓은 화면에서 900px 을 넘어
        한 줄이 지나치게 길어졌다. 글 칸이 남는 폭을 쓴다. */
-    .contact-layout { display: grid; grid-template-columns: minmax(500px, 1fr) minmax(0, 720px); gap: 72px; align-items: start; }
+    .contact-layout { display: grid; grid-template-columns: minmax(500px, 1fr) minmax(0, 620px); gap: 72px; align-items: start; }
     .contact-intro { min-width: 0; }
     /* 대제목은 섹션 여백이 이미 자리를 잡았다 — 칸 안에서는 위로 붙인다. */
     .contact-intro h1 { margin-top: 0; }
