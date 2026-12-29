@@ -9,7 +9,7 @@ tags: ["예지보전", "AI 에이전트", "현장운영"]
 titleBreakAfter: ["예지보전은", "무엇을"]
 category: "인사이트"
 coverColor: "#151B23"
-coverIcon: "/img_cover-insight-maintenance.svg"
+coverIcon: "/img_cover-insight-maintenance.webp"
 coverIconAt: "full"
 ---
 

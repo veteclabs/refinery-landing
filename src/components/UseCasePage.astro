@@ -9,6 +9,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
+import { navMenu } from '../i18n/nav';
 import '../styles/industry.css';
 import ScrollReveal from './ScrollReveal.astro';
 import NumGlyph from './NumGlyph.astro';
@@ -56,7 +57,23 @@ const T = {
 const base = lang === 'en' ? '/en/use-cases' : '/use-cases';
 // '과제 더 살펴보기' 카드도 페이지 언어를 따른다. 한국어 목록을 그대로 쓰면
 // 영문 페이지에 한글 카드가 섞여 나온다.
-const siblings = lang === 'en' ? useCasesEn : useCases;
+const allSiblings = lang === 'en' ? useCasesEn : useCases;
+/* 헤더(메가메뉴)의 '과제별' 목록을 그대로 따른다 — 거기서 뺀 과제가 여기에만
+   남아 있으면 안 된다. 사출 모니터링이 그랬다: 헤더 · 푸터에서는 빠졌는데
+   데이터에는 남아 있어 이 섹션에만 카드가 섰고, 카드 그림이 없어 빈 자리로
+   보였다.
+   ⚠️ 데이터(index.ts)를 거르지 않는다. 쪽 자체는 살아 있어야 하고(주소로
+      들어가면 열린다), 안내에만 안 나오는 것이다.
+   ⚠️ 영문 헤더는 주소가 /en/use-cases/… 라 마지막 토막만 떼어 쓴다. */
+const navChallengeSlugs = (navMenu[lang] ?? navMenu.ko)
+  .flatMap((m) => m.groups ?? [])
+  .flatMap((g) => g.items ?? [])
+  .map((it) => (it.href ?? ''))
+  .filter((h) => h.includes('/use-cases/'))
+  .map((h) => h.split('/').filter(Boolean).pop());
+const siblings = navChallengeSlugs.length
+  ? allSiblings.filter((u) => navChallengeSlugs.includes(u.slug))
+  : allSiblings;
 /* '과제 더 살펴보기' 카드 — 자기 다음 3개를 목록 순서대로 가져온다.
    끝에 닿으면 처음으로 돌아간다.
 

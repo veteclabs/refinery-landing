@@ -10,7 +10,7 @@ author: "Refinery Team"
 tags: ["predictive maintenance", "AI agents", "operations"]
 category: "Insight"
 coverColor: "#151B23"
-coverIcon: "/img_cover-insight-maintenance.svg"
+coverIcon: "/img_cover-insight-maintenance.webp"
 coverIconAt: "full"
 cardBreakAfter: "but the work of reading early signs in data."
 lang: "en"

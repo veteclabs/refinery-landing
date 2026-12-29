@@ -10,7 +10,8 @@ import { Image } from 'astro:assets';
 import BrandMark from './BrandMark.astro';
 import BrandLogo from './BrandLogo.astro';
 import { coverTone } from '../utils/cover-tone';
-import { splitLines, type Post } from '../utils/blog';
+import { splitLines, postSlug, type Post } from '../utils/blog';
+import { bakedCover } from '../utils/baked-covers';
 
 interface Props {
   post: Post;
@@ -18,10 +19,31 @@ interface Props {
   sizes: string;
   /** 접힘선 위(대표 글)는 lazy를 걸지 않는다(LCP). */
   eager?: boolean;
+  /** 표지를 굽는 쪽(/cover-bake)만 쓴다 — 구운 그림 대신 조립한 표지를 낸다. */
+  raw?: boolean;
 }
-const { post, sizes, eager = false } = Astro.props;
+const { post, sizes, eager = false, raw = false } = Astro.props;
 const d = post.data;
+/* 구워 둔 표지가 있으면 그 그림 한 장으로 낸다 — 오른쪽 클릭에 '이미지 저장' 이
+   뜨고, 표지가 통으로 저장된다. 조립한 표지에는 저장할 이미지가 없다.
+   ⚠️ 제목은 화면에서만 숨기고 글자로 남긴다(.cover-sr). 낭독기 · 검색엔진이
+      읽어야 하고, 그림 안의 글자는 그 몫을 못 한다. */
+const baked = raw ? null : bakedCover(d.lang, postSlug(post));
 ---
+{baked ? (
+<div class={d.image ? 'res-thumb is-baked' : 'res-thumb is-empty is-baked'}>
+  <img
+    class="res-cover-baked"
+    src={baked}
+    alt=""
+    width="1450"
+    height="906"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+  <span class="cover-sr">{d.title}</span>
+</div>
+) : (
 <div
   class={d.image ? 'res-thumb' : 'res-thumb is-empty'}
   data-tone={coverTone(d.coverColor)}
@@ -87,3 +109,4 @@ const d = post.data;
     </div>
   )}
 </div>
+)}

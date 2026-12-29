@@ -97,8 +97,9 @@
 #blog-index .res-thumb .thumb-mark {
   transition: transform .4s cubic-bezier(.22, 1, .36, 1);
 }
-#blog-index .res-card.is-link:hover .res-thumb img,
-#blog-index .res-card.is-link:hover .res-thumb .thumb-mark { transform: scale(1.06); }
+/* ⚠️ 호버 확대를 걷었다(요청). 한때 scale(1.06) 이었다 — 되살리려면:
+     #blog-index .res-card.is-link:hover .res-thumb img,
+     #blog-index .res-card.is-link:hover .res-thumb .thumb-mark { transform: scale(1.06); } */
 /* 움직임을 줄여 달라고 한 사용자에게는 걸지 않는다. */
 @media (prefers-reduced-motion: reduce) {
   #blog-index .res-thumb img,

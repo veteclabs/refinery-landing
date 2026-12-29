@@ -9,7 +9,7 @@ pubDate: 2026-07-31
 topic: "AI Agent"
 sub: "Numbers on a dashboard cannot make the judgment for you.<br>This paper sets out an AI agent that reasons over an ontology and shows its evidence."
 coverTitle: "AI that helps you decide,<br>with the evidence shown"
-coverGraphic: "/img_cover-wp-ai-agent.svg"
+coverGraphic: "/img_cover-wp-ai-agent.webp"
 coverGraphicCy: 0.546
 coverGraphicW: 74.1
 coverGraphicX: 17.8
