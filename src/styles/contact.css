@@ -222,7 +222,7 @@
     .form-group label .req { color: var(--red); margin-left: 2px; }
     .form-group input, .form-group select, .form-group textarea {
       font-family: inherit; font-size: 14px; color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px;
+      border: 1px solid var(--border); border-radius: 8px; padding: 19px 14px;
       background: #ffffff; transition: border-color .2s;
       width: 100%;
     }
@@ -238,7 +238,7 @@
       outline: none; border-color: var(--accent);
     }
     .form-group input::placeholder, .form-group textarea::placeholder { color: #A4ADB8; }
-    .form-group textarea { resize: none; min-height: 110px; font-family: inherit; }
+    .form-group textarea { resize: none; min-height: 142px; font-family: inherit; }
     .form-submit {
       width: 100%; margin-top: 8px; padding: 14px 0;
       background: var(--accent); color: #fff; border: none; border-radius: 8px;
