@@ -10,3 +10,6 @@ UI_Refinery_Dashboard.html
 
 # 마이그레이션 기록 문서 (배포 불필요)
 MIGRATION-PLAN.md
+
+# 래스터로 바꾼 그래픽의 원본 벡터 (사이트에서 참조하지 않음)
+svg-source/

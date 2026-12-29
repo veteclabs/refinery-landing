@@ -7,7 +7,7 @@ author: "Refinery Team"
 tags: ["best practices", "data", "ontology"]
 category: "Guide"
 coverColor: "#DCE8F5"
-coverIcon: "/img_cover-guide-principles.svg"
+coverIcon: "/img_cover-guide-principles.webp"
 titleBreakAfter: ["for turning", "industrial data"]
 cardBreakAfter: "Practical principles for turning scattered field data"
 lang: "en"

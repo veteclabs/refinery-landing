@@ -9,7 +9,7 @@ tags: ["품질", "데이터", "AI 에이전트"]
 titleBreakAfter: ["불량은", "검사보다"]
 category: "인사이트"
 coverColor: "#151B23"
-coverIcon: "/img_cover-insight-quality.svg"
+coverIcon: "/img_cover-insight-quality.webp"
 coverIconAt: "full"
 ---
 

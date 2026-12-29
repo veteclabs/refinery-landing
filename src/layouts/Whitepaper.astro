@@ -26,6 +26,7 @@ import { coverTone } from '../utils/cover-tone';
 import BrandLogo from '../components/BrandLogo.astro';
 import { formatDateKo } from '../utils/date';
 import '../styles/industry.css';
+import { bakedCover } from '../utils/baked-covers';
 /* 표지는 리소스 목록의 자료 카드와 같은 규칙을 쓴다 — 감싸개에 .res-page.blog-list
    를 함께 주어 그쪽 스코프의 규칙(밝은 표지의 글자색 · 그래픽 자리 등)까지 걸리게
    한다. 두 파일을 다 들여온다. */
@@ -56,6 +57,9 @@ const minutes = readingMinutes(entry.body, lang);
 
 const SITE = 'https://refinery.kr';
 const path = `${ko ? '' : '/en'}/whitepapers/${entry.id.replace(/^en\//, '')}`;
+/* 구워 둔 표지가 있으면 조립 대신 그 그림 한 장을 건다 — 목록 카드 · 글 상세와
+   같은 파일이라 저장되는 이름도 같다. 사정은 utils/baked-covers.ts 에 적었다. */
+const baked = bakedCover(lang, entry.id.replace(/^en\//, ''));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -117,7 +121,17 @@ const hasToc = toc.length >= 3;
                 여백이 함께 커진다(res-card.css 가 전부 cqw 로 잡는다).
                 ⚠️ .res-page.blog-list 바깥이라 blog-card.css 는 걸리지 않는다 —
                    표지 모양은 res-card.css 한 곳이 쥔다. */}
-            {d.coverGraphic && (
+            {baked ? (
+              <div class="wp-cover res-page blog-list">
+                {/* 구워 둔 표지 한 장. 목록 카드 · 글 상세와 같은 파일이라
+                    저장되는 이름도 같다. */}
+                <div class="res-thumb is-baked">
+                  <img class="res-cover-baked" src={baked} alt="" width="1450" height="906"
+                       loading="eager" fetchpriority="high" decoding="async" />
+                  <span class="cover-sr">{d.title}</span>
+                </div>
+              </div>
+            ) : d.coverGraphic && (
               <div class="wp-cover res-page blog-list">
               <div class="res-thumb is-empty" data-tone={coverTone(d.coverColor)} style={`--cover-bg: ${d.coverColor}`}>
                 <img class="res-cover-graphic" src={d.coverGraphic} alt="" aria-hidden="true" draggable={false}
