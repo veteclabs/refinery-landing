@@ -166,6 +166,6 @@ export const chemicalsEn: IndustryData = {
   cta: {
     backgroundImage: '/use-cases/cta-bg.webp',
     title: 'The Refinery team will work with you to find\nthe answer that fits your chemical operation.',
-    buttonLabel: 'Request a demo',
+    buttonLabel: 'Contact us',
   },
 };
