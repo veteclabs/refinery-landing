@@ -24,10 +24,20 @@
 .container { max-width: 1600px; margin: 0 auto; padding: 0 48px; }
 
 /* 헤더: 모든 페이지에서 고정 + 일관된 반투명 흰색 배경(스크롤 시 배경이 바뀌지 않도록) */
+/* 헤더는 홈(refinery.kr)을 기준으로 전 쪽이 같아야 한다. 그 기준은
+   · 아래선 1px 이 자리를 먹어 안쪽이 70 → 69px (box-sizing: border-box)
+   · 글줄 1.5 — 메뉴 글자가 15px x 1.5 = 22.5px 줄에 앉는다
+   둘 다 여기서 못박는다. 안 그러면 쏭마다 body 의 line-height 가 달라
+   (홈 1.5 · 문의 1.6 · 회사소개·블로그·산업별 1.65) 메뉴가 쪽마다
+   다른 높이에 선다. 2026-12-29 에 세 가지로 갈라 있었다.
+   ⚠️ 아래선은 항상 transparent 다 — 보이는 줄은 없고 자리만 먹는다.
+   ⚠️ 모바일 패널(.mobile-nav-panel)도 nav 안이라 글줄을 함께 받는다. */
 .mm-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: var(--header-h);
   background: #ffffff;
+  border-bottom: 1px solid transparent;
+  line-height: 1.5;
   transition: opacity .3s ease, visibility .3s, background-color .25s ease, backdrop-filter .25s ease;
 }
 /* 맨 위가 아닐 때는 반투명 면에 뒤가 비친다 — 내려갔다가 위로 올려 헤더가
